@@ -388,7 +388,7 @@ FocusScope {
 
     Timer {
         id: revealHold
-        interval: Timing.settle
+        interval: dock.config.hideDelay
         repeat: false
         onTriggered: dock.revealSticky = false
     }
@@ -793,6 +793,17 @@ FocusScope {
                     height: implicitHeight
 
                     clip: false
+
+                    ElevationShadow {
+                        anchors.fill: parent
+                        z: -1
+                        visible: dock.config.shadowStrength > 0 && !usesConnectedFrameChrome && dock.reveal
+                        level: Theme.elevationLevel3
+                        targetRadius: dock.surfaceRadius
+                        targetColor: Theme.withAlpha(dock.surfaceColor, 0)
+                        shadowEnabled: true
+                        shadowOpacity: dock.config.shadowStrength / 100
+                    }
 
                     MorphSurface {
                         motion: surfaceMotion

@@ -14,6 +14,9 @@ QtObject {
     readonly property bool enabled: !barHosted
     readonly property real direction: position === SettingsData.Position.Top || position === SettingsData.Position.Left ? 1 : -1
     readonly property real effectiveOffset: pluginEffect.item ? (pluginEffect.item.offset ?? 0) : offset
+    readonly property real effectScale: pluginEffect.item?.iconScale ?? 1
+    readonly property real effectRotation: pluginEffect.item?.iconRotation ?? 0
+    readonly property real effectHighlight: Math.max(0, Math.min(1, pluginEffect.item?.highlight ?? 0))
 
     readonly property Loader pluginEffect: Loader {
         active: root.enabled && !!PluginService.dockHoverComponent

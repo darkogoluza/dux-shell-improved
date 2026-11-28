@@ -80,6 +80,32 @@ Item {
         SettingsDeferred {
             when: dock.hasConfig
 
+            SettingsCard {
+                width: parent.width
+                iconName: "shadow"
+                title: I18n.tr("Shadow")
+                settingKey: "dockShadowCard"
+                tags: ["dock", "shadow", "elevation", "depth"]
+
+                SettingsSliderRow {
+                    settingKey: "dockShadowStrength"
+                    tags: ["dock", "shadow", "elevation", "strength"]
+                    resetStore: dock
+                    resetKeys: ["shadowStrength"]
+                    text: I18n.tr("Strength")
+                    value: dock.config?.shadowStrength ?? 0
+                    minimum: 0
+                    maximum: 100
+                    step: 5
+                    unit: "%"
+                    onSliderValueChanged: value => dock.setOption("shadowStrength", value)
+                }
+            }
+        }
+
+        SettingsDeferred {
+            when: dock.hasConfig
+
             SettingsToggleCard {
                 width: parent.width
                 iconName: "zoom_in"

@@ -58,9 +58,20 @@ Item {
     Item {
         anchors.fill: parent
 
+        scale: hoverBounce.effectScale
+        rotation: hoverBounce.effectRotation
+
         transform: Translate {
             x: isVertical ? hoverAnimOffset : 0
             y: isVertical ? 0 : hoverAnimOffset
+        }
+
+        DockHoverHighlight {
+            anchors.centerIn: parent
+            width: root.actualIconSize
+            height: width
+            strength: hoverBounce.effectHighlight
+            z: -1
         }
 
         Item {

@@ -114,6 +114,21 @@ Item {
                         dock.setOption("smartAutoHide", checked);
                     }
                 }
+
+                SettingsSliderRow {
+                    settingKey: "dockHideDelay"
+                    tags: ["dock", "autohide", "hide", "delay"]
+                    resetStore: dock
+                    resetKeys: ["hideDelay"]
+                    visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
+                    text: I18n.tr("Hide delay", "dock setting: time before an auto-hidden dock hides after the pointer leaves")
+                    value: dock.config?.hideDelay ?? 250
+                    minimum: 0
+                    maximum: 3000
+                    step: 50
+                    unit: "ms"
+                    onSliderValueChanged: value => dock.setOption("hideDelay", value)
+                }
             }
         }
 

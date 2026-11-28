@@ -1,0 +1,74 @@
+# Fork TODO
+
+Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto upstream stay small.
+
+## Already in 2.2 (reuse)
+
+- Island push: `dms ipc call islandActivity publish <source> <id> <json>`
+- Plugin island renderers: `IslandActivityService.registerRenderer`
+- Notification interceptors: `NotificationInterceptorService.register` (can drop, mute popup, hide, publish activity)
+- Island spring, corners, colors, per-source overrides, hover delays, home layout, satellites
+- Dock magnify (scale, profile), widget `attachedContent` panels
+- `BackdropBlur`, blur layers, outline opacity
+
+## Done
+
+- [x] Plugin manifest `islandCompact` / `islandExpanded` faces, cleaned up on unload
+- [x] `island open <plugin-id>` opens that plugin's published activity
+- [x] Plugin `dockHover` component replaces the dock hover bounce
+- [x] `dockHover` can also set `iconScale`, `iconRotation`, `highlight`
+- [x] Dock hide delay and shadow strength settings
+- [x] Shared island designs in `Widgets/`: `IslandHeroValue`, `IslandProgress`, `IslandActionChips`, `IslandRing(s)`
+- [x] Payload fields `progressStart`, `progressEnd`, `rings`
+
+## Hooks
+
+- [ ] Payload: keep `icon` on actions so chips can show icons
+- [ ] Pick which plugin `dockHover` wins when several ship one (setting)
+- [ ] Docs for the new payload fields and plugin surfaces
+
+## Notification interceptors
+
+- [ ] Burst limit and time window (plugin interceptor, or built-in setting)
+- [ ] Calls as a live island takeover with answer / decline chips
+- [ ] Timer or alarm done as a takeover
+- [ ] Decide: should interceptors run when a user rule matches (today user rules win)
+
+## Dock
+
+- [ ] Reveal speed: slide uses springs, expose their feel
+- [ ] Speed-based magnify and reveal (needs pointer intent)
+- [ ] Glass look with dock overrides
+
+## Glass look (`GlassSurface`)
+
+- [ ] Component on top of `BackdropBlur`: gradient fill and stroke, inner glow line, top highlight, inner shadow
+- [ ] Noise / sheen shader, static unless sheen is on
+- [ ] Theme tokens: one global set, overrides for dock, island, satellites, popups
+- [ ] Apply to dock, island, satellites, popouts
+
+## Pointer intent
+
+- [ ] `PointerIntent` (.js + small QML wrapper): speed, direction, dwell; `approaching`, `dwelling`, `flickedPast`; no idle timers
+- [ ] Rules: stop to open, ignore flicks, push to reveal, open early on approach
+- [ ] Wire into island hover timers, `DBarHoverController`, dock reveal
+- [ ] Taller trigger strips setting
+- [ ] Debug log behind a flag
+- [ ] Tests for the detector math
+- [ ] Skip full-screen tracking (hyprctl polling costs idle CPU, evdev needs `input` group)
+
+## Island
+
+- [ ] Plugins: timer / pomodoro, CI status, Docker, recording / mic (`PrivacyService`), calendar (`CalendarService`)
+- [ ] System monitor face using rings (`SysmonHistory.js` for a timeline)
+- [ ] Wallrotate controls (`WallpaperCyclingService`)
+- [ ] Media face tinted from album art (`MediaAccentService`)
+- [ ] Custom home view: extend `islandHomeLayout` to left and right groups
+- [ ] Per-activity behavior and look via `islandActivitySourceOverrides` (hover / click rules, duration, spring, corner, glow)
+- [ ] Hero value size: check it fits the expanded island
+
+## Config
+
+- [ ] Island and satellites: fade time, "satellites restart island timer"
+- [ ] Global animation multiplier on `Anims` durations
+- [ ] Global paddings

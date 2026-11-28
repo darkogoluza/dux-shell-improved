@@ -458,6 +458,9 @@ Item {
         width: root.options.compact === false && !root.isVertical ? root.actualIconSize + Theme.spacingS : parent.width
         height: parent.height
 
+        scale: hoverBounce.effectScale
+        rotation: hoverBounce.effectRotation
+
         transform: Translate {
             id: iconTransform
             x: {
@@ -474,6 +477,14 @@ Item {
                     return hoverAnimOffset;
                 return 0;
             }
+        }
+
+        DockHoverHighlight {
+            anchors.centerIn: parent
+            width: root.actualIconSize
+            height: width
+            strength: hoverBounce.effectHighlight
+            z: -1
         }
 
         Rectangle {
