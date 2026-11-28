@@ -411,7 +411,7 @@ FocusScope {
 
     Timer {
         id: intentTimer
-        interval: Intent.dwellMs(dock.config.revealIntent)
+        interval: dock.config.revealDwell
         onTriggered: {
             if (dockMouseArea.containsMouse)
                 dock.engagePointer();
@@ -443,7 +443,7 @@ FocusScope {
 
     readonly property bool overviewReveal: dock.config.openOnOverview && CompositorService.overviewActiveForScreen(dock._dockScreenName)
     readonly property bool windowPreviewOpen: appProvider.item?.stripItem?.previewOpen ?? false
-    readonly property bool hoverOrActive: (dockMouseArea.containsMouse && pointerEngaged) || dock.interactionActive || contextMenuOpen || revealSticky || windowPreviewOpen
+    readonly property bool hoverOrActive: (dockMouseArea.containsMouse && pointerEngaged) || !!hoveredButton || dock.interactionActive || contextMenuOpen || revealSticky || windowPreviewOpen
 
     onOverviewRevealChanged: {
         if (overviewReveal && usesConnectedFrameChrome) {
@@ -701,7 +701,7 @@ FocusScope {
             id: dockMouseArea
             onContainsMouseChanged: {
                 if (containsMouse) {
-                    if (dock.reveal || dock.config.revealIntent <= 0) {
+                    if (dock.reveal || dock.config.revealDwell <= 0) {
                         dock.engagePointer();
                         return;
                     }
@@ -718,11 +718,11 @@ FocusScope {
                 if (!intentTimer.running)
                     return;
                 dock.intentState = Intent.track(dock.intentState, mouse.x, mouse.y, Date.now());
-                if (Intent.approaching(dock.intentState, dock.edgeName)) {
+                if (Intent.approaching(dock.intentState, dock.edgeName, dock.config.revealApproach)) {
                     dock.engagePointer();
                     return;
                 }
-                if (Intent.tooFast(dock.intentState, dock.config.revealIntent))
+                if (Intent.tooFast(dock.intentState))
                     intentTimer.restart();
             }
             property var currentScreen: modelData ? modelData : dock.screen

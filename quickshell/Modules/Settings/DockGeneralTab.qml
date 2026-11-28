@@ -131,19 +131,35 @@ Item {
                 }
 
                 SettingsSliderRow {
-                    settingKey: "dockRevealIntent"
-                    tags: ["dock", "autohide", "reveal", "intent", "accidental", "edge"]
+                    settingKey: "dockRevealDwell"
+                    tags: ["dock", "autohide", "reveal", "rest", "dwell", "accidental", "edge"]
                     resetStore: dock
-                    resetKeys: ["revealIntent"]
+                    resetKeys: ["revealDwell"]
                     visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
-                    text: I18n.tr("Reveal intent", "dock setting: how deliberately the pointer must stop at the edge to show the dock")
-                    description: I18n.tr("Higher values ignore quick passes along the screen edge", "dock reveal intent slider description")
-                    value: dock.config?.revealIntent ?? 0
+                    text: I18n.tr("Rest to reveal", "dock setting: how long the pointer must rest at the edge before the dock shows")
+                    description: I18n.tr("Quick passes along the edge restart the wait. 0 shows the dock on touch", "dock rest to reveal slider description")
+                    value: dock.config?.revealDwell ?? 0
+                    minimum: 0
+                    maximum: 1000
+                    step: 50
+                    unit: "ms"
+                    onSliderValueChanged: value => dock.setOption("revealDwell", value)
+                }
+
+                SettingsSliderRow {
+                    settingKey: "dockRevealApproach"
+                    tags: ["dock", "autohide", "reveal", "approach", "speed", "fast", "edge"]
+                    resetStore: dock
+                    resetKeys: ["revealApproach"]
+                    visible: ((dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)) && (dock.config?.revealDwell ?? 0) > 0
+                    text: I18n.tr("Open on fast approach", "dock setting: show the dock at once when the pointer moves quickly toward the edge")
+                    description: I18n.tr("Higher values also accept slower approaches. Needs a reveal strip taller than 1 px", "dock fast approach slider description")
+                    value: dock.config?.revealApproach ?? 0
                     minimum: 0
                     maximum: 100
                     step: 5
                     unit: "%"
-                    onSliderValueChanged: value => dock.setOption("revealIntent", value)
+                    onSliderValueChanged: value => dock.setOption("revealApproach", value)
                 }
 
                 SettingsSliderRow {

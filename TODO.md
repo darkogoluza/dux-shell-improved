@@ -19,7 +19,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] `dockHover` can also set `iconScale`, `iconRotation`, `highlight`
 - [x] Dock hide delay and shadow strength settings
 - [x] Per-dock hover effect picker (automatic, built-in, or a plugin)
-- [x] Dock reveal intent: `PointerIntent.js` dwell + flick filter with a strength setting
+- [x] Dock reveal: rest time (quick passes restart it) and open on fast approach, as separate settings
 - [x] Reveal strip size; a fast approach toward the edge opens the dock at once
 - [x] Icon hover reach setting
 - [x] Magnification calms while the pointer moves fast (setting)

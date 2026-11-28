@@ -5,15 +5,6 @@ function strength(value) {
     return Number.isFinite(number) ? Math.max(0, Math.min(100, number)) : 0;
 }
 
-function dwellMs(value) {
-    return Math.round(strength(value) * 4);
-}
-
-// px per ms; stronger intent tolerates less speed along the edge.
-function maxSpeed(value) {
-    return 3 - 2.5 * strength(value) / 100;
-}
-
 function track(previous, x, y, time) {
     if (!previous)
         return {x: x, y: y, time: time, speed: 0, vx: 0, vy: 0};
@@ -40,8 +31,10 @@ function approachSpeed(state, edge) {
     return 0;
 }
 
-function approaching(state, edge) {
-    return approachSpeed(state, edge) > 0.8;
+// Stronger approach settings open on slower movement toward the edge; 0 turns it off.
+function approaching(state, edge, value) {
+    const level = strength(value);
+    return level > 0 && approachSpeed(state, edge) > 3 - 2.6 * level / 100;
 }
 
 // Share of magnification to drop while the pointer moves fast.
@@ -49,6 +42,6 @@ function speedDamping(speed, damping) {
     return 0.85 * strength(damping) / 100 * Math.min(1, Math.max(0, speed) / 2);
 }
 
-function tooFast(state, value) {
-    return !!state && state.speed > maxSpeed(value);
+function tooFast(state) {
+    return !!state && state.speed > 1;
 }
