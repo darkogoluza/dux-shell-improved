@@ -571,3 +571,14 @@ test("IPC payloads share the CLI's 64 KiB UTF-8 boundary", () => {
         assert.equal(activities.validPayloadSize(text.repeat(count + 1)), false);
     }
 });
+
+test("rings keep up to four valid gauges with clamped values and known colors", () => {
+    const rings = [{ value: 1.4, label: "4,235", caption: "steps", color: "success" }, { value: "1" }, { value: -1, color: "#f00" }, { value: 0.5 }, { value: 0.2 }, { value: 0.1 }];
+    assert.deepEqual(JSON.parse(JSON.stringify(entry("health", "rings", { rings }).rings)), [
+        { value: 1, label: "4,235", caption: "steps", color: "success" },
+        { value: 0, label: "", caption: "", color: "primary" },
+        { value: 0.5, label: "", caption: "", color: "primary" },
+        { value: 0.2, label: "", caption: "", color: "primary" }
+    ]);
+    assert.deepEqual(JSON.parse(JSON.stringify(entry("health", "rings", { rings: "x" }).rings)), []);
+});

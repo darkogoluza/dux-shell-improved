@@ -40,7 +40,7 @@ Item {
         }
     }
 
-    readonly property real hoverAnimOffset: hoverBounce.offset
+    readonly property real hoverAnimOffset: hoverBounce.effectiveOffset
 
     DockHoverBounce {
         id: hoverBounce

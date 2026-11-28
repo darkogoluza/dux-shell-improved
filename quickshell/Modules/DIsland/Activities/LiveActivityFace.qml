@@ -67,8 +67,8 @@ Item {
         if (!expanded || !visible)
             return false;
         let target = customLoader.item;
-        for (let i = 0; !target && i < actionRepeater.count; i++) {
-            const button = actionRepeater.itemAt(i);
+        for (let i = 0; !target && i < actionChips.count; i++) {
+            const button = actionChips.itemAt(i);
             if (button?.enabled)
                 target = button;
         }
@@ -281,34 +281,12 @@ Item {
             }
         }
 
-        Column {
+        IslandHeroValue {
             width: parent.width
-            visible: root.expanded && (!!root.activity?.value || !!root.activity?.status)
-            spacing: Theme.spacingXS
-
-            StyledText {
-                width: parent.width
-                visible: !!text
-                text: root.activity?.value ?? ""
-                textFormat: Text.PlainText
-                color: root.foreground
-                font.pixelSize: Theme.fontSizeXLarge
-                font.weight: Theme.fontWeightMedium
-                elide: Text.ElideRight
-            }
-
-            StyledText {
-                width: parent.width
-                visible: !!text
-                text: root.activity?.status ?? ""
-                textFormat: Text.PlainText
-                color: root.foreground
-                opacity: 0.75
-                font.pixelSize: Theme.fontSizeSmall
-                wrapMode: Text.Wrap
-                maximumLineCount: 2
-                elide: Text.ElideRight
-            }
+            visible: root.expanded && (!!value || !!label)
+            value: root.activity?.value ?? ""
+            label: root.activity?.status ?? ""
+            color: root.foreground
         }
 
         StyledText {
@@ -324,66 +302,41 @@ Item {
             elide: Text.ElideRight
         }
 
-        Rectangle {
+        IslandRings {
+            anchors.horizontalCenter: parent.horizontalCenter
             width: parent.width
-            height: Theme.spacingXS
-            radius: height / 2
-            visible: root.expanded && (root.activity?.progress ?? -1) >= 0
-            color: Theme.withAlpha(root.foreground, 0.2)
-
-            Rectangle {
-                width: parent.width * Math.max(0, root.activity?.progress ?? 0)
-                height: parent.height
-                radius: parent.radius
-                color: root.foreground
-
-                Behavior on width {
-                    enabled: !Theme.reduceMotion
-                    NumberAnimation {
-                        duration: Math.min(220, Math.max(120, root.controller.liveIconAnimationDuration * 0.24))
-                        easing.type: Easing.OutCubic
-                    }
-                }
-            }
+            visible: root.expanded && rings.length > 0
+            rings: root.activity?.rings ?? []
+            color: root.foreground
         }
 
-        Flow {
-            id: actionRow
+        IslandProgress {
             width: parent.width
-            visible: root.expanded && (actionRepeater.count > 0 || !!root.activity?.dismissible)
-            spacing: Theme.spacingS
+            visible: root.expanded && (root.activity?.progress ?? -1) >= 0
+            progress: root.activity?.progress ?? 0
+            startLabel: root.activity?.progressStart ?? ""
+            endLabel: root.activity?.progressEnd ?? ""
+            color: root.foreground
+            animationDuration: Math.min(220, Math.max(120, root.controller.liveIconAnimationDuration * 0.24))
+        }
 
-            Repeater {
-                id: actionRepeater
-                model: root.activity?.actions ?? []
-
-                DButton {
-                    required property var modelData
-                    maximumWidth: actionRow.width
-                    buttonHeight: Theme.buttonHeightS
-                    wrapText: true
-                    enabled: modelData.enabled !== false && !modelData.pending
-                    busy: root.live && !!modelData.pending && root.rendererMotionEnabled
-                    backgroundColor: modelData.role === "primary" ? Theme.primary : modelData.role === "destructive" ? Theme.errorContainer : Theme.withAlpha(root.foreground, 0.12)
-                    textColor: modelData.role === "primary" ? Theme.onPrimary : modelData.role === "destructive" ? Theme.onErrorContainer : root.foreground
-                    Accessible.description: modelData.pending ? I18n.tr("Loading") : ""
-                    text: modelData.label
-                    onClicked: IslandActivityService.invoke(root.activity.source, root.activity.id, modelData.id)
+        IslandActionChips {
+            id: actionChips
+            width: parent.width
+            visible: root.expanded && count > 0
+            actions: (root.activity?.actions ?? []).concat(root.activity?.dismissible ? [{
+                    "id": "",
+                    "label": I18n.tr("Dismiss")
+                }] : [])
+            color: root.foreground
+            busyEnabled: root.live && root.rendererMotionEnabled
+            onTriggered: actionId => {
+                if (actionId) {
+                    IslandActivityService.invoke(root.activity.source, root.activity.id, actionId);
+                    return;
                 }
-            }
-
-            DButton {
-                visible: !!root.activity?.dismissible
-                maximumWidth: actionRow.width
-                buttonHeight: Theme.buttonHeightS
-                wrapText: true
-                backgroundColor: Theme.withAlpha(root.foreground, 0.12)
-                textColor: root.foreground
-                text: I18n.tr("Dismiss")
-                onClicked: {
-                    IslandActivityService.remove(root.activity.source, root.activity.id);
-                    root.controller.requestCollapse();
-                }
+                IslandActivityService.remove(root.activity.source, root.activity.id);
+                root.controller.requestCollapse();
             }
         }
     }

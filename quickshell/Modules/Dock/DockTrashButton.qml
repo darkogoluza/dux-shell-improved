@@ -14,7 +14,7 @@ Item {
     property var contextMenu: null
     property var parentDockScreen: null
     property real actualIconSize: 40
-    readonly property real hoverAnimOffset: hoverBounce.offset
+    readonly property real hoverAnimOffset: hoverBounce.effectiveOffset
 
     DockHoverBounce {
         id: hoverBounce

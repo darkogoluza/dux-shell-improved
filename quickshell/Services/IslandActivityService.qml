@@ -149,6 +149,12 @@ Singleton {
         return Activities.select(entries, screen, barId, excludedSources || []);
     }
 
+    function entryForSource(source, screenName, barId) {
+        if (!canPresentSource(source, screenName, barId))
+            return null;
+        return Activities.select(entries.filter(entry => entry.source === source), screenName, barId, []);
+    }
+
     function canPresentSource(source, screen = null, barId = "") {
         const screenName = typeof screen === "string" ? screen : screen?.name ?? "";
         return sessions.some(session => session.enabled && (!screenName || session.screenName === screenName) && (!barId || session.barId === barId) && (session.excludedSources || []).indexOf(source) < 0);

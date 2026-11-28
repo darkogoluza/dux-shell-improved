@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Common
+import qs.Services
 
 QtObject {
     id: root
@@ -12,9 +13,20 @@ QtObject {
     property real offset: 0
     readonly property bool enabled: !barHosted
     readonly property real direction: position === SettingsData.Position.Top || position === SettingsData.Position.Left ? 1 : -1
+    readonly property real effectiveOffset: pluginEffect.item ? (pluginEffect.item.offset ?? 0) : offset
+
+    readonly property Loader pluginEffect: Loader {
+        active: root.enabled && !!PluginService.dockHoverComponent
+        sourceComponent: PluginService.dockHoverComponent
+        readonly property bool hovered: root.hovered
+        readonly property bool suppressed: root.suppressed
+        readonly property real direction: root.direction
+        readonly property real distance: root.distance
+        readonly property int position: root.position
+    }
 
     onHoveredChanged: {
-        if (!enabled || suppressed)
+        if (!enabled || suppressed || pluginEffect.item)
             return;
         if (!hovered) {
             bounce.stop();

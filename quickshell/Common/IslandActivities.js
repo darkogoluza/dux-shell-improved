@@ -18,6 +18,7 @@ var ROLE_COLORS = {
     // Theme has no warning container; tint a chip the way Theme derives missing containers.
     "warning": {fill: "chipSurface", tint: "warning", tintRatio: 0.35, on: "surfaceText"}
 };
+var RING_COLORS = ["primary", "secondary", "tertiary", "error", "warning", "success"];
 // "" keeps the island's own surface; the settings dropdown offers these in order.
 var SURFACE_ROLES = ["", "hostSurface", "cardSurface", "chipSurface", "chipSurfaceNested", "primaryContainer", "secondaryContainer", "tertiaryContainer"];
 var ACTIVITY_ROLES = SURFACE_ROLES.slice(1).concat(["error", "warning"]);
@@ -104,6 +105,9 @@ function normalize(source, id, payload, now) {
         expandedBackground: activityRole(payload.expandedBackground),
         foreground: activityRole(payload.foreground),
         severity: ["error", "warning"].indexOf(payload.severity) >= 0 ? payload.severity : "",
+        rings: Array.isArray(payload.rings) ? payload.rings.filter(ring => ring && typeof ring.value === "number" && isFinite(ring.value)).slice(0, 4).map(ring => ({value: Math.max(0, Math.min(1, ring.value)), label: text(ring.label, 16), caption: text(ring.caption, 32), color: RING_COLORS.indexOf(ring.color) >= 0 ? ring.color : "primary"})) : [],
+        progressStart: text(payload.progressStart, 64),
+        progressEnd: text(payload.progressEnd, 64),
         progress: typeof payload.progress === "number" && isFinite(payload.progress) ? Math.max(0, Math.min(1, payload.progress)) : -1,
         priorityClass: ["low", "normal", "high", "urgent", "critical"].indexOf(payload.priorityClass) >= 0 ? payload.priorityClass : "normal",
         priority: priorityFor(payload.priorityClass, payload.priority),

@@ -229,6 +229,13 @@ Item {
         if (!host)
             return `${root.ipcTag(kind)}_UNAVAILABLE`;
         const requested = root.activityName(activity);
+        const source = (activity || "").trim();
+        const entry = requested === "home" && source !== "home" ? IslandActivityService.entryForSource(source, host.screen?.name ?? "", host.barId) : null;
+        if (entry) {
+            if (!host.islandController.expandLiveEntry(entry, true))
+                return `${root.ipcTag(kind)}_ACTIVITY_UNAVAILABLE: ${source}`;
+            return `${root.ipcTag(kind)}_OPEN: ${source}\t${host.screen?.name ?? ""}`;
+        }
         if (!root.openActivityOn(host, requested, ""))
             return `${root.ipcTag(kind)}_ACTIVITY_UNAVAILABLE: ${requested}`;
         return `${root.ipcTag(kind)}_OPEN: ${requested}\t${host.screen?.name ?? ""}`;
