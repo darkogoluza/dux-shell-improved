@@ -23,6 +23,7 @@ Item {
         barHosted: root.dockApps?.barHosted ?? false
         position: root.options.position
         distance: root.actualIconSize
+        effectId: root.options?.hoverEffect ?? ""
     }
 
     readonly property bool isHovered: mouseArea.containsMouse
@@ -38,6 +39,10 @@ Item {
     MouseArea {
         id: mouseArea
         anchors.fill: parent
+        anchors.topMargin: root.options?.position === SettingsData.Position.Bottom ? -(root.options?.hoverReach ?? 0) : 0
+        anchors.bottomMargin: root.options?.position === SettingsData.Position.Top ? -(root.options?.hoverReach ?? 0) : 0
+        anchors.leftMargin: root.options?.position === SettingsData.Position.Right ? -(root.options?.hoverReach ?? 0) : 0
+        anchors.rightMargin: root.options?.position === SettingsData.Position.Left ? -(root.options?.hoverReach ?? 0) : 0
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton

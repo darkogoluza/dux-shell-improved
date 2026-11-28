@@ -62,6 +62,11 @@ function create(id, name) {
         magnificationProfile: DEFAULT_MAGNIFICATION_PROFILE,
         magnificationExpand: false,
         hideDelay: 250,
+        revealIntent: 0,
+        revealStrip: 1,
+        hoverReach: 0,
+        magnificationSpeedDamping: 0,
+        hoverEffect: "",
         shadowStrength: 0,
         order: [],
         widgets: [
@@ -117,6 +122,11 @@ function normalize(configs, presets) {
         for (const key of ["maxVisibleApps", "maxVisibleRunningApps"])
             result[key] = Math.floor(bounded(result[key], 0, 0, 100));
         result.hideDelay = Math.round(bounded(result.hideDelay, defaults.hideDelay, 0, 3000));
+        result.revealStrip = Math.round(bounded(result.revealStrip, defaults.revealStrip, 1, 48));
+        result.hoverReach = Math.round(bounded(result.hoverReach, defaults.hoverReach, 0, 48));
+        result.magnificationSpeedDamping = Math.round(bounded(result.magnificationSpeedDamping, defaults.magnificationSpeedDamping, 0, 100));
+        result.revealIntent = Math.round(bounded(result.revealIntent, defaults.revealIntent, 0, 100));
+        result.hoverEffect = typeof result.hoverEffect === "string" ? result.hoverEffect : "";
         result.shadowStrength = Math.round(bounded(result.shadowStrength, defaults.shadowStrength, 0, 100));
         result.magnificationScale = bounded(result.magnificationScale, defaults.magnificationScale, 105, 160);
         result.magnificationProfile = MAGNIFICATION_PROFILES.includes(result.magnificationProfile) ? result.magnificationProfile : defaults.magnificationProfile;

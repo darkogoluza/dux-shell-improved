@@ -23,7 +23,13 @@ Singleton {
     property var pluginDashCardComponents: ({})
     property var pluginIslandComponents: ({})
     property var pluginDockHoverComponents: ({})
-    readonly property Component dockHoverComponent: pluginDockHoverComponents[Object.keys(pluginDockHoverComponents).sort()[0]] ?? null
+    readonly property var dockHoverPluginIds: Object.keys(pluginDockHoverComponents).sort()
+
+    function dockHoverComponentFor(effectId) {
+        if (effectId === "builtin")
+            return null;
+        return pluginDockHoverComponents[effectId || dockHoverPluginIds[0]] ?? null;
+    }
     property var availablePluginsList: []
     readonly property string pluginDirectory: Paths.strip(Paths.config) + "/plugins"
 

@@ -4,7 +4,7 @@ import { loadScript } from "./qml-script.mjs";
 
 const docks = loadScript(new URL("../Common/settings/DockConfig.js", import.meta.url));
 
-test("hide delay and shadow strength fall back or clamp to their ranges", () => {
+test("new dock numbers fall back or clamp to their ranges", () => {
     const cases = [
         [{}, 250, 0],
         [{ hideDelay: 900, shadowStrength: 40 }, 900, 40],
@@ -13,6 +13,8 @@ test("hide delay and shadow strength fall back or clamp to their ranges", () => 
     ];
     for (const [config, hideDelay, shadowStrength] of cases) {
         const [dock] = docks.normalize([Object.assign({ id: "d" }, config)], {});
+        const [extreme] = docks.normalize([{ id: "d", revealStrip: 0, hoverReach: 99, magnificationSpeedDamping: -1 }], {});
+        assert.deepEqual([extreme.revealStrip, extreme.hoverReach, extreme.magnificationSpeedDamping], [1, 48, 0]);
         assert.deepEqual([dock.hideDelay, dock.shadowStrength], [hideDelay, shadowStrength], JSON.stringify(config));
     }
 });

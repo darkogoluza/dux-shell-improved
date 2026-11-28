@@ -18,13 +18,17 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] Plugin `dockHover` component replaces the dock hover bounce
 - [x] `dockHover` can also set `iconScale`, `iconRotation`, `highlight`
 - [x] Dock hide delay and shadow strength settings
+- [x] Per-dock hover effect picker (automatic, built-in, or a plugin)
+- [x] Dock reveal intent: `PointerIntent.js` dwell + flick filter with a strength setting
+- [x] Reveal strip size; a fast approach toward the edge opens the dock at once
+- [x] Icon hover reach setting
+- [x] Magnification calms while the pointer moves fast (setting)
 - [x] Shared island designs in `Widgets/`: `IslandHeroValue`, `IslandProgress`, `IslandActionChips`, `IslandRing(s)`
 - [x] Payload fields `progressStart`, `progressEnd`, `rings`
 
 ## Hooks
 
 - [ ] Payload: keep `icon` on actions so chips can show icons
-- [ ] Pick which plugin `dockHover` wins when several ship one (setting)
 - [ ] Docs for the new payload fields and plugin surfaces
 
 ## Notification interceptors
@@ -36,8 +40,6 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## Dock
 
-- [ ] Reveal speed: slide uses springs, expose their feel
-- [ ] Speed-based magnify and reveal (needs pointer intent)
 - [ ] Glass look with dock overrides
 
 ## Glass look (`GlassSurface`)
@@ -52,7 +54,6 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [ ] `PointerIntent` (.js + small QML wrapper): speed, direction, dwell; `approaching`, `dwelling`, `flickedPast`; no idle timers
 - [ ] Rules: stop to open, ignore flicks, push to reveal, open early on approach
 - [ ] Wire into island hover timers, `DBarHoverController`, dock reveal
-- [ ] Taller trigger strips setting
 - [ ] Debug log behind a flag
 - [ ] Tests for the detector math
 - [ ] Skip full-screen tracking (hyprctl polling costs idle CPU, evdev needs `input` group)

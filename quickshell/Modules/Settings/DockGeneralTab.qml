@@ -129,6 +129,38 @@ Item {
                     unit: "ms"
                     onSliderValueChanged: value => dock.setOption("hideDelay", value)
                 }
+
+                SettingsSliderRow {
+                    settingKey: "dockRevealIntent"
+                    tags: ["dock", "autohide", "reveal", "intent", "accidental", "edge"]
+                    resetStore: dock
+                    resetKeys: ["revealIntent"]
+                    visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
+                    text: I18n.tr("Reveal intent", "dock setting: how deliberately the pointer must stop at the edge to show the dock")
+                    description: I18n.tr("Higher values ignore quick passes along the screen edge", "dock reveal intent slider description")
+                    value: dock.config?.revealIntent ?? 0
+                    minimum: 0
+                    maximum: 100
+                    step: 5
+                    unit: "%"
+                    onSliderValueChanged: value => dock.setOption("revealIntent", value)
+                }
+
+                SettingsSliderRow {
+                    settingKey: "dockRevealStrip"
+                    tags: ["dock", "autohide", "reveal", "edge", "trigger", "strip"]
+                    resetStore: dock
+                    resetKeys: ["revealStrip"]
+                    visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
+                    text: I18n.tr("Reveal strip", "dock setting: thickness of the screen-edge area that shows a hidden dock")
+                    description: I18n.tr("Taller strips detect fast approaches, but block clicks on windows underneath", "dock reveal strip slider description")
+                    value: dock.config?.revealStrip ?? 1
+                    minimum: 1
+                    maximum: 48
+                    step: 1
+                    unit: "px"
+                    onSliderValueChanged: value => dock.setOption("revealStrip", value)
+                }
             }
         }
 
@@ -141,6 +173,20 @@ Item {
                 title: I18n.tr("Mouse behavior", "dock mouse settings card title")
                 settingKey: "dockMouseBehavior"
                 tags: ["dock", "mouse", "middle-click", "close", "launch", "instance"]
+
+                SettingsSliderRow {
+                    settingKey: "dockHoverReach"
+                    tags: ["dock", "mouse", "hover", "reach", "trigger", "area"]
+                    resetStore: dock
+                    resetKeys: ["hoverReach"]
+                    text: I18n.tr("Hover reach", "dock setting: extra area above each icon that still counts as hovering it")
+                    value: dock.config?.hoverReach ?? 0
+                    minimum: 0
+                    maximum: 48
+                    step: 2
+                    unit: "px"
+                    onSliderValueChanged: value => dock.setOption("hoverReach", value)
+                }
 
                 SettingsButtonGroupRow {
                     settingKey: "dockMiddleClickAction"

@@ -7,6 +7,7 @@ import qs.Modules.SurfaceWidgets
 import qs.Modules.DBar
 import qs.Modules.DBar.Widgets as BarWidgets
 import "../../Common/settings/DockConfig.js" as DockConfig
+import "../../Common/PointerIntent.js" as Intent
 
 FocusScope {
     id: dock
@@ -386,6 +387,37 @@ FocusScope {
         return CompositorService.windowsOverlapDock(dock.modelData?.name ?? "", dock.config.position, dockGeometry.motionThickness, dock.screen?.width ?? 0, dock.screen?.height ?? 0);
     }
 
+    property bool pointerEngaged: false
+    readonly property string edgeName: {
+        switch (dock.config.position) {
+        case SettingsData.Position.Top:
+            return "top";
+        case SettingsData.Position.Left:
+            return "left";
+        case SettingsData.Position.Right:
+            return "right";
+        }
+        return "bottom";
+    }
+    property var intentState: null
+
+    function engagePointer() {
+        intentTimer.stop();
+        intentState = null;
+        pointerEngaged = true;
+        revealSticky = true;
+        revealHold.stop();
+    }
+
+    Timer {
+        id: intentTimer
+        interval: Intent.dwellMs(dock.config.revealIntent)
+        onTriggered: {
+            if (dockMouseArea.containsMouse)
+                dock.engagePointer();
+        }
+    }
+
     Timer {
         id: revealHold
         interval: dock.config.hideDelay
@@ -411,7 +443,7 @@ FocusScope {
 
     readonly property bool overviewReveal: dock.config.openOnOverview && CompositorService.overviewActiveForScreen(dock._dockScreenName)
     readonly property bool windowPreviewOpen: appProvider.item?.stripItem?.previewOpen ?? false
-    readonly property bool hoverOrActive: dockMouseArea.containsMouse || dock.interactionActive || contextMenuOpen || revealSticky || windowPreviewOpen
+    readonly property bool hoverOrActive: (dockMouseArea.containsMouse && pointerEngaged) || dock.interactionActive || contextMenuOpen || revealSticky || windowPreviewOpen
 
     onOverviewRevealChanged: {
         if (overviewReveal && usesConnectedFrameChrome) {
@@ -516,7 +548,7 @@ FocusScope {
         return dock.dockReserveZone;
     }
 
-    property real animationHeadroom: Math.ceil(dock.config.iconSize * 0.35)
+    property real animationHeadroom: Math.max(Math.ceil(dock.config.iconSize * 0.35), dock.config.hoverReach)
     readonly property real stripOverflow: animationHeadroom + dock.config.spacing
 
     readonly property real surfaceImplicitWidth: isVertical ? (Theme.px(dockGeometry.surfaceThickness + dock.config.iconSize * 0.3, _dpr) + animationHeadroom) : 0
@@ -669,13 +701,29 @@ FocusScope {
             id: dockMouseArea
             onContainsMouseChanged: {
                 if (containsMouse) {
-                    dock.revealSticky = true;
-                    revealHold.stop();
-                } else {
-                    if (dock.autoHide && !dock.contextMenuOpen) {
-                        revealHold.restart();
+                    if (dock.reveal || dock.config.revealIntent <= 0) {
+                        dock.engagePointer();
+                        return;
                     }
+                    dock.intentState = Intent.track(null, mouseX, mouseY, Date.now());
+                    intentTimer.restart();
+                    return;
                 }
+                intentTimer.stop();
+                dock.pointerEngaged = false;
+                if (dock.autoHide && !dock.contextMenuOpen)
+                    revealHold.restart();
+            }
+            onPositionChanged: mouse => {
+                if (!intentTimer.running)
+                    return;
+                dock.intentState = Intent.track(dock.intentState, mouse.x, mouse.y, Date.now());
+                if (Intent.approaching(dock.intentState, dock.edgeName)) {
+                    dock.engagePointer();
+                    return;
+                }
+                if (Intent.tooFast(dock.intentState, dock.config.revealIntent))
+                    intentTimer.restart();
             }
             property var currentScreen: modelData ? modelData : dock.screen
             property real screenWidth: currentScreen ? currentScreen.width : 1920
@@ -688,11 +736,11 @@ FocusScope {
                     const h = dockBackground.height;
                     return Math.min(h + dock.config.spacing * 2, dock.availablePrimary);
                 }
-                return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : 1;
+                return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : dock.config.revealStrip;
             }
             width: {
                 if (dock.isVertical) {
-                    return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : 1;
+                    return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : dock.config.revealStrip;
                 }
                 const w = dockBackground.width;
                 return Math.min(w + dock.config.spacing * 2, dock.availablePrimary);

@@ -4,6 +4,7 @@ import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
 import "../../Common/settings/DockConfig.js" as DockConfig
+import "../../Common/PointerIntent.js" as Intent
 
 FocusScope {
     id: root
@@ -169,11 +170,32 @@ FocusScope {
         restoreMode: Binding.RestoreNone
     }
     readonly property bool hoverActive: stripHoverHandler.hovered && !root.dragActive
+    readonly property real speedDamping: root.surfaceContext.config?.magnificationSpeedDamping ?? 0
+    readonly property point hoverPoint: stripHoverHandler.point.scenePosition
+    property real pointerSpeed: 0
+    property var pointerTrack: null
+
+    onHoverPointChanged: {
+        if (speedDamping <= 0 || !magnificationEnabled)
+            return;
+        pointerTrack = Intent.track(pointerTrack, hoverPoint.x, hoverPoint.y, Date.now());
+        pointerSpeed = pointerTrack.speed;
+        pointerSettle.restart();
+    }
+
+    Timer {
+        id: pointerSettle
+        interval: 80
+        onTriggered: {
+            root.pointerSpeed = 0;
+            root.pointerTrack = null;
+        }
+    }
     property real magnificationProgress: 0.0
     Binding {
         target: root
         property: "magnificationProgress"
-        value: (root.hoverActive && root.magnificationEnabled) ? 1.0 : 0.0
+        value: (root.hoverActive && root.magnificationEnabled) ? 1.0 - Intent.speedDamping(root.pointerSpeed, root.speedDamping) : 0.0
         restoreMode: Binding.RestoreNone
     }
     Behavior on magnificationProgress {

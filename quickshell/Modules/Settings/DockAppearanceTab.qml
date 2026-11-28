@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Common
+import qs.Services
 import qs.Modules.Settings.Widgets
 
 Item {
@@ -104,6 +105,46 @@ Item {
         }
 
         SettingsDeferred {
+            when: dock.hasConfig && PluginService.dockHoverPluginIds.length > 0
+
+            SettingsCard {
+                width: parent.width
+                iconName: "animation"
+                title: I18n.tr("Hover effect", "dock setting: animation played when hovering an icon")
+                settingKey: "dockHoverEffectCard"
+                tags: ["dock", "hover", "effect", "animation", "plugin", "bounce"]
+
+                SettingsDropdownRow {
+                    id: hoverEffectRow
+
+                    readonly property string automaticLabel: I18n.tr("Automatic", "dock hover effect: first plugin that provides one")
+                    readonly property string builtinLabel: I18n.tr("Built-in bounce", "dock hover effect: the default bounce")
+                    readonly property var pluginIds: PluginService.dockHoverPluginIds
+
+                    function labelFor(effectId) {
+                        if (!effectId)
+                            return automaticLabel;
+                        if (effectId === "builtin")
+                            return builtinLabel;
+                        return PluginService.availablePlugins[effectId]?.name ?? effectId;
+                    }
+
+                    settingKey: "dockHoverEffect"
+                    tags: ["dock", "hover", "effect", "plugin"]
+                    resetStore: dock
+                    resetKeys: ["hoverEffect"]
+                    text: I18n.tr("Effect")
+                    currentValue: labelFor(dock.config?.hoverEffect ?? "")
+                    options: [automaticLabel, builtinLabel].concat(pluginIds.map(id => labelFor(id)))
+                    onValueChanged: value => {
+                        const index = options.indexOf(value);
+                        dock.setOption("hoverEffect", index <= 0 ? "" : index === 1 ? "builtin" : pluginIds[index - 2]);
+                    }
+                }
+            }
+        }
+
+        SettingsDeferred {
             when: dock.hasConfig
 
             SettingsToggleCard {
@@ -155,6 +196,20 @@ Item {
                         else
                             dock.setOption("magnificationProfile", "parabolic");
                     }
+                }
+
+                SettingsSliderRow {
+                    settingKey: "dockMagnificationSpeedDamping"
+                    tags: ["dock", "zoom", "magnification", "speed", "damping", "fast"]
+                    resetStore: dock
+                    resetKeys: ["magnificationSpeedDamping"]
+                    text: I18n.tr("Calm when moving fast", "dock setting: reduce magnification while the pointer moves quickly")
+                    value: dock.config?.magnificationSpeedDamping ?? 0
+                    minimum: 0
+                    maximum: 100
+                    step: 5
+                    unit: "%"
+                    onSliderValueChanged: value => dock.setOption("magnificationSpeedDamping", value)
                 }
 
                 SettingsToggleRow {

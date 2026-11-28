@@ -11,6 +11,7 @@ QtObject {
     property int position: SettingsData.Position.Bottom
     property real distance: 40
     property real offset: 0
+    property string effectId: ""
     readonly property bool enabled: !barHosted
     readonly property real direction: position === SettingsData.Position.Top || position === SettingsData.Position.Left ? 1 : -1
     readonly property real effectiveOffset: pluginEffect.item ? (pluginEffect.item.offset ?? 0) : offset
@@ -19,8 +20,8 @@ QtObject {
     readonly property real effectHighlight: Math.max(0, Math.min(1, pluginEffect.item?.highlight ?? 0))
 
     readonly property Loader pluginEffect: Loader {
-        active: root.enabled && !!PluginService.dockHoverComponent
-        sourceComponent: PluginService.dockHoverComponent
+        active: root.enabled && !!sourceComponent
+        sourceComponent: PluginService.dockHoverComponentFor(root.effectId)
         readonly property bool hovered: root.hovered
         readonly property bool suppressed: root.suppressed
         readonly property real direction: root.direction
