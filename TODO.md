@@ -38,13 +38,10 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [ ] Timer or alarm done as a takeover
 - [ ] Decide: should interceptors run when a user rule matches (today user rules win)
 
-## Dock
-
-
 ## Glass look (`GlassSurface`)
 
 - [x] `GlassSurface` + `glass.frag`: tint gradient, gradient outline, inner glow line, top highlight, inner shadow, noise, static sheen
-- [x] Settings: one shared style plus overrides for dock, island, side panels, popups (Theme → Surfaces → Glass look)
+- [x] Settings: one shared style plus overrides for dock, island, side panels, popups (Interface style → Glass look)
 - [x] Applied to dock, island, satellites, popouts
 - [x] Glass on connected dock and popups (flat corners where they join the bar)
 - [ ] Island embedded in the bar band: no glass (the bar paints that strip)
@@ -56,8 +53,6 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] Dock: rest to reveal, open on fast approach, ignore quick passes
 - [x] Island hover and bar hover popouts: "Ignore quick passes" toggles
 - [x] Debug log: `DMS_POINTER_INTENT_LOG=1`
-- [ ] Push to reveal: skipped, Wayland stops the pointer at the edge so a push can't be measured (rest time covers it)
-- [ ] Skip full-screen tracking (hyprctl polling costs idle CPU, evdev needs `input` group)
 
 ## Island
 
