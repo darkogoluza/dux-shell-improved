@@ -618,3 +618,13 @@ test("only a new or worse problem announces again", () => {
     assert.equal(activities.escalated(err, warn), false);
     assert.equal(activities.escalated(warn, clean), false);
 });
+
+test("one at a time breaks ties toward the newest activity, problems still first", () => {
+    const old = Object.assign(entry("a", "x", { persistent: true }), { createdAt: 100 });
+    const fresh = Object.assign(entry("b", "y", { persistent: true }), { createdAt: 200 });
+    const broken = Object.assign(entry("c", "z", { persistent: true, severity: "warning" }), { createdAt: 50 });
+    const names = list => list.map(item => item.source);
+    assert.deepEqual(names(activities.rankedEntries([old, fresh], "DP-1", "bar", [], {}, true)), ["b", "a"]);
+    assert.deepEqual(names(activities.rankedEntries([old, fresh], "DP-1", "bar", [], {}, false)), ["a", "b"]);
+    assert.deepEqual(names(activities.rankedEntries([old, fresh, broken], "DP-1", "bar", [], {}, true)), ["c", "b", "a"]);
+});

@@ -58,6 +58,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] Island plugins in `plugins/`: timer / pomodoro (with done takeover), system monitor, wallpaper rotation, Docker (info only), CI (`gh`)
 - [x] Per-source "Show for" and "Background" overrides; live face without close button
 - [x] Island order: per-source Show mode (always, quietly, only problems, never) and Priority, problems jump to the front and announce once, first activity keeps its label, plugin defaults; `island cycle` is already a keybind action
+- [x] One at a time: a single activity slot, newest wins ties, problems first, "+N" badge and `dms ipc call islandActivity next` to step through
 - [x] Dock: plugin `dockHover` effects (offset, scale, rotation, highlight) with a per-dock picker
 - [x] Dock: hide delay, shadow, hover reach, reveal strip, rest to reveal, open on fast approach, calmer magnification on fast moves
 - [x] Island and bar hover popouts: "Ignore quick passes"; `PointerIntent.js` with tests; `DMS_POINTER_INTENT_LOG=1`

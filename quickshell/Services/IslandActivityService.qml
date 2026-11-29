@@ -270,6 +270,12 @@ Singleton {
             return "ISLAND_ACTIVITY_CLEARED";
         }
 
+        function next(): string {
+            for (const session of root.sessions)
+                session.advance();
+            return "ISLAND_ACTIVITY_NEXT";
+        }
+
         function list(): string {
             return JSON.stringify(root.entries);
         }
