@@ -29,7 +29,7 @@ QtObject {
     signal openRequested(var entry)
 
     function accepts(entry) {
-        return enabled && Activities.matches(entry, screenName, barId, excludedSources);
+        return enabled && Activities.matches(entry, screenName, barId, excludedSources) && Activities.visible(entry, sourceOverrides?.[entry.source]);
     }
 
     // Ignores the slot limit, so an open activity stays open after losing its slot.

@@ -3,6 +3,9 @@
 var IPC_ACTIVITY_TTL = 8 * 60 * 60 * 1000;
 var MAX_ACTIVITY_TTL = 24 * 60 * 60 * 1000;
 
+var MODES = ["show", "quiet", "alerts", "hidden"];
+var USER_PRIORITIES = {highest: 100, high: 60, normal: 0, low: -20, lowest: -60};
+
 var CLICK_ACTIVITIES = ["live", "home", "media", "clipboard", "controlcenter", "notificationcenter", "weather", "launcher", "wallpaper"];
 
 // Island colours are Theme roles, never free colours: fill and on are Theme property names.
@@ -105,6 +108,7 @@ function normalize(source, id, payload, now) {
         expandedBackground: activityRole(payload.expandedBackground),
         foreground: activityRole(payload.foreground),
         severity: ["error", "warning"].indexOf(payload.severity) >= 0 ? payload.severity : "",
+        visibility: ["show", "quiet", "alerts"].indexOf(payload.visibility) >= 0 ? payload.visibility : "show",
         rings: Array.isArray(payload.rings) ? payload.rings.filter(ring => ring && typeof ring.value === "number" && isFinite(ring.value)).slice(0, 4).map(ring => ({value: Math.max(0, Math.min(1, ring.value)), label: text(ring.label, 16), caption: text(ring.caption, 32), color: RING_COLORS.indexOf(ring.color) >= 0 ? ring.color : "primary"})) : [],
         progressStart: text(payload.progressStart, 64),
         progressEnd: text(payload.progressEnd, 64),
@@ -129,19 +133,40 @@ function identity(entry) {
     return entry ? JSON.stringify([entry.source, entry.id]) : "";
 }
 
+// user mode wins
+function modeFor(entry, override) {
+    return MODES.indexOf(override?.mode) >= 0 ? override.mode : entry?.visibility ?? "show";
+}
+
+function visible(entry, override) {
+    const mode = modeFor(entry, override);
+    return mode !== "hidden" && (mode !== "alerts" || !!entry.severity);
+}
+
+// worse severity announces once
+function escalated(previous, entry) {
+    return !!entry.severity && entry.severity !== (previous?.severity ?? "") && !(previous?.severity === "error" && entry.severity === "warning");
+}
+
 function applyOverride(entry, override) {
     if (!entry || !override)
         return entry;
     const duration = Number(override.duration);
     const background = activityRole(override.background);
-    if (!(duration > 0) && !background)
+    const priority = USER_PRIORITIES[override.priority];
+    const quiet = modeFor(entry, override) === "quiet" && !escalated(null, entry);
+    if (!(duration > 0) && !background && priority === undefined && !quiet)
         return entry;
-    return Object.assign({}, entry, duration > 0 && entry.duration > 0 ? {duration: Math.min(duration, 3600000), durationSpecified: true} : {}, background ? {background: background, expandedBackground: background} : {});
+    return Object.assign({}, entry, duration > 0 && entry.duration > 0 ? {duration: Math.min(duration, 3600000), durationSpecified: true} : {}, background ? {background: background, expandedBackground: background} : {}, priority !== undefined ? {priority: priority} : {}, quiet ? {announce: false} : {});
+}
+
+function severityRank(entry) {
+    return entry.severity === "error" ? 2 : entry.severity === "warning" ? 1 : 0;
 }
 
 function stableEntries(entries, screen, barId, excludedSources, overrides, limit) {
     overrides = overrides || {};
-    return entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources)).map(entry => {
+    const sorted = entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources) && visible(entry, overrides[entry.source])).map(entry => {
         const override = overrides[entry.source] || {};
         const clickOverride = CLICK_ACTIVITIES.indexOf(override.clickActivity) >= 0;
         return Object.assign({}, applyOverride(entry, override), {
@@ -151,7 +176,9 @@ function stableEntries(entries, screen, barId, excludedSources, overrides, limit
             clickAction: clickOverride ? "" : entry.clickAction,
             clickTarget: clickOverride ? "" : entry.clickTarget
         });
-    }).sort((a, b) => b.priority - a.priority || (a.createdAt ?? a.updatedAt) - (b.createdAt ?? b.updatedAt) || (a.createdOrder ?? 0) - (b.createdOrder ?? 0)).slice(0, Math.max(0, Math.min(6, limit)));
+    }).sort((a, b) => severityRank(b) - severityRank(a) || b.priority - a.priority || (a.createdAt ?? a.updatedAt) - (b.createdAt ?? b.updatedAt) || (a.createdOrder ?? 0) - (b.createdOrder ?? 0)).slice(0, Math.max(0, Math.min(6, limit)));
+    // first keeps its label
+    return sorted.map((entry, index) => index === 0 || overrides[entry.source]?.compact ? entry : Object.assign({}, entry, {stableCompact: "icon"}));
 }
 
 function enqueue(queue, entry) {
