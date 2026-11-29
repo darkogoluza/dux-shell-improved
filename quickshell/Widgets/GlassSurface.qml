@@ -13,8 +13,8 @@ ShaderEffect {
 
     readonly property color _tint: Theme[style?.tint] ?? Theme.primary
     readonly property color _outline: Theme[style?.outlineColor] ?? Theme.surfaceText
-    readonly property color _light: Theme.surfaceText
-    readonly property color _shade: Theme.background
+    readonly property color _light: Theme.isLightMode ? Theme.background : Theme.surfaceText
+    readonly property color _shade: Theme.isLightMode ? Theme.surfaceText : Theme.background
 
     visible: !!style && width > 0 && height > 0
     fragmentShader: Qt.resolvedUrl("../Shaders/qsb/glass.frag.qsb")

@@ -862,11 +862,13 @@ FocusScope {
 
                     GlassSurface {
                         anchors.fill: parent
-                        style: usesConnectedFrameChrome || !dock.reveal ? null : SettingsData.glassFor("dock")
-                        topLeftRadius: Math.max(0, surfaceMotion.currentTopLeftRadius)
-                        topRightRadius: Math.max(0, surfaceMotion.currentTopRightRadius)
-                        bottomLeftRadius: Math.max(0, surfaceMotion.currentBottomLeftRadius)
-                        bottomRightRadius: Math.max(0, surfaceMotion.currentBottomRightRadius)
+                        readonly property bool joined: dockConnectedChrome.visible
+                        readonly property real joinedRadius: dockConnectedChrome.bodyRadius
+                        style: dock.reveal ? SettingsData.glassFor("dock") : null
+                        topLeftRadius: joined ? (dockConnectedChrome.barTop || dockConnectedChrome.barLeft ? 0 : joinedRadius) : Math.max(0, surfaceMotion.currentTopLeftRadius)
+                        topRightRadius: joined ? (dockConnectedChrome.barTop || dockConnectedChrome.barRight ? 0 : joinedRadius) : Math.max(0, surfaceMotion.currentTopRightRadius)
+                        bottomLeftRadius: joined ? (dockConnectedChrome.barBottom || dockConnectedChrome.barLeft ? 0 : joinedRadius) : Math.max(0, surfaceMotion.currentBottomLeftRadius)
+                        bottomRightRadius: joined ? (dockConnectedChrome.barBottom || dockConnectedChrome.barRight ? 0 : joinedRadius) : Math.max(0, surfaceMotion.currentBottomRightRadius)
                     }
 
                     onXChanged: dockChromeSync.schedule()

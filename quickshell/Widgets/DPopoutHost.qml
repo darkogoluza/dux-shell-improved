@@ -1805,6 +1805,17 @@ Item {
                                 border.width: chrome.surfaceBorderWidth
                             }
                         }
+
+                        GlassSurface {
+                            y: -root.topOverflow
+                            width: parent.width
+                            height: parent.height + root.topOverflow + root.bottomOverflow
+                            style: SettingsData.glassFor("popups")
+                            topLeftRadius: chrome.surfaceTopLeftRadius
+                            topRightRadius: chrome.surfaceTopRightRadius
+                            bottomLeftRadius: chrome.surfaceBottomLeftRadius
+                            bottomRightRadius: chrome.surfaceBottomRightRadius
+                        }
                     }
                 }
             }
