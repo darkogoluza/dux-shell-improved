@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import Quickshell.Io
 import qs.Common
 import qs.Services
@@ -13,7 +12,6 @@ PluginComponent {
     property var containers: []
     property var stats: ({})
     property int statsConsumers: 0
-    property string confirming: ""
 
     readonly property var running: containers.filter(container => container.state === "running")
     readonly property var problems: containers.filter(container => container.level !== "")
@@ -41,26 +39,6 @@ PluginComponent {
         });
     }
 
-    function request(action) {
-        if (action === "logs") {
-            const target = running[0] ?? containers[0];
-            if (target)
-                Quickshell.execDetached([SessionData.resolveTerminal() || "xterm", "-e", "docker", "logs", "-f", "--tail", "200", target.name]);
-            return;
-        }
-        if (confirming !== action) {
-            confirming = action;
-            confirmTimeout.restart();
-            return;
-        }
-        confirming = "";
-        const names = running.map(container => container.name);
-        if (names.length === 0)
-            return;
-        command.command = ["docker", action === "stop" ? "stop" : "restart"].concat(names);
-        command.running = true;
-    }
-
     Process {
         id: list
         command: ["docker", "ps", "-a", "--format", "{{json .}}"]
@@ -86,11 +64,6 @@ PluginComponent {
         }
     }
 
-    Process {
-        id: command
-        onExited: root.refresh()
-    }
-
     Timer {
         interval: root.intervalSeconds * 1000
         repeat: true
@@ -108,11 +81,5 @@ PluginComponent {
             if (!statsProcess.running)
                 statsProcess.running = true;
         }
-    }
-
-    Timer {
-        id: confirmTimeout
-        interval: 4000
-        onTriggered: root.confirming = ""
     }
 }

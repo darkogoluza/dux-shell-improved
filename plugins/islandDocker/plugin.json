@@ -1,7 +1,7 @@
 {
     "id": "islandDocker",
     "name": "Island Docker",
-    "description": "Running containers, problems, CPU and memory, with stop, restart and logs",
+    "description": "Running containers, problems, CPU and memory",
     "version": "1.1.0",
     "author": "dux-shell-improved",
     "type": "composite",

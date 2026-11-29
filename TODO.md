@@ -62,7 +62,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] Hero value shrinks to fit
 - [x] Live face has no close button; click away or move the pointer away to close
 - [x] System monitor face: sized to its content, title, readable captions
-- [x] Docker plugin: a row per container, problem states, CPU and memory while open, stop / restart all (confirm) and logs
+- [x] Docker plugin: a row per container, problem states, CPU and memory while open (no actions, by choice)
 - [ ] Per-activity spring, corners and glow (the island has one shape, so this needs a design first)
 - [ ] System monitor history chart (rings only for now)
 - [ ] Docker plugin: shell needs the `docker` group; started from a session before `usermod -aG docker` it sees nothing
