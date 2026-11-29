@@ -42,6 +42,27 @@ function speedDamping(speed, damping) {
     return 0.85 * strength(damping) / 100 * Math.min(1, Math.max(0, speed) / 2);
 }
 
+// Raw movement into the edge; positive while pushing against it.
+function pushInto(dx, dy, edge) {
+    switch (edge) {
+    case "top":
+        return -dy;
+    case "bottom":
+        return dy;
+    case "left":
+        return -dx;
+    case "right":
+        return dx;
+    }
+    return 0;
+}
+
+// px of raw push needed to reveal; 0 strength turns it off.
+function pushThreshold(value) {
+    const level = strength(value);
+    return level > 0 ? 400 - 3.5 * level : Infinity;
+}
+
 function trace(enabled, source, state, decision) {
     if (enabled && state)
         console.info(`pointer-intent ${source}: ${decision} speed=${state.speed.toFixed(2)} vx=${state.vx.toFixed(2)} vy=${state.vy.toFixed(2)}`);

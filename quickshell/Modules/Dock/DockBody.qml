@@ -389,6 +389,31 @@ FocusScope {
     }
 
     property bool pointerEngaged: false
+    property real pushed: 0
+    // Fork-only runtime type; upstream quickshell leaves this null.
+    property var relativePointer: null
+    property bool relativePointerMissing: false
+    readonly property bool pushWanted: dock.config.revealPush > 0 && dock.autoHide && !dock.reveal && dockMouseArea.containsMouse
+
+    onPushWantedChanged: {
+        pushed = 0;
+        if (pushWanted && !relativePointer && !relativePointerMissing) {
+            try {
+                relativePointer = Qt.createQmlObject("import Quickshell.Wayland; RelativePointer {}", dock, "relativePointer");
+                relativePointer.moved.connect((dx, dy) => {
+                    dock.pushed = Math.max(0, dock.pushed + Intent.pushInto(dx, dy, dock.edgeName));
+                    if (dock.pushed >= Intent.pushThreshold(dock.config.revealPush)) {
+                        Intent.trace(dock.intentLog, "dock", {speed: 0, vx: dx, vy: dy}, "push, open");
+                        dock.engagePointer();
+                    }
+                });
+            } catch (error) {
+                relativePointerMissing = true;
+            }
+        }
+        if (relativePointer)
+            relativePointer.enabled = pushWanted;
+    }
     readonly property bool intentLog: Quickshell.env("DMS_POINTER_INTENT_LOG") === "1"
     readonly property string edgeName: {
         switch (dock.config.position) {
