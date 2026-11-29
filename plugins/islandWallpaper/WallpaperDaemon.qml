@@ -6,24 +6,24 @@ import qs.Modules.Plugins
 PluginComponent {
     id: root
 
-    readonly property bool cycling: SessionData.wallpaperCyclingEnabled
+    readonly property string wallpaper: SessionData.wallpaperPath
+    property string last: ""
 
-    function publish() {
-        IslandActivityService.publish(root.pluginId, "rotation", {
-            title: I18n.tr("Wallpaper"),
+    onWallpaperChanged: {
+        const first = !last;
+        last = wallpaper;
+        if (first || !wallpaper)
+            return;
+        IslandActivityService.publish(root.pluginId, "changed", {
+            title: I18n.tr("New wallpaper"),
+            subtitle: wallpaper.split("/").pop(),
             icon: "wallpaper",
-            persistent: true,
-            compact: "icon",
-            stableCompact: "icon",
-            position: "right",
+            image: wallpaper,
+            duration: 6000,
             priorityClass: "low",
-            visibility: "quiet",
-            status: cycling ? I18n.tr("Rotating") : I18n.tr("Paused"),
-            actions: [{id: "prev", label: I18n.tr("Previous")}, {id: "next", label: I18n.tr("Next"), role: "primary"}, {id: "toggle", label: cycling ? I18n.tr("Pause") : I18n.tr("Resume")}]
+            actions: [{id: "prev", label: I18n.tr("Previous")}, {id: "next", label: I18n.tr("Next"), role: "primary"}]
         });
     }
-
-    onCyclingChanged: publish()
 
     Connections {
         target: IslandActivityService
@@ -34,10 +34,6 @@ PluginComponent {
                 WallpaperCyclingService.cycleNextManually();
             else if (action === "prev")
                 WallpaperCyclingService.cyclePrevManually();
-            else if (action === "toggle")
-                SessionData.setWallpaperCyclingEnabled(!root.cycling);
         }
     }
-
-    Component.onCompleted: publish()
 }

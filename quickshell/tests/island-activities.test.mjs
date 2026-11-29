@@ -628,3 +628,12 @@ test("one at a time breaks ties toward the newest activity, problems still first
     assert.deepEqual(names(activities.rankedEntries([old, fresh], "DP-1", "bar", [], {}, false)), ["a", "b"]);
     assert.deepEqual(names(activities.rankedEntries([old, fresh, broken], "DP-1", "bar", [], {}, true)), ["c", "b", "a"]);
 });
+
+test("an opened alert stays hidden until its content changes", () => {
+    const crash = entry("docker", "c", { persistent: true, severity: "error", status: "crash: Exited (3)" });
+    const seen = { [activities.identity(crash)]: activities.signature(crash) };
+    const show = list => activities.rankedEntries(list, "DP-1", "bar", [], {}, true, seen).length;
+    assert.equal(show([crash]), 0);
+    assert.equal(show([entry("docker", "c", { persistent: true, severity: "error", status: "crash2: Exited (1)" })]), 1);
+    assert.equal(show([entry("docker", "c", { persistent: true, status: "fine" })]), 1);
+});

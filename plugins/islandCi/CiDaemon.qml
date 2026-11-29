@@ -12,6 +12,10 @@ PluginComponent {
     property string lastRunId: ""
 
     function show(run) {
+        if (Date.now() - Date.parse(run.createdAt) > 30 * 60000) {
+            IslandActivityService.remove(root.pluginId, "run");
+            return;
+        }
         const key = `${run.databaseId}:${run.status}:${run.conclusion}`;
         if (key === lastRunId)
             return;
@@ -27,8 +31,7 @@ PluginComponent {
                 compact: "icon",
                 stableCompact: "icon",
                 position: "right",
-                status: I18n.tr("Running"),
-                visibility: "alerts"
+                status: I18n.tr("Running")
             });
             return;
         }
@@ -41,14 +44,14 @@ PluginComponent {
             persistent: failed,
             dismissible: failed,
             duration: failed ? 0 : 6000,
-            priorityClass: "high",
-            visibility: "alerts"
+            priorityClass: failed ? "high" : "normal",
+            visibility: failed ? "alerts" : "show"
         });
     }
 
     Process {
         id: gh
-        command: ["gh", "run", "list", "-R", root.repo, "-L", "1", "--json", "databaseId,status,conclusion,displayTitle,workflowName"]
+        command: ["gh", "run", "list", "-R", root.repo, "-L", "1", "--json", "databaseId,status,conclusion,displayTitle,workflowName,createdAt"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {

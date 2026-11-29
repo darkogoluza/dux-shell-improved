@@ -82,6 +82,7 @@ QtObject {
             return false;
         hoverOpenTimer.stop();
         hoverCloseTimer.stop();
+        IslandActivityService.markSeen(entry);
         selectedLiveEntry = entry;
         if (!liveActive)
             liveReturnActivity = idleActivity();

@@ -22,8 +22,8 @@ QtObject {
     readonly property string hostKey: JSON.stringify([screenName, barId])
     property bool oneAtATime: false
     property int rotation: 0
-    readonly property var rankedEntries: enabled && oneAtATime ? Activities.rankedEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, true) : []
-    readonly property var stableEntries: !enabled ? [] : oneAtATime ? rankedEntries.slice(rotation % Math.max(1, rankedEntries.length)).slice(0, 1) : Activities.stableEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, slotLimit)
+    readonly property var rankedEntries: enabled && oneAtATime ? Activities.rankedEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, true, IslandActivityService.seen) : []
+    readonly property var stableEntries: !enabled ? [] : oneAtATime ? rankedEntries.slice(rotation % Math.max(1, rankedEntries.length)).slice(0, 1) : Activities.stableEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, slotLimit, IslandActivityService.seen)
     readonly property int waitingCount: Math.max(0, rankedEntries.length - 1)
     readonly property string leadKey: Activities.identity(rankedEntries[0])
 
