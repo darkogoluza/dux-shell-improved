@@ -30,11 +30,3 @@ test("speed damping grows with speed and strength but never removes magnificatio
     assert.ok(intent.speedDamping(1, 100) < intent.speedDamping(3, 100));
     assert.ok(intent.speedDamping(99, 100) < 1);
 });
-
-test("push counts only movement into the dock's edge, and 0 strength never reveals", () => {
-    assert.equal(intent.pushInto(0, 5, "bottom"), 5);
-    assert.equal(intent.pushInto(0, 5, "top"), -5);
-    assert.equal(intent.pushInto(-4, 0, "left"), 4);
-    assert.equal(intent.pushThreshold(0), Infinity);
-    assert.ok(intent.pushThreshold(100) < intent.pushThreshold(10));
-});

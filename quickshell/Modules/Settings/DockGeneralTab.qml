@@ -147,22 +147,6 @@ Item {
                 }
 
                 SettingsSliderRow {
-                    settingKey: "dockRevealPush"
-                    tags: ["dock", "autohide", "reveal", "push", "edge", "pressure"]
-                    resetStore: dock
-                    resetKeys: ["revealPush"]
-                    visible: ((dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)) && (dock.config?.revealDwell ?? 0) > 0
-                    text: I18n.tr("Push to reveal", "dock setting: show the dock when the mouse keeps pushing against the screen edge")
-                    description: I18n.tr("Keep moving the mouse into the edge to show the dock. Higher values need less push", "dock push to reveal slider description")
-                    value: dock.config?.revealPush ?? 0
-                    minimum: 0
-                    maximum: 100
-                    step: 5
-                    unit: "%"
-                    onSliderValueChanged: value => dock.setOption("revealPush", value)
-                }
-
-                SettingsSliderRow {
                     settingKey: "dockRevealApproach"
                     tags: ["dock", "autohide", "reveal", "approach", "speed", "fast", "edge"]
                     resetStore: dock

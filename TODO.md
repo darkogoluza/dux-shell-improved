@@ -56,8 +56,8 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] Dock: rest to reveal, open on fast approach, ignore quick passes
 - [x] Island hover and bar hover popouts: "Ignore quick passes" toggles
 - [x] Debug log: `DMS_POINTER_INTENT_LOG=1`
-- [x] Push to reveal: `RelativePointer` type in dux-qt-base (relative-pointer-unstable-v1), dock slider, off by default
-- [x] Full-screen tracking: decided against (idle CPU from polling, evdev needs `input` group)
+- [ ] Push to reveal: skipped, Wayland stops the pointer at the edge so a push can't be measured (rest time covers it)
+- [ ] Skip full-screen tracking (hyprctl polling costs idle CPU, evdev needs `input` group)
 
 ## Island
 
