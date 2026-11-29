@@ -1,0 +1,13 @@
+{
+    "id": "islandSysmon",
+    "name": "Island System Monitor",
+    "description": "CPU, memory and temperature rings on the island",
+    "version": "1.0.0",
+    "author": "dux-shell-improved",
+    "type": "composite",
+    "icon": "monitoring",
+    "components": {
+        "daemon": "./SysmonDaemon.qml",
+        "islandExpanded": "./SysmonExpanded.qml"
+    }
+}

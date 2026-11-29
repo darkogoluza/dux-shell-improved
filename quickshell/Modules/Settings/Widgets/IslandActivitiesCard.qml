@@ -158,6 +158,22 @@ Column {
                     currentValue: root.sourceOverride(sourceOptions.modelData, "clickActivity")
                     onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "clickActivity", value)
                 }
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Show for", "island activity settings: how long an announcement stays") + " · " + sourceOptions.modelData
+                    optionValues: ["activity", "2000", "5000", "10000", "30000"]
+                    options: [I18n.tr("Set by activity", "island activity settings"), "2 s", "5 s", "10 s", "30 s"]
+                    currentValue: root.sourceOverride(sourceOptions.modelData, "duration")
+                    onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "duration", value)
+                }
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Background", "island activity settings: surface color") + " · " + sourceOptions.modelData
+                    optionValues: ["activity", "primaryContainer", "secondaryContainer", "tertiaryContainer", "error", "warning"]
+                    options: [I18n.tr("Set by activity", "island activity settings"), I18n.tr("Primary"), I18n.tr("Secondary"), I18n.tr("Tertiary"), I18n.tr("Error"), I18n.tr("Warning")]
+                    currentValue: root.sourceOverride(sourceOptions.modelData, "background")
+                    onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "background", value)
+                }
             }
         }
     }

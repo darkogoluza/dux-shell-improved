@@ -19,6 +19,8 @@ Column {
         textFormat: Text.PlainText
         color: root.color
         font.pixelSize: root.large ? Theme.fontSizeDisplay : Theme.fontSizeXXLarge
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: Theme.fontSizeLarge
         font.weight: Theme.fontWeightBold
         elide: Text.ElideRight
     }

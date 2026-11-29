@@ -129,12 +129,22 @@ function identity(entry) {
     return entry ? JSON.stringify([entry.source, entry.id]) : "";
 }
 
+function applyOverride(entry, override) {
+    if (!entry || !override)
+        return entry;
+    const duration = Number(override.duration);
+    const background = activityRole(override.background);
+    if (!(duration > 0) && !background)
+        return entry;
+    return Object.assign({}, entry, duration > 0 && entry.duration > 0 ? {duration: Math.min(duration, 3600000), durationSpecified: true} : {}, background ? {background: background, expandedBackground: background} : {});
+}
+
 function stableEntries(entries, screen, barId, excludedSources, overrides, limit) {
     overrides = overrides || {};
     return entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources)).map(entry => {
         const override = overrides[entry.source] || {};
         const clickOverride = CLICK_ACTIVITIES.indexOf(override.clickActivity) >= 0;
-        return Object.assign({}, entry, {
+        return Object.assign({}, applyOverride(entry, override), {
             position: ["left", "center", "right"].indexOf(override.position) >= 0 ? override.position : entry.position,
             stableCompact: ["icon", "label"].indexOf(override.compact) >= 0 ? override.compact : entry.stableCompact,
             clickActivity: clickOverride ? override.clickActivity : entry.clickActivity,

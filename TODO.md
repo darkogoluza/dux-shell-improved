@@ -56,13 +56,13 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## Island
 
-- [ ] Plugins: timer / pomodoro, CI status, Docker, recording / mic (`PrivacyService`), calendar (`CalendarService`)
-- [ ] System monitor face using rings (`SysmonHistory.js` for a timeline)
-- [ ] Wallrotate controls (`WallpaperCyclingService`)
-- [ ] Media face tinted from album art (`MediaAccentService`)
-- [ ] Custom home view: extend `islandHomeLayout` to left and right groups
-- [ ] Per-activity behavior and look via `islandActivitySourceOverrides` (hover / click rules, duration, spring, corner, glow)
-- [ ] Hero value size: check it fits the expanded island
+- [x] Plugins in `plugins/`: timer / pomodoro, system monitor rings, wallpaper rotation, mic / camera / screen share, calendar, Docker, CI (`gh`)
+- [x] Media face tint from album art (island setting, off by default)
+- [x] Custom home view: already in 2.2 (Island widgets list, groups around the clock)
+- [x] Per-source "Show for" and "Background" overrides in Live activities
+- [x] Hero value shrinks to fit
+- [ ] Per-activity spring, corners and glow (the island has one shape, so this needs a design first)
+- [ ] System monitor history chart (rings only for now)
 
 ## Config
 

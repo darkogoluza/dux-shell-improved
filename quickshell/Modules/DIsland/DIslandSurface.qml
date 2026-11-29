@@ -97,8 +97,9 @@ Item {
     readonly property color effectiveSurfaceColor: {
         if (root.ownColor)
             return Theme.withAlpha(root.controller.roleFill(root.surfaceRole), root.islandOpacity);
-        return root.embedded ? root.bandColor : root.highContrast ? Theme.highContrastSurface : Theme.withAlpha(root.surfaceColor, root.islandOpacity);
+        return root.embedded ? root.bandColor : root.highContrast ? Theme.highContrastSurface : Theme.withAlpha(root.mediaTinted ? Theme.blend(root.surfaceColor, MediaAccentService.accent, 0.18) : root.surfaceColor, root.islandOpacity);
     }
+    readonly property bool mediaTinted: SettingsData.islandSetting(root.controller.barConfig, "islandMediaTint") === true && MediaAccentService.artAccent && root.controller.expanded && root.controller.activeActivity === "media"
     readonly property real surfaceOpacity: root.effectiveSurfaceColor.a
     readonly property bool shadowEnabled: !root.chromeless && root.surfaceOpacity > 0 && Theme.elevationEnabled && SettingsData.barElevationEnabled
     readonly property string autoBarShadowDirection: root.controller.edge

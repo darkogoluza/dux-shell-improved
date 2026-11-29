@@ -1,0 +1,12 @@
+{
+    "id": "islandWallpaper",
+    "name": "Island Wallpaper Rotation",
+    "description": "Next, previous and pause wallpaper rotation from the island",
+    "version": "1.0.0",
+    "author": "dux-shell-improved",
+    "type": "composite",
+    "icon": "wallpaper",
+    "components": {
+        "daemon": "./WallpaperDaemon.qml"
+    }
+}

@@ -52,6 +52,7 @@ QtObject {
     function enqueue(entry) {
         if (!accepts(entry) || !canEnqueue(entry))
             return false;
+        entry = Activities.applyOverride(entry, sourceOverrides?.[entry.source]);
         if (!entry.durationSpecified)
             entry = Object.assign({}, entry, {duration: defaultDuration});
         if (Activities.identity(current) === Activities.identity(entry)) {
