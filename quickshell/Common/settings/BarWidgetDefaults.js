@@ -46,6 +46,7 @@ var ISLAND_DEFAULTS = {
     islandInteractionMode: "hybrid",
     islandHoverOpenDelay: 150,
     islandHoverCloseDelay: 150,
+    islandHoverIgnoreFlicks: false,
     islandPalette: "default",
     islandHighContrast: false,
     islandDashTabs: false,

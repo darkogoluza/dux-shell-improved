@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import qs.Common
 import qs.Services
 import qs.Modals.Clipboard
@@ -9,6 +10,7 @@ import qs.Modules.ControlCenter
 import qs.Modules.DBar
 import qs.Modules.DDash
 import "../../Common/IslandActivities.js" as Activities
+import "../../Common/PointerIntent.js" as Intent
 
 QtObject {
     id: root
@@ -204,6 +206,9 @@ QtObject {
     property bool suspendedExpanded: false
     property bool suspendedKeyboardDismissRequested: false
     property int hoverOpenDelay: 150
+    property bool hoverIgnoreFlicks: false
+    property var hoverIntent: null
+    readonly property bool intentLog: Quickshell.env("DMS_POINTER_INTENT_LOG") === "1"
     property bool hoverExpandBlocked: false
     // A click while hover is blocked only closes the blocking popout; hover can then open the island.
     signal blockingPopoutDismissRequested
@@ -1281,6 +1286,13 @@ QtObject {
     }
 
     function pointerMoved(gx, gy) {
+        if (hoverIgnoreFlicks && pointerInside && hoverOpenTimer.running) {
+            hoverIntent = Intent.track(hoverIntent, gx, gy, Date.now());
+            const flick = Intent.tooFast(hoverIntent);
+            Intent.trace(intentLog, "island", hoverIntent, flick ? "flick, wait" : "steady");
+            if (flick)
+                hoverOpenTimer.restart();
+        }
         if (!safeZoneHeld || !pointerInside)
             return;
         if (inHoverSafeZone(gx, gy)) {
@@ -1296,6 +1308,7 @@ QtObject {
         const wasHeld = safeZoneHeld;
         safeZoneHeld = inside === true && inHoverSafeZone(gx, gy);
         pointerInside = inside === true;
+        hoverIntent = null;
         if (wasHeld && !safeZoneHeld)
             safeZoneLeft();
         syncNotificationTimeout(!pointerInside);

@@ -42,6 +42,11 @@ function speedDamping(speed, damping) {
     return 0.85 * strength(damping) / 100 * Math.min(1, Math.max(0, speed) / 2);
 }
 
+function trace(enabled, source, state, decision) {
+    if (enabled && state)
+        console.info(`pointer-intent ${source}: ${decision} speed=${state.speed.toFixed(2)} vx=${state.vx.toFixed(2)} vy=${state.vy.toFixed(2)}`);
+}
+
 function tooFast(state) {
     return !!state && state.speed > 1;
 }

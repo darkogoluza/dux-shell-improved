@@ -2,7 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Common
+import Quickshell
 import qs.Services
+import "../../Common/PointerIntent.js" as Intent
 
 Item {
     id: root
@@ -20,6 +22,9 @@ Item {
     property string activeHoverTrigger: ""
     readonly property bool hoverPopoutsEnabled: barConfig?.hoverPopouts ?? false
     readonly property int hoverPopoutDelay: Math.max(0, barConfig?.hoverPopoutDelay ?? 150)
+    readonly property bool hoverIgnoreFlicks: barConfig?.hoverPopoutIgnoreFlicks === true
+    readonly property bool intentLog: Quickshell.env("DMS_POINTER_INTENT_LOG") === "1"
+    property var _hoverIntent: null
 
     property real _lastHoverGlobalX: 0
     property real _lastHoverGlobalY: 0
@@ -164,6 +169,15 @@ Item {
         _lastHoverGlobalX = gx;
         _lastHoverGlobalY = gy;
         _barHovered = true;
+        if (hoverIgnoreFlicks && _hoverIntentTimer.running) {
+            _hoverIntent = Intent.track(_hoverIntent, gx, gy, Date.now());
+            const flick = Intent.tooFast(_hoverIntent);
+            Intent.trace(intentLog, "bar", _hoverIntent, flick ? "flick, wait" : "steady");
+            if (flick)
+                _hoverIntentTimer.restart();
+        } else {
+            _hoverIntent = null;
+        }
         PopoutManager.updateHoverCursor(gx, gy);
         if (hoverPopoutsEnabled)
             _hitTestPending = true;

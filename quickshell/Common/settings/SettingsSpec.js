@@ -1888,7 +1888,8 @@ var LOCAL_SPEC = {
                 shadowDirection: "top",
                 clickThrough: false,
                 hoverPopouts: false,
-                hoverPopoutDelay: 150
+                hoverPopoutDelay: 150,
+                hoverPopoutIgnoreFlicks: false
             }
         ],
         onChange: "updateBarConfigs"

@@ -508,6 +508,16 @@ Item {
                         });
                     }
                 }
+
+                SettingsToggleRow {
+                    visible: (bar.selectedBarConfig?.hoverPopouts ?? false) && (bar.selectedBarConfig?.hoverPopoutDelay ?? 150) > 0
+                    text: I18n.tr("Ignore quick passes", "island settings: hover only opens once the pointer slows down")
+                    description: I18n.tr("Waits until the pointer slows down before opening on hover", "island ignore quick passes description")
+                    checked: bar.selectedBarConfig?.hoverPopoutIgnoreFlicks ?? false
+                    onToggled: checked => SettingsData.updateBarConfig(bar.selectedBarId, {
+                            hoverPopoutIgnoreFlicks: checked
+                        })
+                }
             }
         }
 

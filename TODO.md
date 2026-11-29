@@ -52,11 +52,11 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## Pointer intent
 
-- [ ] `PointerIntent` (.js + small QML wrapper): speed, direction, dwell; `approaching`, `dwelling`, `flickedPast`; no idle timers
-- [ ] Rules: stop to open, ignore flicks, push to reveal, open early on approach
-- [ ] Wire into island hover timers, `DBarHoverController`, dock reveal
-- [ ] Debug log behind a flag
-- [ ] Tests for the detector math
+- [x] `PointerIntent.js`: speed, direction, flick and approach checks, with tests; no idle timers
+- [x] Dock: rest to reveal, open on fast approach, ignore quick passes
+- [x] Island hover and bar hover popouts: "Ignore quick passes" toggles
+- [x] Debug log: `DMS_POINTER_INTENT_LOG=1`
+- [ ] Push to reveal: skipped, Wayland stops the pointer at the edge so a push can't be measured (rest time covers it)
 - [ ] Skip full-screen tracking (hyprctl polling costs idle CPU, evdev needs `input` group)
 
 ## Island

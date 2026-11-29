@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Quickshell
 import qs.Common
 import qs.Services
 import qs.Widgets
@@ -388,6 +389,7 @@ FocusScope {
     }
 
     property bool pointerEngaged: false
+    readonly property bool intentLog: Quickshell.env("DMS_POINTER_INTENT_LOG") === "1"
     readonly property string edgeName: {
         switch (dock.config.position) {
         case SettingsData.Position.Top:
@@ -719,10 +721,13 @@ FocusScope {
                     return;
                 dock.intentState = Intent.track(dock.intentState, mouse.x, mouse.y, Date.now());
                 if (Intent.approaching(dock.intentState, dock.edgeName, dock.config.revealApproach)) {
+                    Intent.trace(dock.intentLog, "dock", dock.intentState, "approach, open");
                     dock.engagePointer();
                     return;
                 }
-                if (Intent.tooFast(dock.intentState))
+                const flick = Intent.tooFast(dock.intentState);
+                Intent.trace(dock.intentLog, "dock", dock.intentState, flick ? "flick, wait" : "steady");
+                if (flick)
                     intentTimer.restart();
             }
             property var currentScreen: modelData ? modelData : dock.screen
