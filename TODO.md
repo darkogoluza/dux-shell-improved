@@ -40,14 +40,14 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## Dock
 
-- [ ] Glass look with dock overrides
 
 ## Glass look (`GlassSurface`)
 
-- [ ] Component on top of `BackdropBlur`: gradient fill and stroke, inner glow line, top highlight, inner shadow
-- [ ] Noise / sheen shader, static unless sheen is on
-- [ ] Theme tokens: one global set, overrides for dock, island, satellites, popups
-- [ ] Apply to dock, island, satellites, popouts
+- [x] `GlassSurface` + `glass.frag`: tint gradient, gradient outline, inner glow line, top highlight, inner shadow, noise, static sheen
+- [x] Settings: one shared style plus overrides for dock, island, side panels, popups (Theme → Surfaces → Glass look)
+- [x] Applied to dock, island, satellites, popouts
+- [ ] Connected-frame mode surfaces (drawn by their own shaders, no glass yet)
+- [ ] Check the look on light themes (highlight uses surfaceText, shade uses background)
 
 ## Pointer intent
 

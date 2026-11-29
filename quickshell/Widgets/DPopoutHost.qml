@@ -1930,6 +1930,14 @@ Item {
                         radius: Theme.windowRadius
                         color: Theme.readableSurface
                     }
+
+                    GlassSurface {
+                        y: -root.topOverflow
+                        width: parent.width
+                        height: parent.height + root.topOverflow + root.bottomOverflow
+                        style: root._fluidMotionActive ? null : SettingsData.glassFor("popups")
+                        radius: Theme.windowRadius
+                    }
                 }
 
                 Rectangle {

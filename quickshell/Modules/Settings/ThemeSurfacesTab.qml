@@ -257,6 +257,222 @@ Column {
 
     SettingsDeferred {
         SettingsCard {
+            id: glassCard
+
+            readonly property var targets: ["all", "dock", "island", "satellites", "popups"]
+            readonly property var targetLabels: [I18n.tr("Everything", "glass look target"), I18n.tr("Dock"), I18n.tr("Island"), I18n.tr("Side panels", "glass look target: island satellites"), I18n.tr("Popups", "glass look target")]
+            readonly property var colorRoles: ["primary", "secondary", "tertiary", "surfaceText", "outline"]
+            readonly property var colorLabels: [I18n.tr("Primary"), I18n.tr("Secondary"), I18n.tr("Tertiary"), I18n.tr("Text", "glass color role: surface text"), I18n.tr("Outline")]
+            property string target: "all"
+            readonly property var values: {
+                SettingsData.glassStyle;
+                SettingsData.glassSurfaces;
+                return SettingsData.glassValues(target);
+            }
+            readonly property bool targetEnabled: target === "all" || SettingsData.glassSurfaces?.[target]?.enabled !== false
+            readonly property bool editable: SettingsData.glassEnabled && targetEnabled
+
+            tab: "theme"
+            tags: ["glass", "frosted", "outline", "highlight", "noise", "sheen", "gradient"]
+            title: I18n.tr("Glass look", "settings card: glass effect on dock, island, side panels and popups")
+            settingKey: "glassLook"
+
+            SettingsToggleRow {
+                tab: "theme"
+                tags: ["glass", "enable"]
+                settingKey: "glassEnabled"
+                text: I18n.tr("Glass look", "settings card: glass effect on dock, island, side panels and popups")
+                checked: SettingsData.glassEnabled
+                onToggled: checked => SettingsData.set("glassEnabled", checked)
+            }
+
+            SettingsDropdownRow {
+                tab: "theme"
+                tags: ["glass", "dock", "island", "popups", "override"]
+                settingKey: "glassTarget"
+                visible: SettingsData.glassEnabled
+                text: I18n.tr("Edit for", "glass look: which surface the sliders change")
+                currentValue: glassCard.targetLabels[glassCard.targets.indexOf(glassCard.target)]
+                options: glassCard.targetLabels
+                onValueChanged: value => glassCard.target = glassCard.targets[Math.max(0, glassCard.targetLabels.indexOf(value))]
+            }
+
+            SettingsToggleRow {
+                tab: "theme"
+                tags: ["glass", "override"]
+                settingKey: "glassTargetEnabled"
+                visible: SettingsData.glassEnabled && glassCard.target !== "all"
+                text: I18n.tr("Use glass here", "glass look: turn the effect on for this surface")
+                checked: glassCard.targetEnabled
+                onToggled: checked => SettingsData.setGlassValue(glassCard.target, "enabled", checked ? undefined : false)
+            }
+
+            SettingsDropdownRow {
+                tab: "theme"
+                tags: ["glass", "tint", "color"]
+                settingKey: "glassTint"
+                visible: glassCard.editable
+                text: I18n.tr("Tint color", "glass look setting")
+                currentValue: glassCard.colorLabels[Math.max(0, glassCard.colorRoles.indexOf(glassCard.values.tint))]
+                options: glassCard.colorLabels
+                onValueChanged: value => SettingsData.setGlassValue(glassCard.target, "tint", glassCard.colorRoles[Math.max(0, glassCard.colorLabels.indexOf(value))])
+            }
+
+            SettingsDropdownRow {
+                tab: "theme"
+                tags: ["glass", "outline", "border", "color"]
+                settingKey: "glassOutlineColor"
+                visible: glassCard.editable
+                text: I18n.tr("Outline color", "glass look setting")
+                currentValue: glassCard.colorLabels[Math.max(0, glassCard.colorRoles.indexOf(glassCard.values.outlineColor))]
+                options: glassCard.colorLabels
+                onValueChanged: value => SettingsData.setGlassValue(glassCard.target, "outlineColor", glassCard.colorRoles[Math.max(0, glassCard.colorLabels.indexOf(value))])
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "outline", "border", "width"]
+                settingKey: "glass_outlineWidth"
+                visible: glassCard.editable
+                text: I18n.tr("Outline width", "glass look setting")
+                value: glassCard.values.outlineWidth ?? 1
+                minimum: 0
+                maximum: 4
+                step: 1
+                unit: "px"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "outlineWidth", value)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "tinttop"]
+                settingKey: "glass_tintTop"
+                visible: glassCard.editable
+                text: I18n.tr("Tint at top", "glass look setting")
+                value: Math.round((glassCard.values.tintTop ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "tintTop", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "tintbottom"]
+                settingKey: "glass_tintBottom"
+                visible: glassCard.editable
+                text: I18n.tr("Tint at bottom", "glass look setting")
+                value: Math.round((glassCard.values.tintBottom ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "tintBottom", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "outlinetop"]
+                settingKey: "glass_outlineTop"
+                visible: glassCard.editable
+                text: I18n.tr("Outline at top", "glass look setting")
+                value: Math.round((glassCard.values.outlineTop ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "outlineTop", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "outlinebottom"]
+                settingKey: "glass_outlineBottom"
+                visible: glassCard.editable
+                text: I18n.tr("Outline at bottom", "glass look setting")
+                value: Math.round((glassCard.values.outlineBottom ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "outlineBottom", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "innerglow"]
+                settingKey: "glass_innerGlow"
+                visible: glassCard.editable
+                text: I18n.tr("Inner glow line", "glass look setting")
+                value: Math.round((glassCard.values.innerGlow ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "innerGlow", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "highlight"]
+                settingKey: "glass_highlight"
+                visible: glassCard.editable
+                text: I18n.tr("Top highlight", "glass look setting")
+                value: Math.round((glassCard.values.highlight ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "highlight", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "innershadow"]
+                settingKey: "glass_innerShadow"
+                visible: glassCard.editable
+                text: I18n.tr("Inner shadow", "glass look setting")
+                value: Math.round((glassCard.values.innerShadow ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "innerShadow", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "noise"]
+                settingKey: "glass_noise"
+                visible: glassCard.editable
+                text: I18n.tr("Noise", "glass look setting")
+                value: Math.round((glassCard.values.noise ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "noise", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["glass", "sheen"]
+                settingKey: "glass_sheen"
+                visible: glassCard.editable
+                text: I18n.tr("Sheen", "glass look setting")
+                value: Math.round((glassCard.values.sheen ?? 0) * 100)
+                minimum: 0
+                maximum: 100
+                step: 5
+                unit: "%"
+                onSliderValueChanged: value => SettingsData.setGlassValue(glassCard.target, "sheen", value / 100)
+            }
+        }
+    }
+
+    SettingsDeferred {
+        SettingsCard {
             tab: "theme"
             tags: ["corner", "radius", "rounded", "square", "fixed", "material", "shape", "window"]
             title: I18n.tr("Corners")

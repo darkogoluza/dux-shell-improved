@@ -20,6 +20,7 @@ import "../DCommon/Common/settings/SpecUtil.js" as SpecUtil
 import "settings/BarWidgetDefaults.js" as WidgetDefaults
 import "settings/DockConfig.js" as DockConfig
 import "settings/DensityPresets.js" as DensityPresets
+import "Glass.js" as Glass
 
 Singleton {
     id: root
@@ -372,6 +373,23 @@ Singleton {
     property bool blurBorderSeeded: Spec.SPEC.blurBorderSeeded.def
     onBlurBorderSeededChanged: saveSettings()
     property bool blurForegroundLayers: Spec.SPEC.blurForegroundLayers.def
+    property bool glassEnabled: Spec.SPEC.glassEnabled.def
+    property var glassStyle: Spec.SPEC.glassStyle.def
+    property var glassSurfaces: Spec.SPEC.glassSurfaces.def
+
+    function glassFor(surface) {
+        return Glass.resolve(glassEnabled, glassStyle, glassSurfaces, surface);
+    }
+
+    function glassValues(target) {
+        return Glass.values(glassStyle, glassSurfaces, target);
+    }
+
+    function setGlassValue(target, key, value) {
+        const next = Glass.withValue(glassStyle, glassSurfaces, target, key, value);
+        set("glassStyle", next.base);
+        set("glassSurfaces", next.surfaces);
+    }
     onBlurForegroundLayersChanged: saveSettings()
     property real foregroundLayerTransparency: Spec.SPEC.foregroundLayerTransparency.def
     property real blurLayerOutlineOpacity: Spec.SPEC.blurLayerOutlineOpacity.def

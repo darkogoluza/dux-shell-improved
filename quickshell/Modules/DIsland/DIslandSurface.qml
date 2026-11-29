@@ -473,6 +473,15 @@ Item {
             bottomRightRadius: parent.bottomRightRadius
         }
 
+        GlassSurface {
+            anchors.fill: parent
+            style: root.embedded ? null : SettingsData.glassFor("island")
+            topLeftRadius: parent.topLeftRadius
+            topRightRadius: parent.topRightRadius
+            bottomLeftRadius: parent.bottomLeftRadius
+            bottomRightRadius: parent.bottomRightRadius
+        }
+
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.LeftButton | Qt.RightButton

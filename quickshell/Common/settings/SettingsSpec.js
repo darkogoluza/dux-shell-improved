@@ -617,6 +617,15 @@ var LOCAL_SPEC = {
     blurForegroundLayers: {
         def: true
     },
+    glassEnabled: {
+        def: false
+    },
+    glassStyle: {
+        def: {}
+    },
+    glassSurfaces: {
+        def: {}
+    },
     foregroundLayerTransparency: {
         def: 1.0,
         coerce: Util.percentToUnit

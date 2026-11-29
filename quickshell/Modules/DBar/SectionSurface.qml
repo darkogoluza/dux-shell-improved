@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Modules.SurfaceWidgets
+import qs.Widgets
 
 Item {
     id: root
@@ -19,6 +20,7 @@ Item {
     property real sweep: 0
     property bool gothEnabled: false
     property color fillColor: "transparent"
+    property var glassStyle: null
     property real clearEdge: NaN
     property real dpr: 1
     property bool paintedElsewhere: false
@@ -87,6 +89,15 @@ Item {
             topRightRadius: 0
             bottomLeftRadius: root.startAttached ? 0 : root.cornerR
             bottomRightRadius: root.endAttached ? 0 : root.cornerR
+        }
+
+        GlassSurface {
+            anchors.fill: body
+            style: root.glassStyle
+            topLeftRadius: body.topLeftRadius
+            topRightRadius: body.topRightRadius
+            bottomLeftRadius: body.bottomLeftRadius
+            bottomRightRadius: body.bottomRightRadius
         }
 
         GothCorner {

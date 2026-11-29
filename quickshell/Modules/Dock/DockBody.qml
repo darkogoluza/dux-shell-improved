@@ -860,6 +860,15 @@ FocusScope {
                         color: dock.surfaceColor
                     }
 
+                    GlassSurface {
+                        anchors.fill: parent
+                        style: usesConnectedFrameChrome || !dock.reveal ? null : SettingsData.glassFor("dock")
+                        topLeftRadius: Math.max(0, surfaceMotion.currentTopLeftRadius)
+                        topRightRadius: Math.max(0, surfaceMotion.currentTopRightRadius)
+                        bottomLeftRadius: Math.max(0, surfaceMotion.currentBottomLeftRadius)
+                        bottomRightRadius: Math.max(0, surfaceMotion.currentBottomRightRadius)
+                    }
+
                     onXChanged: dockChromeSync.schedule()
                     onYChanged: dockChromeSync.schedule()
                     onWidthChanged: dockChromeSync.schedule()
