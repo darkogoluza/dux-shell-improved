@@ -29,7 +29,7 @@ QtObject {
 
     onLeadKeyChanged: rotation = 0
 
-    function advance() {
+    function showNext() {
         if (rankedEntries.length > 1)
             rotation = (rotation + 1) % rankedEntries.length;
     }

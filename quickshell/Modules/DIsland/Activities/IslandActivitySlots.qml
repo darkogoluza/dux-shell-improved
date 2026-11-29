@@ -155,7 +155,7 @@ Item {
             color: hovered || pressed ? Theme.surfaceTextHover : "transparent"
             Accessible.name: I18n.tr("Next activity", "island: badge that steps to the next waiting activity")
             onPressed: root.controller.hoverOpenTimer.stop()
-            onClicked: root.controller.presentationSession?.advance()
+            onClicked: root.controller.presentationSession?.showNext()
 
             contentItem: StyledText {
                 id: badgeText
