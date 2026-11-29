@@ -239,15 +239,6 @@ SettingsCard {
     }
 
     SettingsToggleRow {
-        settingKey: root.keyPrefix + "MediaTint"
-        tags: ["island", "media", "album", "art", "tint", "color"]
-        visible: !root.isDot
-        text: I18n.tr("Tint from album art", "island media face: color the island from the cover art")
-        checked: root.store.setting("islandMediaTint") === true
-        onToggled: checked => root.store.apply("islandMediaTint", checked)
-    }
-
-    SettingsToggleRow {
         settingKey: root.keyPrefix + "MediaScrollLyrics"
         tags: ["island", "media", "lyrics", "scroll", "compact"]
         visible: !root.isDot && root.store.setting("islandMediaLyrics")

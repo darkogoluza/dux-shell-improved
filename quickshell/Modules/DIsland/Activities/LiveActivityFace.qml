@@ -72,7 +72,8 @@ Item {
             if (button?.enabled)
                 target = button;
         }
-        target = target ?? dismissButton;
+        if (!target)
+            return false;
         if (typeof target.focusFace === "function")
             return target.focusFace() === true;
         target.forceActiveFocus(Qt.TabFocusReason);
@@ -241,7 +242,7 @@ Item {
             }
 
             Column {
-                width: Math.max(0, parent.width - (root.expanded ? Theme.iconSizeLarge : root.controller.compactIconSize) - parent.spacing - (root.expanded ? dismissButton.width + parent.spacing : 0))
+                width: Math.max(0, parent.width - (root.expanded ? Theme.iconSizeLarge : root.controller.compactIconSize) - parent.spacing)
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !root.iconOnly
                 spacing: root.expanded ? Theme.spacingXXS : 0
@@ -268,16 +269,6 @@ Item {
                     wrapMode: Text.NoWrap
                     elide: Text.ElideRight
                 }
-            }
-
-            DActionButton {
-                id: dismissButton
-                visible: root.expanded
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "close"
-                iconColor: root.foreground
-                Accessible.name: I18n.tr("Close")
-                onClicked: root.controller.requestCollapse()
             }
         }
 

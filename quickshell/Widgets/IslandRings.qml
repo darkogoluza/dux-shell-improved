@@ -6,7 +6,8 @@ Row {
 
     property var rings: []
     property color color: Theme.surfaceText
-    readonly property real ringSize: rings.length > 0 ? Math.min(Theme.iconSizeLarge * 1.5, (width - spacing * (rings.length - 1)) / rings.length) : 0
+    property real maxRingSize: Theme.iconSizeLarge * 1.5
+    readonly property real ringSize: rings.length > 0 ? Math.min(maxRingSize, (width - spacing * (rings.length - 1)) / rings.length) : 0
 
     visible: rings.length > 0
     spacing: Theme.spacingL

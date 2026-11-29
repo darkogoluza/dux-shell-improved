@@ -52,7 +52,6 @@ var ISLAND_DEFAULTS = {
     islandDashTabs: false,
     islandDashDefaultTab: "overview",
     islandMediaClockVisible: true,
-    islandMediaTint: false,
     islandMediaControls: true,
     islandMediaLyrics: false,
     islandMediaScrollLyrics: false,

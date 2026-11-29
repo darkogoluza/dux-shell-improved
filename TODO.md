@@ -56,13 +56,19 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## Island
 
-- [x] Plugins in `plugins/`: timer / pomodoro, system monitor rings, wallpaper rotation, mic / camera / screen share, calendar, Docker, CI (`gh`)
-- [x] Media face tint from album art (island setting, off by default)
+- [x] Plugins in `plugins/`: timer / pomodoro, system monitor rings, wallpaper rotation, Docker, CI (`gh`)
 - [x] Custom home view: already in 2.2 (Island widgets list, groups around the clock)
 - [x] Per-source "Show for" and "Background" overrides in Live activities
 - [x] Hero value shrinks to fit
+- [x] Live face has no close button; click away or move the pointer away to close
+- [x] System monitor face: sized to its content, title, readable captions
 - [ ] Per-activity spring, corners and glow (the island has one shape, so this needs a design first)
 - [ ] System monitor history chart (rings only for now)
+- [ ] Docker plugin: a row per container (name, image, uptime)
+- [ ] Docker plugin: restarting, unhealthy or recently exited containers in a warning color (`docker ps -a`)
+- [ ] Docker plugin: CPU and memory per container (`docker stats`, only while the face is open)
+- [ ] Docker plugin: action chips (stop all, restart all, open logs or `lazydocker`)
+- [ ] Docker plugin: shell needs the `docker` group; started from a session before `usermod -aG docker` it sees nothing
 
 ## Config
 
