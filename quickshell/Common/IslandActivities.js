@@ -4,7 +4,6 @@ var IPC_ACTIVITY_TTL = 8 * 60 * 60 * 1000;
 var MAX_ACTIVITY_TTL = 24 * 60 * 60 * 1000;
 
 var MODES = ["show", "quiet", "alerts", "hidden"];
-var USER_PRIORITIES = {highest: 100, high: 60, normal: 0, low: -20, lowest: -60};
 
 var CLICK_ACTIVITIES = ["live", "home", "media", "clipboard", "controlcenter", "notificationcenter", "weather", "launcher", "wallpaper"];
 
@@ -153,15 +152,19 @@ function applyOverride(entry, override) {
         return entry;
     const duration = Number(override.duration);
     const background = activityRole(override.background);
-    const priority = USER_PRIORITIES[override.priority];
     const quiet = modeFor(entry, override) === "quiet" && !escalated(null, entry);
-    if (!(duration > 0) && !background && priority === undefined && !quiet)
+    if (!(duration > 0) && !background && !quiet)
         return entry;
-    return Object.assign({}, entry, duration > 0 && entry.duration > 0 ? {duration: Math.min(duration, 3600000), durationSpecified: true} : {}, background ? {background: background, expandedBackground: background} : {}, priority !== undefined ? {priority: priority} : {}, quiet ? {announce: false} : {});
+    return Object.assign({}, entry, duration > 0 && entry.duration > 0 ? {duration: Math.min(duration, 3600000), durationSpecified: true} : {}, background ? {background: background, expandedBackground: background} : {}, quiet ? {announce: false} : {});
 }
 
 function severityRank(entry) {
     return entry.severity === "error" ? 2 : entry.severity === "warning" ? 1 : 0;
+}
+
+function userRank(overrides, entry) {
+    const rank = overrides[entry.source]?.rank;
+    return typeof rank === "number" ? rank : Infinity;
 }
 
 function signature(entry) {
@@ -182,7 +185,7 @@ function rankedEntries(entries, screen, barId, excludedSources, overrides, newes
             clickAction: clickOverride ? "" : entry.clickAction,
             clickTarget: clickOverride ? "" : entry.clickTarget
         });
-    }).sort((a, b) => severityRank(b) - severityRank(a) || b.priority - a.priority || (newestFirst ? age(b) - age(a) || (b.createdOrder ?? 0) - (a.createdOrder ?? 0) : age(a) - age(b) || (a.createdOrder ?? 0) - (b.createdOrder ?? 0)));
+    }).sort((a, b) => severityRank(b) - severityRank(a) || (userRank(overrides, a) - userRank(overrides, b) || 0) || b.priority - a.priority || (newestFirst ? age(b) - age(a) || (b.createdOrder ?? 0) - (a.createdOrder ?? 0) : age(a) - age(b) || (a.createdOrder ?? 0) - (b.createdOrder ?? 0)));
 }
 
 function stableEntries(entries, screen, barId, excludedSources, overrides, limit, seen) {

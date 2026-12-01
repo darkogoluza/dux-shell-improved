@@ -4,7 +4,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 1. Island order and noise
 
-- [ ] Drag-to-reorder list for source priority (today: a Priority dropdown per source)
+- [x] Drag-to-reorder list for source priority (today: a Priority dropdown per source)
 
 ## 2. Quick fixes
 
