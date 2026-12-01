@@ -16,10 +16,10 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 3. Icons
 
-- [ ] Fork `dux-qml-common` and point the submodule at the fork (needed before changing `DIcon`)
-- [ ] Icon override folder: `~/.config/dms/icons/<name>.svg` replaces that `DIcon` glyph everywhere, recolored to the theme; folder read once and watched, no per-icon file checks
-- [ ] Optional `<name>-filled.svg` for the filled state, cross-faded like the font
-- [ ] List the icon names in use (IPC or a small Settings page) so users know what to name their files
+- [x] Fork `dux-qml-common` and point the submodule at the fork (needed before changing `DIcon`)
+- [x] Icon override folder: `~/.config/dms/icons/<name>.svg` replaces that `DIcon` glyph everywhere, recolored to the theme; folder read once and watched, no per-icon file checks
+- [x] Optional `<name>-filled.svg` for the filled state, cross-faded like the font
+- [x] List the icon names in use (IPC or a small Settings page) so users know what to name their files
 
 ## 4. Polish
 
