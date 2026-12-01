@@ -118,7 +118,7 @@ function normalize(source, id, payload, now) {
         preemption: payload.preemption === "higher" ? "higher" : "never",
         screen: text(payload.screen, 128),
         barId: text(payload.barId, 128),
-        actions: Array.isArray(payload.actions) ? payload.actions.filter(action => action && validId(action.id) && typeof action.label === "string" && action.label.length > 0).slice(0, 3).map(action => ({id: action.id, label: text(action.label, 64), role: ["primary", "destructive"].indexOf(action.role) >= 0 ? action.role : "secondary", enabled: action.enabled !== false, pending: action.pending === true})) : [],
+        actions: Array.isArray(payload.actions) ? payload.actions.filter(action => action && validId(action.id) && typeof action.label === "string" && action.label.length > 0).slice(0, 3).map(action => ({id: action.id, label: text(action.label, 64), icon: text(action.icon, 128), role: ["primary", "destructive"].indexOf(action.role) >= 0 ? action.role : "secondary", enabled: action.enabled !== false, pending: action.pending === true})) : [],
         ttl: ttl,
         expiresAt: persistent ? (ttl > 0 ? now + ttl : 0) : now + duration,
         updatedAt: now

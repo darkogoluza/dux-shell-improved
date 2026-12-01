@@ -15,8 +15,10 @@ Item {
     implicitHeight: content.implicitHeight + Theme.spacingL * 2
 
     Component.onCompleted: {
-        if (daemon)
+        if (daemon) {
             daemon.statsConsumers++;
+            daemon.refresh();
+        }
     }
     Component.onDestruction: {
         if (daemon)
