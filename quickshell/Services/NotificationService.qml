@@ -519,6 +519,85 @@ Singleton {
         return IslandActivityService.publish(activity.source, id, activity.payload);
     }
 
+    property var _burstTimes: ({})
+    property var _calls: ({})
+
+    function _isCall(notif) {
+        const category = (notif.hints || {})["category"] || "";
+        return category === "call" || category === "call.incoming";
+    }
+
+    function _callActionRole(identifier) {
+        const id = identifier.toLowerCase();
+        if (/answer|accept|pick/.test(id))
+            return "primary";
+        if (/decline|reject|hang|deny/.test(id))
+            return "destructive";
+        return "secondary";
+    }
+
+    function _publishCall(wrapper) {
+        const notif = wrapper.notification;
+        const id = `call-${notif.id}`;
+        const actions = (notif.actions || []).filter(action => Activities.validId(action.identifier)).map(action => ({
+                    "id": action.identifier,
+                    "label": action.text || action.identifier,
+                    "role": _callActionRole(action.identifier)
+                }));
+        const published = IslandActivityService.publish("calls", id, {
+            "title": notif.summary || wrapper.appName || I18n.tr("Incoming call"),
+            "subtitle": wrapper.appName || "",
+            "body": notif.body || "",
+            "icon": "call",
+            "iconAnimation": "wiggle",
+            "image": wrapper.hasDisplayImage ? wrapper.displayImage : "",
+            "persistent": true,
+            "duration": 30000,
+            "announce": true,
+            "priorityClass": "critical",
+            "preemption": "higher",
+            "clickActivity": "live",
+            "actions": actions
+        });
+        if (published)
+            _calls = Object.assign({}, _calls, {[id]: wrapper});
+        return published;
+    }
+
+    function _endCall(wrapper) {
+        const id = Object.keys(_calls).find(key => _calls[key] === wrapper);
+        if (!id)
+            return;
+        const next = Object.assign({}, _calls);
+        delete next[id];
+        _calls = next;
+        IslandActivityService.remove("calls", id);
+    }
+
+    Connections {
+        target: IslandActivityService
+        function onActionInvoked(source, id, action) {
+            const wrapper = source === "calls" ? root._calls[id] : null;
+            const match = (wrapper?.actions || []).find(a => a.identifier === action);
+            if (!match)
+                return;
+            match.invoke();
+            root._endCall(wrapper);
+        }
+    }
+
+    function _overBurstLimit(notif) {
+        const limit = SettingsData.notificationBurstLimit;
+        if (limit <= 0)
+            return false;
+        const key = _resolveAppNameForRule(notif) || notif.desktopEntry || "";
+        const now = Date.now();
+        const recent = (_burstTimes[key] || []).filter(t => now - t < SettingsData.notificationBurstWindow * 1000);
+        recent.push(now);
+        _burstTimes[key] = recent;
+        return recent.length > limit;
+    }
+
     function _evaluateNotificationPolicy(notif) {
         const baseUrgency = typeof notif.urgency === "number" ? notif.urgency : NotificationUrgency.Normal;
         const policy = {
@@ -568,6 +647,8 @@ Singleton {
 
             policy.islandPresentation = rule.islandPresentation || null;
             policy.urgency = _coerceRuleUrgency(rule.urgency, policy.urgency);
+            if (SettingsData.notificationInterceptorsAfterRules && !policy.drop)
+                _applyPluginInterceptor(NotificationInterceptorService.evaluate(info), policy);
             return policy;
         }
 
@@ -771,6 +852,8 @@ Singleton {
             }
 
             const dndBlocked = SessionData.doNotDisturb && !_allowedInDnd(policy.urgency, policy.bypassDnd);
+            if (_overBurstLimit(notif))
+                policy.disablePopup = true;
             const shouldShowPopup = !root.popupsDisabled && !dndBlocked && !policy.disablePopup;
             const isTransient = notif.transient;
             const shouldKeepInCenter = !isTransient && !policy.hideFromCenter;
@@ -815,6 +898,8 @@ Singleton {
             });
 
             if (wrapper) {
+                if (shouldShowPopup && _isCall(notif) && _publishCall(wrapper))
+                    wrapper.popup = false;
                 if (SettingsData.notificationDedupeEnabled)
                     _recordDedupKey(_notificationDedupKey(notif));
 
@@ -829,7 +914,7 @@ Singleton {
                     _initWrapperPersistence(wrapper);
                 });
 
-                if (shouldShowPopup) {
+                if (wrapper.popup) {
                     _enqueuePopup(wrapper);
                     processQueue();
                 }
@@ -1050,6 +1135,7 @@ Singleton {
             target: wrapper.notification?.Retainable ?? null
 
             function onDropped(): void {
+                root._endCall(wrapper);
                 root.allWrappers = root.allWrappers.filter(w => w !== wrapper);
                 root.notifications = root.notifications.filter(w => w !== wrapper);
 
