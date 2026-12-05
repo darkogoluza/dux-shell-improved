@@ -8,8 +8,8 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 2. Quick fixes
 
-- [x] Docker plugin: refresh the container list when the face opens (now it lags up to one check interval)
-- [x] Payload: keep `icon` on actions so chips can show icons
+- [ ] Docker plugin: refresh the container list when the face opens (now it lags up to one check interval)
+- [ ] Payload: keep `icon` on actions so chips can show icons
 
 ## 3. Notifications
 
