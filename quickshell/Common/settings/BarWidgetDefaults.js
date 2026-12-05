@@ -62,6 +62,7 @@ var ISLAND_DEFAULTS = {
     islandActivitiesEnabled: true,
     islandExcludedSources: [],
     islandActivitySlotLimit: 3,
+    islandSatellitesRestartTimer: false,
     islandActivitySourceOverrides: {},
     islandPillShape: false,
     islandExpandedOpacity: -1,

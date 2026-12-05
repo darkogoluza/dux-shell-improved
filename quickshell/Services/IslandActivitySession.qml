@@ -100,6 +100,14 @@ QtObject {
         syncTimer();
     }
 
+    function restartCurrent() {
+        if (!current || current.duration <= 0)
+            return;
+        remaining = current.duration;
+        deadline = 0;
+        syncTimer();
+    }
+
     function syncTimer() {
         const now = Date.now();
         if (deadline)
