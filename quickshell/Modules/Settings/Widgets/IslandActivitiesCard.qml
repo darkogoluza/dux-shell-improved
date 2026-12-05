@@ -13,17 +13,6 @@ Column {
     readonly property bool activitiesEnabled: root.store.setting("islandActivitiesEnabled")
     readonly property var sourceOverrides: root.store.setting("islandActivitySourceOverrides") || {}
     readonly property var overrideSources: [...new Set(IslandActivityService.entries.filter(entry => entry.persistent).map(entry => entry.source).concat(Object.keys(root.sourceOverrides)))]
-    readonly property var rankedSources: root.overrideSources.slice().sort((a, b) => (root.sourceOverrides[a]?.rank ?? Infinity) - (root.sourceOverrides[b]?.rank ?? Infinity) || 0)
-
-    function reorderSources(indices) {
-        const overrides = Object.assign({}, root.sourceOverrides);
-        indices.forEach((index, rank) => {
-            const source = root.rankedSources[index];
-            overrides[source] = Object.assign({}, overrides[source] || {}, {rank: rank});
-        });
-        root.store.apply("islandActivitySourceOverrides", overrides);
-    }
-
     function sourceOverride(source, key) {
         return root.sourceOverrides[source]?.[key] || "activity";
     }
@@ -145,23 +134,6 @@ Column {
             subtitle: I18n.tr("Change where an activity sits, what it shows when collapsed and what a click opens", "island activity settings: per-source overrides description")
         }
 
-        SettingsRow {
-            title: I18n.tr("Drag to reorder")
-            subtitle: I18n.tr("Higher sources go first. Problems still come first", "island activity settings: source order")
-        }
-
-        SettingsReorderList {
-            id: sourceOrderList
-            model: root.rankedSources
-            onReordered: indices => root.reorderSources(indices)
-
-            delegate: SettingsReorderRow {
-                required property string modelData
-                reorderList: sourceOrderList
-                title: modelData
-            }
-        }
-
         Repeater {
             model: root.overrideSources
 
@@ -179,6 +151,14 @@ Column {
                     options: [I18n.tr("Set by activity", "island activity settings"), I18n.tr("Always", "island activity mode: slot and announcements"), I18n.tr("Quietly", "island activity mode: slot, no announcements"), I18n.tr("Only problems", "island activity mode: only on warning or error"), I18n.tr("Never", "island activity mode: hidden")]
                     currentValue: root.sourceOverride(sourceOptions.modelData, "mode")
                     onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "mode", value)
+                }
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Priority", "island activity settings: order among activities") + " · " + sourceOptions.modelData
+                    optionValues: ["activity", "highest", "high", "normal", "low", "lowest"]
+                    options: [I18n.tr("Set by activity", "island activity settings"), I18n.tr("Highest"), I18n.tr("High"), I18n.tr("Normal"), I18n.tr("Low"), I18n.tr("Lowest")]
+                    currentValue: root.sourceOverride(sourceOptions.modelData, "priority")
+                    onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "priority", value)
                 }
 
                 SettingsDropdownRow {

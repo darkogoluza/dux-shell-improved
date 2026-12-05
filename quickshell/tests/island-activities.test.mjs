@@ -603,7 +603,7 @@ test("modes, user priority and problems decide what shows and in which order", (
     assert.equal(activities.visible(timer, { mode: "hidden" }), false);
     assert.equal(activities.visible(alertsOk, { mode: "show" }), true);
     assert.equal(activities.applyOverride(quiet, {}).announce, false);
-    const order = activities.stableEntries([quiet, alertsOk, alertsBad, timer], "DP-1", "bar", [], { timer: { rank: 0 }, wall: { rank: 1 } }, 6);
+    const order = activities.stableEntries([quiet, alertsOk, alertsBad, timer], "DP-1", "bar", [], { timer: { priority: "highest" } }, 6);
     assert.deepEqual(order.map(item => item.source), ["docker", "timer", "wall"]);
     assert.deepEqual(order.slice(1).map(item => item.stableCompact), ["icon", "icon"]);
 });
