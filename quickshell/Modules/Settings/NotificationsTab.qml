@@ -187,6 +187,39 @@ Column {
                 onToggled: checked => SettingsData.set("notificationCompactMode", checked)
             }
 
+            SettingsSliderRow {
+                settingKey: "notificationBurstLimit"
+                tags: ["notification", "burst", "limit", "rate", "spam", "flood"]
+                text: I18n.tr("Burst limit per app")
+                value: SettingsData.notificationBurstLimit
+                minimum: 0
+                maximum: 20
+                step: 1
+                unit: ""
+                onSliderValueChanged: newValue => SettingsData.set("notificationBurstLimit", newValue)
+            }
+
+            SettingsSliderRow {
+                settingKey: "notificationBurstWindow"
+                tags: ["notification", "burst", "window", "time", "rate"]
+                text: I18n.tr("Burst window")
+                visible: SettingsData.notificationBurstLimit > 0
+                value: SettingsData.notificationBurstWindow
+                minimum: 1
+                maximum: 120
+                step: 1
+                unit: "s"
+                onSliderValueChanged: newValue => SettingsData.set("notificationBurstWindow", newValue)
+            }
+
+            SettingsToggleRow {
+                settingKey: "notificationInterceptorsAfterRules"
+                tags: ["notification", "interceptor", "plugin", "rule"]
+                text: I18n.tr("Plugin interceptors run after matching rules")
+                checked: SettingsData.notificationInterceptorsAfterRules
+                onToggled: checked => SettingsData.set("notificationInterceptorsAfterRules", checked)
+            }
+
             SettingsToggleRow {
                 settingKey: "notificationDedupeEnabled"
                 tags: ["notification", "duplicate", "dedupe", "stack", "coalesce", "repeat"]

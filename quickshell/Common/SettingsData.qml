@@ -990,6 +990,9 @@ Singleton {
     property int notificationTimeoutCritical: Spec.SPEC.notificationTimeoutCritical.def
     property bool notificationIgnoreAppTimeout: Spec.SPEC.notificationIgnoreAppTimeout.def
     property bool notificationCompactMode: Spec.SPEC.notificationCompactMode.def
+    property int notificationBurstLimit: Spec.SPEC.notificationBurstLimit.def
+    property int notificationBurstWindow: Spec.SPEC.notificationBurstWindow.def
+    property bool notificationInterceptorsAfterRules: Spec.SPEC.notificationInterceptorsAfterRules.def
     property bool notificationShowTimeoutBar: Spec.SPEC.notificationShowTimeoutBar.def
     property bool notificationDedupeEnabled: Spec.SPEC.notificationDedupeEnabled.def
     property int notificationPopupPosition: SettingsData.Position.Top

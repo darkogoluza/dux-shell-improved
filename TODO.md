@@ -4,9 +4,9 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 1. Notifications
 
-- [ ] Burst limit and time window (plugin interceptor, or built-in setting)
-- [ ] Calls as a live island takeover with answer / decline chips
-- [ ] Decide: should interceptors run when a user rule matches (today user rules win)
+- [x] Burst limit and time window (built-in: per app, extra ones skip the popup but stay in history; default off)
+- [x] Calls as a live island takeover with answer / decline chips
+- [x] Decide: should interceptors run when a user rule matches (setting, default: user rules win)
 
 ## 2. Config
 

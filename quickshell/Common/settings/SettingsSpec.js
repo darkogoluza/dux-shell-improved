@@ -1610,6 +1610,15 @@ var LOCAL_SPEC = {
     notificationCompactMode: {
         def: false
     },
+    notificationBurstLimit: {
+        def: 0
+    },
+    notificationBurstWindow: {
+        def: 10
+    },
+    notificationInterceptorsAfterRules: {
+        def: false
+    },
     notificationShowTimeoutBar: {
         def: false
     },
