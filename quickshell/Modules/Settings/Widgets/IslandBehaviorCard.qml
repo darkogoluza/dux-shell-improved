@@ -163,16 +163,6 @@ SettingsCard {
         onSliderDragFinished: value => root.store.apply("islandHoverOpenDelay", value)
     }
 
-    SettingsToggleRow {
-        settingKey: root.keyPrefix + "HoverIgnoreFlicks"
-        tags: ["island", "hover", "flick", "intent", "accidental"]
-        text: I18n.tr("Ignore quick passes", "island settings: hover only opens once the pointer slows down")
-        description: I18n.tr("Waits until the pointer slows down before opening on hover", "island ignore quick passes description")
-        checked: root.store.setting("islandHoverIgnoreFlicks") === true
-        visible: root.docked && root.store.setting("islandInteractionMode") !== "click" && root.store.setting("islandHoverOpenDelay") > 0
-        onToggled: checked => root.store.apply("islandHoverIgnoreFlicks", checked)
-    }
-
     SettingsSliderRow {
         settingKey: root.keyPrefix + "HoverCloseDelay"
         tags: ["island", "interaction", "hover", "close", "delay"]
