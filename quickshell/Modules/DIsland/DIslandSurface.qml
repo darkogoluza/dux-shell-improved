@@ -475,7 +475,8 @@ Item {
 
         GlassSurface {
             anchors.fill: parent
-            style: root.embedded ? null : SettingsData.glassFor("island")
+            style: SettingsData.glassFor("island")
+            opacity: root.embedded ? root.morphProgress : 1
             topLeftRadius: parent.topLeftRadius
             topRightRadius: parent.topRightRadius
             bottomLeftRadius: parent.bottomLeftRadius
