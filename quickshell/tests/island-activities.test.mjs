@@ -182,7 +182,7 @@ function session(service) {
     const instance = serviceFunctions("../Services/IslandActivitySession.qml", {
         Activities: activities, IslandActivityService: service,
         enabled: true, blocked: false, held: false, registered: true,
-        screenName: "DP-1", barId: "bar", hostKey: "host", excludedSources: [], sourceOverrides: {}, defaultDuration: 5000,
+        screenName: "DP-1", barId: "bar", hostKey: "host", excludedSources: [], defaultDuration: 5000,
         queue: [], current: null, remaining: 0, deadline: 0, timeout,
         Date: { now: () => clock.now }, Qt: { callLater: fn => deferred.push(fn) }
     });
@@ -581,14 +581,4 @@ test("rings keep up to four valid gauges with clamped values and known colors", 
         { value: 0.2, label: "", caption: "", color: "primary" }
     ]);
     assert.deepEqual(JSON.parse(JSON.stringify(entry("health", "rings", { rings: "x" }).rings)), []);
-});
-
-test("source overrides set duration and background but leave sticky activities sticky", () => {
-    const flash = entry("timer", "done", { duration: 5000 });
-    const sticky = entry("timer", "run", { duration: 0 });
-    const changed = activities.applyOverride(flash, { duration: "10000", background: "tertiaryContainer" });
-    assert.deepEqual([changed.duration, changed.background, changed.expandedBackground], [10000, "tertiaryContainer", "tertiaryContainer"]);
-    assert.equal(activities.applyOverride(sticky, { duration: "2000" }).duration, 0);
-    assert.equal(activities.applyOverride(flash, { background: "#fff" }), flash);
-    assert.equal(activities.applyOverride(flash, null), flash);
 });
