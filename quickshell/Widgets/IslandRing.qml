@@ -43,9 +43,8 @@ Column {
         horizontalAlignment: Text.AlignHCenter
         text: root.caption
         textFormat: Text.PlainText
-        color: root.color
-        opacity: 0.75
-        font.pixelSize: Theme.fontSizeSmall
+        color: root.ringColor
+        font.pixelSize: Theme.fontSizeXSmall
         font.weight: Theme.fontWeightBold
         font.capitalization: Font.AllUppercase
         elide: Text.ElideRight
