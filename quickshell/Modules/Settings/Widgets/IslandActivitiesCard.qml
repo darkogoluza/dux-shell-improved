@@ -67,6 +67,16 @@ Column {
             onSliderValueChanged: value => root.store.apply("islandActivityDuration", value)
         }
 
+        SettingsToggleRow {
+            settingKey: root.keyPrefix + "SatellitesRestartTimer"
+            tags: ["island", "activities", "satellites", "timer", "duration"]
+            visible: root.activitiesEnabled
+            text: I18n.tr("Satellites restart timer", "island activity settings")
+            description: I18n.tr("Hovering a satellite widget restarts the preview duration", "island activity settings")
+            checked: root.store.setting("islandSatellitesRestartTimer") === true
+            onToggled: checked => root.store.apply("islandSatellitesRestartTimer", checked)
+        }
+
         SettingsSliderRow {
             settingKey: root.keyPrefix + "ActivitySlotLimit"
             tags: ["island", "activities", "persistent", "slots", "ongoing"]

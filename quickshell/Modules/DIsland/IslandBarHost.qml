@@ -487,6 +487,11 @@ Item {
         chargingPulseEnabled: root.setting("islandChargingPulse")
     }
 
+    function restartActivityTimer() {
+        if (root.setting("islandSatellitesRestartTimer") === true)
+            activitySession.restartCurrent();
+    }
+
     IslandActivitySession {
         id: activitySession
         screenName: root.screen?.name ?? ""

@@ -10,9 +10,8 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 2. Config
 
-- [ ] Global animation multiplier on `Anims` durations
-- [ ] Island and satellites: fade time, "satellites restart island timer"
-- [ ] Global paddings
+- [x] "Satellites restart island timer" toggle
+- [ ] Island and satellites: fade time
 
 ## 3. Icons
 
@@ -27,7 +26,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## Notes
 
-- Decided against: push to reveal (Rest to reveal covers it), full-screen pointer tracking (idle CPU, evdev needs the `input` group)
+- Decided against: push to reveal (Rest to reveal covers it), full-screen pointer tracking (idle CPU, evdev needs the `input` group), global animation multiplier (upstream has motion speed), global paddings (upstream has compositor gaps)
 - Reverted: island plugins, island plugin faces and shared designs, per-source show mode / priority / order, one at a time mode, island "Ignore quick passes"; back to upstream's island
 
 ## Already in 2.2 (reuse)

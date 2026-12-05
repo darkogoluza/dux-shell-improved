@@ -1575,6 +1575,14 @@ Item {
                         notchEnd: barWindow.notchGapEnd
                     }
 
+                    HoverHandler {
+                        enabled: !!barWindow.islandHost
+                        onHoveredChanged: {
+                            if (hovered)
+                                barWindow.islandHost.restartActivityTimer();
+                        }
+                    }
+
                     // Passive: tracks cursor without intercepting clicks or scroll
                     HoverHandler {
                         id: hoverPopoutHandler
