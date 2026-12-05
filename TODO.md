@@ -23,7 +23,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 4. Polish
 
-- [ ] Glass for an island embedded in the bar band (the bar paints that strip)
+- [x] Glass for an island embedded in the bar band (the bar paints that strip)
 
 ## Notes
 
