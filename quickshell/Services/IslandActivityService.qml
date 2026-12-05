@@ -15,7 +15,7 @@ Singleton {
     property var seen: ({})
 
     function markSeen(entry) {
-        if (!entry)
+        if (!entry?.severity)
             return;
         seen = Object.assign({}, seen, {[Activities.identity(entry)]: Activities.signature(entry)});
     }

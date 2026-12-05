@@ -70,7 +70,6 @@ QtObject {
         if (inputSuspended || !entry)
             return false;
         hoverOpenTimer.stop();
-        IslandActivityService.markSeen(entry);
         if (IslandActivityService.activate(entry))
             return true;
         if (entry.clickActivity !== "live")

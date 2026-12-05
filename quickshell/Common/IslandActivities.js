@@ -175,7 +175,7 @@ function signature(entry) {
 function rankedEntries(entries, screen, barId, excludedSources, overrides, newestFirst, seen) {
     overrides = overrides || {};
     const age = entry => entry.createdAt ?? entry.updatedAt;
-    return entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources) && visible(entry, overrides[entry.source]) && !(seen && seen[identity(entry)] === signature(entry))).map(entry => {
+    return entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources) && visible(entry, overrides[entry.source]) && !(seen && entry.severity && seen[identity(entry)] === signature(entry))).map(entry => {
         const override = overrides[entry.source] || {};
         const clickOverride = CLICK_ACTIVITIES.indexOf(override.clickActivity) >= 0;
         return Object.assign({}, applyOverride(entry, override), {

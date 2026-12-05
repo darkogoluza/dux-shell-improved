@@ -643,9 +643,3 @@ test("actions keep their icon", () => {
     assert.equal(e.actions[0].icon, "stop");
     assert.equal(e.actions[1].icon, "");
 });
-
-test("any opened activity stays hidden until its content changes", () => {
-    const job = entry("ci", "j", { persistent: true, status: "running" });
-    const seen = { [activities.identity(job)]: activities.signature(job) };
-    assert.equal(activities.rankedEntries([job], "DP-1", "bar", [], {}, true, seen).length, 0);
-});
