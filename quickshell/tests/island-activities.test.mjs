@@ -637,3 +637,9 @@ test("an opened alert stays hidden until its content changes", () => {
     assert.equal(show([entry("docker", "c", { persistent: true, severity: "error", status: "crash2: Exited (1)" })]), 1);
     assert.equal(show([entry("docker", "c", { persistent: true, status: "fine" })]), 1);
 });
+
+test("actions keep their icon", () => {
+    const e = entry("recorder", "status", { actions: [{ id: "stop", label: "Stop", icon: "stop" }, { id: "go", label: "Go" }] });
+    assert.equal(e.actions[0].icon, "stop");
+    assert.equal(e.actions[1].icon, "");
+});
