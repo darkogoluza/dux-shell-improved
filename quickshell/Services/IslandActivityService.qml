@@ -12,13 +12,6 @@ Singleton {
 
     property int publicationRevision: 0
     property var entries: []
-    property var seen: ({})
-
-    function markSeen(entry) {
-        if (!entry?.severity)
-            return;
-        seen = Object.assign({}, seen, {[Activities.identity(entry)]: Activities.signature(entry)});
-    }
     property var renderers: ({})
     property var sessions: []
     property var pendingHosts: ({})

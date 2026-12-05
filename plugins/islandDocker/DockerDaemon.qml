@@ -21,24 +21,21 @@ PluginComponent {
             list.running = true;
     }
 
-    readonly property var alerts: problems.filter(container => container.recent)
-
     function publish() {
-        if (alerts.length === 0) {
+        if (containers.length === 0) {
             IslandActivityService.remove(root.pluginId, "containers");
             return;
         }
-        const failed = alerts.some(container => container.level === "error");
         IslandActivityService.publish(root.pluginId, "containers", {
-            title: alerts.length === 1 ? I18n.tr("%1 needs attention").arg(alerts[0].name) : I18n.tr("%1 containers need attention").arg(alerts.length),
+            title: I18n.tr("Docker"),
             icon: "deployed_code",
             persistent: true,
             compact: "label",
-            stableCompact: "label",
+            stableCompact: problems.length ? "label" : "icon",
             position: "right",
-            status: alerts.map(container => `${container.name}: ${container.status}`).slice(0, 3).join(" · "),
-            severity: failed ? "error" : "warning",
-            priorityClass: "high",
+            value: String(running.length),
+            status: problems.length ? I18n.tr("%1 need attention").arg(problems.length) : running.map(container => container.name).slice(0, 6).join(", "),
+            severity: problems.some(container => container.level === "error") ? "error" : problems.length ? "warning" : "",
             visibility: "alerts"
         });
     }

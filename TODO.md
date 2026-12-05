@@ -40,7 +40,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 ## Notes
 
 - Docker plugin: the shell needs the `docker` group; a shell started from a session before `usermod -aG docker` sees nothing
-- Decided against: push to reveal (Rest to reveal covers it), full-screen pointer tracking (idle CPU, evdev needs the `input` group), mic and calendar plugins (built in already), timer plugin (can't start itself), album art tint (built in already), Docker actions
+- Decided against: push to reveal (Rest to reveal covers it), full-screen pointer tracking (idle CPU, evdev needs the `input` group), mic and calendar plugins (built in already), album art tint (built in already), Docker actions
 
 ## Already in 2.2 (reuse)
 
@@ -55,7 +55,7 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 - [x] Plugin manifest `islandCompact` / `islandExpanded` faces; `island open <plugin-id>`
 - [x] Shared island designs in `Widgets/`: `IslandHeroValue` (shrinks to fit), `IslandProgress`, `IslandActionChips`, `IslandRing(s)`; payload `progressStart`, `progressEnd`, `rings`
-- [x] Island plugins in `plugins/` that show only with news: Docker (recent crashes, unhealthy), CI (recent runs), system monitor (under strain), wallpaper (after a change); opened alerts stay hidden until they change; One at a time on by default
+- [x] Island plugins in `plugins/`: timer / pomodoro (with done takeover), system monitor, wallpaper rotation, Docker (info only), CI (`gh`)
 - [x] Per-source "Show for" and "Background" overrides; live face without close button
 - [x] Island order: per-source Show mode (always, quietly, only problems, never) and Priority, problems jump to the front and announce once, first activity keeps its label, plugin defaults; `island cycle` is already a keybind action
 - [x] One at a time: a single activity slot, newest wins ties, problems first, "+N" badge and `dms ipc call islandActivity next` to step through

@@ -21,22 +21,13 @@ function level(state, status) {
     return "";
 }
 
-// recent exits and ongoing problems
-function recent(state, status) {
-    if (state !== "exited")
-        return true;
-    const match = /^Exited \(\d+\) (Less than a second|\d+ seconds|About a minute|(\d+) minutes) ago/.exec(status);
-    return !!match && (!match[2] || Number(match[2]) <= 10);
-}
-
 function parse(text) {
     return lines(text).map(row => ({
         name: row.Names || "",
         image: row.Image || "",
         state: row.State || "",
         status: row.Status || "",
-        level: level(row.State || "", row.Status || ""),
-        recent: recent(row.State || "", row.Status || "")
+        level: level(row.State || "", row.Status || "")
     })).filter(container => container.name && (container.state !== "exited" || container.level !== ""))
         .sort((a, b) => (b.level === "error") - (a.level === "error") || (b.level !== "") - (a.level !== "") || a.name.localeCompare(b.name));
 }

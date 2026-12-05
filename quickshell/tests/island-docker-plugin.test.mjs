@@ -22,14 +22,3 @@ test("stats keep cpu and the used half of memory per container", () => {
     const stats = docker.parseStats(JSON.stringify({ Name: "web", CPUPerc: "1.5%", MemUsage: "20MiB / 1GiB" }));
     assert.deepEqual(JSON.parse(JSON.stringify(stats)), { web: { cpu: "1.5%", memory: "20MiB" } });
 });
-
-test("only crashes from the last ten minutes count as news", () => {
-    const text = [
-        row("old", "exited", "Exited (137) 47 minutes ago"),
-        row("fresh", "exited", "Exited (3) 2 minutes ago"),
-        row("now", "exited", "Exited (1) Less than a second ago"),
-        row("sick", "running", "Up 2 hours (unhealthy)")
-    ].join("\n");
-    const recent = JSON.parse(JSON.stringify(docker.parse(text).filter(container => container.recent).map(container => container.name)));
-    assert.deepEqual(recent.sort(), ["fresh", "now", "sick"]);
-});
