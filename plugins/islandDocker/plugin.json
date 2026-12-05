@@ -1,14 +1,13 @@
 {
     "id": "islandDocker",
     "name": "Island Docker",
-    "description": "Running containers, problems, CPU and memory, with stop, restart and logs",
-    "version": "1.1.0",
+    "description": "Shows how many Docker containers are running",
+    "version": "1.0.0",
     "author": "dux-shell-improved",
     "type": "composite",
     "icon": "deployed_code",
     "components": {
-        "daemon": "./DockerDaemon.qml",
-        "islandExpanded": "./DockerExpanded.qml"
+        "daemon": "./DockerDaemon.qml"
     },
     "settings": "./DockerSettings.qml",
     "permissions": [
