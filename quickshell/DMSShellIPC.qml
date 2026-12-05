@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
 import qs.Common
+import qs.DCommon.Common as DC
 import qs.Modules.DDash
 import qs.Services
 import qs.Modules.Settings.DisplayConfig
@@ -2294,5 +2295,21 @@ Item {
         }
 
         target: "powerprofile"
+    }
+
+    IpcHandler {
+        function list(): string {
+            return DC.IconOverrides.usedNames().join("\n");
+        }
+
+        function overrides(): string {
+            return Object.keys(DC.IconOverrides.files).sort().join("\n");
+        }
+
+        function folder(): string {
+            return DC.IconOverrides.folder.toString().replace("file://", "");
+        }
+
+        target: "icons"
     }
 }
