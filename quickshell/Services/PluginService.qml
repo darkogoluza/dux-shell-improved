@@ -21,7 +21,6 @@ Singleton {
     property var pluginDesktopComponents: ({})
     property var pluginDashComponents: ({})
     property var pluginDashCardComponents: ({})
-    property var pluginIslandComponents: ({})
     property var pluginDockHoverComponents: ({})
     readonly property var dockHoverPluginIds: Object.keys(pluginDockHoverComponents).sort()
 
@@ -250,7 +249,7 @@ Singleton {
         }
     }
 
-    readonly property var pluginSurfaceKeys: ["widget", "desktop", "daemon", "launcher", "dash", "dashCard", "islandCompact", "islandExpanded", "dockHover"]
+    readonly property var pluginSurfaceKeys: ["widget", "desktop", "daemon", "launcher", "dash", "dashCard", "dockHover"]
 
     Connections {
         target: I18n
@@ -607,13 +606,6 @@ Singleton {
                 newDash[pluginId] = comps.dash;
             if (comps.dashCard)
                 newDashCards[pluginId] = comps.dashCard;
-            if (comps.islandCompact || comps.islandExpanded) {
-                pluginIslandComponents = Object.assign({}, pluginIslandComponents, {
-                    [pluginId]: [comps.islandCompact, comps.islandExpanded].filter(comp => !!comp)
-                });
-                if (!IslandActivityService.registerRenderer(pluginId, comps.islandCompact ?? null, comps.islandExpanded ?? null))
-                    log.warn("island renderer not registered for", pluginId);
-            }
             if (comps.dockHover)
                 pluginDockHoverComponents = Object.assign({}, pluginDockHoverComponents, {
                     [pluginId]: comps.dockHover
@@ -693,7 +685,7 @@ Singleton {
         IslandActivityService.clearSource(pluginId);
         NotificationInterceptorService.clearSource(pluginId);
         try {
-            const components = [pluginDaemonComponents, pluginLauncherComponents, pluginDesktopComponents, pluginWidgetComponents, pluginDashComponents, pluginDashCardComponents, pluginDockHoverComponents].map(map => map[pluginId]).filter(comp => !!comp).concat(pluginIslandComponents[pluginId] ?? []);
+            const components = [pluginDaemonComponents, pluginLauncherComponents, pluginDesktopComponents, pluginWidgetComponents, pluginDashComponents, pluginDashCardComponents, pluginDockHoverComponents].map(map => map[pluginId]).filter(comp => !!comp);
             const instance = pluginInstances[pluginId];
             if (instance) {
                 instance.destroy();
@@ -739,11 +731,6 @@ Singleton {
                 const newDashCards = Object.assign({}, pluginDashCardComponents);
                 delete newDashCards[pluginId];
                 pluginDashCardComponents = newDashCards;
-            }
-            if (pluginIslandComponents[pluginId]) {
-                const newIsland = Object.assign({}, pluginIslandComponents);
-                delete newIsland[pluginId];
-                pluginIslandComponents = newIsland;
             }
             if (pluginDockHoverComponents[pluginId]) {
                 const newDockHover = Object.assign({}, pluginDockHoverComponents);

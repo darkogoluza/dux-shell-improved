@@ -12,13 +12,12 @@ function service({ enabled = true, type = "widget" } = {}) {
     const pending = [];
     const failures = [];
     const destroyed = [];
-    const renderers = [];
     const manifest = { id: "fixture", name: "Fixture", type, component: "./Widget.qml", settings: "./Settings.qml" };
     const context = vm.createContext({
         Date, Object,
         availablePlugins: {}, loadedPlugins: {}, knownManifests: {}, pathToPluginId: {},
         pluginWidgetComponents: {}, pluginDesktopComponents: {}, pluginDaemonComponents: {},
-        pluginLauncherComponents: {}, pluginDashComponents: {}, pluginDashCardComponents: {}, pluginIslandComponents: {}, pluginDockHoverComponents: {},
+        pluginLauncherComponents: {}, pluginDashComponents: {}, pluginDashCardComponents: {}, pluginDockHoverComponents: {},
         pluginInstances: {}, pluginDaemonInstances: {}, installingPlugins: {}, _componentRevisions: {},
         _daemonSpawnQueue: [], _daemonSpawnTimer: { restart() {} },
         pluginSurfaceKeys: ["widget", "desktop", "daemon", "launcher", "dash", "dashCard"],
@@ -30,7 +29,7 @@ function service({ enabled = true, type = "widget" } = {}) {
         Component: { Error: 3, PreferSynchronous: 0 },
         I18n: { tr: text => Object.assign(new String(text), { arg: value => text.replace("%1", value) }) },
         ToastService: { showError() {} },
-        IslandActivityService: { clearSource: id => destroyed.push("island:" + id), registerRenderer: (id, compact, expanded) => renderers.push([id, compact?.value, expanded?.value]) },
+        IslandActivityService: { clearSource: id => destroyed.push("island:" + id) },
         NotificationInterceptorService: { clearSource: id => destroyed.push("notification-interceptors:" + id) },
         // Like Qt's type loader, a URL keeps whatever it first compiled to, errors included.
         Qt: { createComponent(url) {
@@ -60,7 +59,7 @@ function service({ enabled = true, type = "widget" } = {}) {
     }
     files.set("file:///plugins/fixture/Widget.qml", 12);
     context._onManifestParsed("/plugins/fixture/plugin.json", manifest, "user", 1);
-    return { context, files, requests, pending, failures, manifest, destroyed, renderers };
+    return { context, files, requests, pending, failures, manifest, destroyed };
 }
 
 test("successful updates replace cached components and reread the manifest", () => {
@@ -159,22 +158,18 @@ test("unloading clears island activities and destroys the plugin's components", 
     assert.equal(context.pluginWidgetComponents.fixture, undefined);
 });
 
-test("island and dock hover surfaces register and are destroyed on unload", () => {
-    const { context, files, pending, manifest, destroyed, renderers } = service();
-    context.pluginSurfaceKeys.push("islandCompact", "islandExpanded", "dockHover");
+test("dock hover surfaces register and are destroyed on unload", () => {
+    const { context, files, pending, manifest, destroyed } = service();
+    context.pluginSurfaceKeys.push("dockHover");
     delete manifest.component;
-    manifest.components = { islandCompact: "./Compact.qml", islandExpanded: "./Expanded.qml", dockHover: "./Hover.qml" };
+    manifest.components = { dockHover: "./Hover.qml" };
     files.set("file:///plugins/fixture/Hover.qml", 3);
-    files.set("file:///plugins/fixture/Compact.qml", 1);
-    files.set("file:///plugins/fixture/Expanded.qml", 2);
     context.forceRescanPlugin("fixture");
     pending.shift()();
-    assert.deepEqual(renderers.at(-1), ["fixture", 1, 2]);
     assert.equal(context.pluginDockHoverComponents.fixture.value, 3);
     destroyed.length = 0;
     context.unloadPlugin("fixture");
-    assert.equal(destroyed.filter(url => /Compact|Expanded|Hover/.test(url)).length, 3);
-    assert.equal(context.pluginIslandComponents.fixture, undefined);
+    assert.equal(destroyed.filter(url => /Hover/.test(url)).length, 1);
     assert.equal(context.pluginDockHoverComponents.fixture, undefined);
 });
 
