@@ -592,29 +592,3 @@ test("source overrides set duration and background but leave sticky activities s
     assert.equal(activities.applyOverride(flash, { background: "#fff" }), flash);
     assert.equal(activities.applyOverride(flash, null), flash);
 });
-
-test("modes, user priority and problems decide what shows and in which order", () => {
-    const quiet = entry("wall", "w", { persistent: true, visibility: "quiet", stableCompact: "label" });
-    const alertsOk = entry("ci", "run", { persistent: true, visibility: "alerts" });
-    const alertsBad = entry("docker", "c", { persistent: true, visibility: "alerts", severity: "error" });
-    const timer = entry("timer", "t", { persistent: true, priorityClass: "low", stableCompact: "label" });
-    assert.equal(activities.visible(alertsOk, null), false);
-    assert.equal(activities.visible(alertsBad, null), true);
-    assert.equal(activities.visible(timer, { mode: "hidden" }), false);
-    assert.equal(activities.visible(alertsOk, { mode: "show" }), true);
-    assert.equal(activities.applyOverride(quiet, {}).announce, false);
-    const order = activities.stableEntries([quiet, alertsOk, alertsBad, timer], "DP-1", "bar", [], { timer: { priority: "highest" } }, 6);
-    assert.deepEqual(order.map(item => item.source), ["docker", "timer", "wall"]);
-    assert.deepEqual(order.slice(1).map(item => item.stableCompact), ["icon", "icon"]);
-});
-
-test("only a new or worse problem announces again", () => {
-    const clean = entry("docker", "c", { persistent: true });
-    const warn = entry("docker", "c", { persistent: true, severity: "warning" });
-    const err = entry("docker", "c", { persistent: true, severity: "error" });
-    assert.equal(activities.escalated(clean, warn), true);
-    assert.equal(activities.escalated(warn, err), true);
-    assert.equal(activities.escalated(err, err), false);
-    assert.equal(activities.escalated(err, warn), false);
-    assert.equal(activities.escalated(warn, clean), false);
-});

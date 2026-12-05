@@ -27,7 +27,6 @@ PluginComponent {
             persistent: true,
             compact: "label",
             stableCompact: "label",
-            priorityClass: running ? "high" : "low",
             value: clock(remaining),
             progress: 1 - remaining / phaseLength,
             progressStart: clock(phaseLength - remaining),

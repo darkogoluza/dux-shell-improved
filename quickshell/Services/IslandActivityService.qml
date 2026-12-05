@@ -37,10 +37,6 @@ Singleton {
         if (previous?.persistent && payload.announce !== true)
             entry.announce = false;
         entry.restartPreview = payload.announce === true;
-        if (Activities.escalated(previous, entry)) {
-            entry.announce = true;
-            entry.restartPreview = true;
-        }
         entry.kind = "activity";
         const receivers = sessions.filter(session => session.accepts(entry));
         const hosts = receivers.filter(session => session.canEnqueue(entry) && (entry.announce || session.contains(entry)));

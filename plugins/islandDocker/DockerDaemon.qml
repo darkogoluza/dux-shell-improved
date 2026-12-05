@@ -35,8 +35,7 @@ PluginComponent {
             position: "right",
             value: String(running.length),
             status: problems.length ? I18n.tr("%1 need attention").arg(problems.length) : running.map(container => container.name).slice(0, 6).join(", "),
-            severity: problems.some(container => container.level === "error") ? "error" : problems.length ? "warning" : "",
-            visibility: "alerts"
+            severity: problems.some(container => container.level === "error") ? "error" : problems.length ? "warning" : ""
         });
     }
 

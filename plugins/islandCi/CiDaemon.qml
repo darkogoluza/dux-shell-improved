@@ -27,8 +27,7 @@ PluginComponent {
                 compact: "icon",
                 stableCompact: "icon",
                 position: "right",
-                status: I18n.tr("Running"),
-                visibility: "alerts"
+                status: I18n.tr("Running")
             });
             return;
         }
@@ -41,8 +40,7 @@ PluginComponent {
             persistent: failed,
             dismissible: failed,
             duration: failed ? 0 : 6000,
-            priorityClass: "high",
-            visibility: "alerts"
+            priorityClass: failed ? "high" : "normal"
         });
     }
 

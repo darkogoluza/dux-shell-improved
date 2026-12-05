@@ -4,7 +4,11 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 
 ## 1. Island order and noise
 
-- [ ] Drag-to-reorder list for source priority (today: a Priority dropdown per source)
+- [ ] Mode per source: Show (slot and announcements), Quiet (slot only), Alerts only (only on warning or error), Hidden
+- [ ] Auto-focus on problems: a source turning warning or error moves to the front and announces once
+- [ ] Plugin defaults: CI alerts only and high priority, Docker alerts only, timer top while running, wallpaper and system monitor quiet and low
+- [ ] Activity order: user-sortable source priority in Live activities; top source gets the main spot, the rest become small icons
+- [ ] Keybind for `island cycle` to step through activities
 
 ## 2. Quick fixes
 
@@ -57,7 +61,6 @@ Base: v2.2-beta. Prefer plugins on the 2.2 API over fork code, so rebases onto u
 - [x] Shared island designs in `Widgets/`: `IslandHeroValue` (shrinks to fit), `IslandProgress`, `IslandActionChips`, `IslandRing(s)`; payload `progressStart`, `progressEnd`, `rings`
 - [x] Island plugins in `plugins/`: timer / pomodoro (with done takeover), system monitor, wallpaper rotation, Docker (info only), CI (`gh`)
 - [x] Per-source "Show for" and "Background" overrides; live face without close button
-- [x] Island order: per-source Show mode (always, quietly, only problems, never) and Priority, problems jump to the front and announce once, first activity keeps its label, plugin defaults; `island cycle` is already a keybind action
 - [x] Dock: plugin `dockHover` effects (offset, scale, rotation, highlight) with a per-dock picker
 - [x] Dock: hide delay, shadow, hover reach, reveal strip, rest to reveal, open on fast approach, calmer magnification on fast moves
 - [x] Island and bar hover popouts: "Ignore quick passes"; `PointerIntent.js` with tests; `DMS_POINTER_INTENT_LOG=1`

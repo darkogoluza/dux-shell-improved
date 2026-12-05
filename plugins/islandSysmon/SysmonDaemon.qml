@@ -12,8 +12,6 @@ PluginComponent {
         persistent: true,
         compact: "icon",
         stableCompact: "icon",
-        position: "right",
-        priorityClass: "low",
-        visibility: "quiet"
+        position: "right"
     })
 }

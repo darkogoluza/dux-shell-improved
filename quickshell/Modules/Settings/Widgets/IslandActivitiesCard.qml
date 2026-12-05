@@ -136,22 +136,6 @@ Column {
                 spacing: SettingsMetrics.groupGap
 
                 SettingsDropdownRow {
-                    text: I18n.tr("Show", "island activity settings: when a source appears") + " · " + sourceOptions.modelData
-                    optionValues: ["activity", "show", "quiet", "alerts", "hidden"]
-                    options: [I18n.tr("Set by activity", "island activity settings"), I18n.tr("Always", "island activity mode: slot and announcements"), I18n.tr("Quietly", "island activity mode: slot, no announcements"), I18n.tr("Only problems", "island activity mode: only on warning or error"), I18n.tr("Never", "island activity mode: hidden")]
-                    currentValue: root.sourceOverride(sourceOptions.modelData, "mode")
-                    onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "mode", value)
-                }
-
-                SettingsDropdownRow {
-                    text: I18n.tr("Priority", "island activity settings: order among activities") + " · " + sourceOptions.modelData
-                    optionValues: ["activity", "highest", "high", "normal", "low", "lowest"]
-                    options: [I18n.tr("Set by activity", "island activity settings"), I18n.tr("Highest"), I18n.tr("High"), I18n.tr("Normal"), I18n.tr("Low"), I18n.tr("Lowest")]
-                    currentValue: root.sourceOverride(sourceOptions.modelData, "priority")
-                    onValueChanged: value => root.setSourceOverride(sourceOptions.modelData, "priority", value)
-                }
-
-                SettingsDropdownRow {
                     text: I18n.tr("Activity position", "island activity settings") + " · " + sourceOptions.modelData
                     optionValues: ["activity", "left", "center", "right"]
                     options: [I18n.tr("Set by activity", "island activity settings"), I18n.tr("Left", "island activity settings"), I18n.tr("Center", "island activity settings"), I18n.tr("Right", "island activity settings")]

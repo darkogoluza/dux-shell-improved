@@ -16,8 +16,6 @@ PluginComponent {
             compact: "icon",
             stableCompact: "icon",
             position: "right",
-            priorityClass: "low",
-            visibility: "quiet",
             status: cycling ? I18n.tr("Rotating") : I18n.tr("Paused"),
             actions: [{id: "prev", label: I18n.tr("Previous")}, {id: "next", label: I18n.tr("Next"), role: "primary"}, {id: "toggle", label: cycling ? I18n.tr("Pause") : I18n.tr("Resume")}]
         });
