@@ -61,7 +61,6 @@ Item {
                     text: `${row.modelData.name} · ${row.modelData.image} · ${row.modelData.status}`
                     color: row.tone
                     font.pixelSize: Theme.fontSizeSmall
-                    wrapMode: Text.NoWrap
                     elide: Text.ElideRight
                 }
 
@@ -78,6 +77,17 @@ Item {
                     }
                 }
             }
+        }
+
+        IslandActionChips {
+            width: content.width
+            color: root.foreground
+            actions: [
+                {id: "stop", label: root.daemon?.confirming === "stop" ? I18n.tr("Click again to stop all") : I18n.tr("Stop all"), role: root.daemon?.confirming === "stop" ? "destructive" : "secondary", enabled: (root.daemon?.running.length ?? 0) > 0},
+                {id: "restart", label: root.daemon?.confirming === "restart" ? I18n.tr("Click again to restart all") : I18n.tr("Restart all"), role: root.daemon?.confirming === "restart" ? "destructive" : "secondary", enabled: (root.daemon?.running.length ?? 0) > 0},
+                {id: "logs", label: I18n.tr("Logs"), role: "primary", enabled: root.containers.length > 0}
+            ]
+            onTriggered: actionId => root.daemon?.request(actionId)
         }
     }
 }
