@@ -67,20 +67,10 @@ Column {
             onSliderValueChanged: value => root.store.apply("islandActivityDuration", value)
         }
 
-        SettingsToggleRow {
-            settingKey: root.keyPrefix + "OneAtATime"
-            tags: ["island", "activities", "one", "single", "clutter", "focus"]
-            visible: root.activitiesEnabled
-            text: I18n.tr("One at a time", "island activity settings: show a single activity")
-            description: I18n.tr("Shows only the most important activity. A badge counts the others; click it to step through them", "island one at a time description")
-            checked: root.store.setting("islandOneAtATime") === true
-            onToggled: checked => root.store.apply("islandOneAtATime", checked)
-        }
-
         SettingsSliderRow {
             settingKey: root.keyPrefix + "ActivitySlotLimit"
             tags: ["island", "activities", "persistent", "slots", "ongoing"]
-            visible: root.activitiesEnabled && root.store.setting("islandOneAtATime") !== true
+            visible: root.activitiesEnabled
             resetStore: root.store
             resetKeys: ["islandActivitySlotLimit"]
             text: I18n.tr("Persistent activity slots", "island activity settings")

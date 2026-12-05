@@ -164,10 +164,9 @@ function severityRank(entry) {
     return entry.severity === "error" ? 2 : entry.severity === "warning" ? 1 : 0;
 }
 
-function rankedEntries(entries, screen, barId, excludedSources, overrides, newestFirst) {
+function stableEntries(entries, screen, barId, excludedSources, overrides, limit) {
     overrides = overrides || {};
-    const age = entry => entry.createdAt ?? entry.updatedAt;
-    return entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources) && visible(entry, overrides[entry.source])).map(entry => {
+    const sorted = entries.filter(entry => entry.persistent && matches(entry, screen, barId, excludedSources) && visible(entry, overrides[entry.source])).map(entry => {
         const override = overrides[entry.source] || {};
         const clickOverride = CLICK_ACTIVITIES.indexOf(override.clickActivity) >= 0;
         return Object.assign({}, applyOverride(entry, override), {
@@ -177,12 +176,7 @@ function rankedEntries(entries, screen, barId, excludedSources, overrides, newes
             clickAction: clickOverride ? "" : entry.clickAction,
             clickTarget: clickOverride ? "" : entry.clickTarget
         });
-    }).sort((a, b) => severityRank(b) - severityRank(a) || b.priority - a.priority || (newestFirst ? age(b) - age(a) || (b.createdOrder ?? 0) - (a.createdOrder ?? 0) : age(a) - age(b) || (a.createdOrder ?? 0) - (b.createdOrder ?? 0)));
-}
-
-function stableEntries(entries, screen, barId, excludedSources, overrides, limit) {
-    overrides = overrides || {};
-    const sorted = rankedEntries(entries, screen, barId, excludedSources, overrides, false).slice(0, Math.max(0, Math.min(6, limit)));
+    }).sort((a, b) => severityRank(b) - severityRank(a) || b.priority - a.priority || (a.createdAt ?? a.updatedAt) - (b.createdAt ?? b.updatedAt) || (a.createdOrder ?? 0) - (b.createdOrder ?? 0)).slice(0, Math.max(0, Math.min(6, limit)));
     // first keeps its label
     return sorted.map((entry, index) => index === 0 || overrides[entry.source]?.compact ? entry : Object.assign({}, entry, {stableCompact: "icon"}));
 }

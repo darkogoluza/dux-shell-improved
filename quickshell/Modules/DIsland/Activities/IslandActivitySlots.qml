@@ -16,7 +16,6 @@ Item {
     readonly property bool occupied: slotModel.count > 0
     readonly property bool activityColors: SettingsData.islandSetting(controller.barConfig, "islandActivityColors") && !SettingsData.islandSetting(controller.barConfig, "islandHighContrast")
     readonly property real endPadding: slotModel.count ? Theme.spacingM : 0
-    readonly property int waitingCount: slotModel.count ? (controller.presentationSession?.waitingCount ?? 0) : 0
     implicitWidth: vertical ? controller.compactFaceThickness : layout.implicitWidth + endPadding
     implicitHeight: vertical ? layout.implicitHeight + endPadding : controller.compactFaceThickness
 
@@ -75,7 +74,7 @@ Item {
     Grid {
         id: layout
         anchors.centerIn: parent
-        columns: root.vertical ? 1 : Math.max(1, repeater.count + (root.waitingCount > 0 ? 1 : 0))
+        columns: root.vertical ? 1 : Math.max(1, repeater.count)
         spacing: Theme.spacingS
 
         Repeater {
@@ -142,30 +141,6 @@ Item {
                         trackSize: false
                     }
                 }
-            }
-        }
-
-        StyledButton {
-            id: waitingBadge
-            visible: root.waitingCount > 0
-            width: root.vertical ? root.controller.compactFaceThickness : badgeText.implicitWidth + Theme.spacingS * 2
-            height: root.controller.compactFaceThickness
-            padding: 0
-            radius: Theme.cornerRadius
-            color: hovered || pressed ? Theme.surfaceTextHover : "transparent"
-            Accessible.name: I18n.tr("Next activity", "island: badge that steps to the next waiting activity")
-            onPressed: root.controller.hoverOpenTimer.stop()
-            onClicked: root.controller.presentationSession?.advance()
-
-            contentItem: StyledText {
-                id: badgeText
-                text: "+" + root.waitingCount
-                color: root.foreground
-                opacity: 0.75
-                font.pixelSize: Theme.fontSizeSmall
-                font.weight: Theme.fontWeightMedium
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
             }
         }
     }

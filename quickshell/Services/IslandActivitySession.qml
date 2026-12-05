@@ -20,19 +20,7 @@ QtObject {
     property int slotLimit: 3
     property int defaultDuration: 5000
     readonly property string hostKey: JSON.stringify([screenName, barId])
-    property bool oneAtATime: false
-    property int rotation: 0
-    readonly property var rankedEntries: enabled && oneAtATime ? Activities.rankedEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, true) : []
-    readonly property var stableEntries: !enabled ? [] : oneAtATime ? rankedEntries.slice(rotation % Math.max(1, rankedEntries.length)).slice(0, 1) : Activities.stableEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, slotLimit)
-    readonly property int waitingCount: Math.max(0, rankedEntries.length - 1)
-    readonly property string leadKey: Activities.identity(rankedEntries[0])
-
-    onLeadKeyChanged: rotation = 0
-
-    function advance() {
-        if (rankedEntries.length > 1)
-            rotation = (rotation + 1) % rankedEntries.length;
-    }
+    readonly property var stableEntries: enabled ? Activities.stableEntries(IslandActivityService.entries, screenName, barId, excludedSources, sourceOverrides, slotLimit) : []
     property var queue: []
     property var current: null
     property int remaining: 0

@@ -498,7 +498,6 @@ Item {
         excludedSources: root.setting("islandExcludedSources")
         sourceOverrides: root.setting("islandActivitySourceOverrides")
         slotLimit: root.setting("islandActivitySlotLimit")
-        oneAtATime: root.setting("islandOneAtATime") === true
         defaultDuration: root.setting("islandActivityDuration")
         // Built-in notifications, OSDs and open sheets keep the island; a preview waits, and an interrupted one resumes.
         blocked: controller.inputSuspended || controller.systemActivityActive || controller.notificationActive || (controller.expanded && !controller.liveActive)
