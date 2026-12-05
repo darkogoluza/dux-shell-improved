@@ -272,7 +272,7 @@ Singleton {
 
         function next(): string {
             for (const session of root.sessions)
-                session.showNext();
+                session.advance();
             return "ISLAND_ACTIVITY_NEXT";
         }
 
