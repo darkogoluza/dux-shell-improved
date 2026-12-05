@@ -129,9 +129,6 @@ Singleton {
         const announced = Object.assign({}, announcedHosts);
         delete announced[key];
         announcedHosts = announced;
-        const unseen = Object.assign({}, seen);
-        delete unseen[key];
-        seen = unseen;
         for (const session of sessions)
             session.remove(source, id);
         return true;
