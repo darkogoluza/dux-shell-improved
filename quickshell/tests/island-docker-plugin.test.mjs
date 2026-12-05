@@ -33,3 +33,10 @@ test("only crashes from the last ten minutes count as news", () => {
     const recent = JSON.parse(JSON.stringify(docker.parse(text).filter(container => container.recent).map(container => container.name)));
     assert.deepEqual(recent.sort(), ["fresh", "now", "sick"]);
 });
+
+test("alert status drops the changing time", () => {
+    assert.equal(docker.brief("Exited (1) 3 minutes ago"), "Exited (1)");
+    assert.equal(docker.brief("Exited (137) About a minute ago"), "Exited (137)");
+    assert.equal(docker.brief("Up 2 hours (unhealthy)"), "Up (unhealthy)");
+    assert.equal(docker.brief("Restarting (1) Less than a second ago"), "Restarting (1)");
+});

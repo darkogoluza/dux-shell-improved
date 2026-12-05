@@ -102,7 +102,7 @@ test("source cleanup, action dispatch and expiry scheduling share the activity r
     const invoked = [];
     const expiry = { interval: 0, running: false, stop() { this.running = false; }, start() { this.running = true; } };
     const service = serviceFunctions("../Services/IslandActivityService.qml", {
-        Activities: activities, entries: [], renderers: {}, publicationRevision: 0, sessions: [], pendingHosts: {}, announcedHosts: {}, actionQueue: [],
+        Activities: activities, entries: [], renderers: {}, publicationRevision: 0, sessions: [], pendingHosts: {}, announcedHosts: {}, seen: {}, actionQueue: [],
         Date: { now: () => 1000 }, expiry,
         actionInvoked: (...args) => invoked.push(args)
     });
@@ -150,7 +150,7 @@ test("persistent activities retain their slot after their preview and accept pla
 function registry() {
     const expiry = { interval: 0, running: false, stop() { this.running = false; }, start() { this.running = true; } };
     return serviceFunctions("../Services/IslandActivityService.qml", {
-        Activities: activities, entries: [], renderers: {}, publicationRevision: 0, sessions: [], pendingHosts: {}, announcedHosts: {}, actionQueue: [],
+        Activities: activities, entries: [], renderers: {}, publicationRevision: 0, sessions: [], pendingHosts: {}, announcedHosts: {}, seen: {}, actionQueue: [],
         Date: { now: () => 1000 }, expiry, actionInvoked() {}, Quickshell: { execDetached() {} }
     });
 }

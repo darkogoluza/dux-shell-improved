@@ -36,7 +36,7 @@ PluginComponent {
             compact: "label",
             stableCompact: "label",
             position: "right",
-            status: alerts.map(container => `${container.name}: ${container.status}`).slice(0, 3).join(" · "),
+            status: alerts.map(container => `${container.name}: ${Docker.brief(container.status)}`).slice(0, 3).join(" · "),
             severity: failed ? "error" : "warning",
             priorityClass: "high",
             visibility: "alerts"

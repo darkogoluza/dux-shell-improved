@@ -29,6 +29,10 @@ function recent(state, status) {
     return !!match && (!match[2] || Number(match[2]) <= 10);
 }
 
+function brief(status) {
+    return String(status || "").replace(/ (Less than a second|About an? \w+|\d+ \w+)( ago)?/, "");
+}
+
 function parse(text) {
     return lines(text).map(row => ({
         name: row.Names || "",
