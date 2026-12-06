@@ -62,8 +62,7 @@ function create(id, name) {
         magnificationProfile: DEFAULT_MAGNIFICATION_PROFILE,
         magnificationExpand: false,
         hideDelay: 250,
-        revealDwell: 1000,
-        revealApproach: 0,
+        revealApproach: 50,
         hoverReach: 0,
         emptyRevealDuration: 2000,
         magnificationSpeedDamping: 0,
@@ -96,7 +95,7 @@ function bounded(value, fallback, minimum, maximum) {
 }
 
 function revealStrip(config) {
-    return 1 + Math.round(bounded(config?.revealApproach, 0, 0, 100) * 0.3);
+    return 8 + Math.round(bounded(config?.revealApproach, 50, 0, 100) * 0.24);
 }
 
 function normalize(configs, presets) {
@@ -129,9 +128,9 @@ function normalize(configs, presets) {
         result.hideDelay = Math.round(bounded(result.hideDelay, defaults.hideDelay, 0, 3000));
         delete result.revealStrip;
         result.emptyRevealDuration = Math.round(bounded(result.emptyRevealDuration, defaults.emptyRevealDuration, 0, 10000));
-        result.hoverReach = Math.round(bounded(result.hoverReach, defaults.hoverReach, 0, 48));
+        result.hoverReach = Math.round(bounded(result.hoverReach, defaults.hoverReach, 0, 96));
         result.magnificationSpeedDamping = Math.round(bounded(result.magnificationSpeedDamping, defaults.magnificationSpeedDamping, 0, 100));
-        result.revealDwell = Math.round(bounded(result.revealDwell, defaults.revealDwell, 0, 2000));
+        delete result.revealDwell;
         result.revealApproach = Math.round(bounded(result.revealApproach, defaults.revealApproach, 0, 100));
         result.hoverEffect = typeof result.hoverEffect === "string" ? result.hoverEffect : "";
         result.shadowStrength = Math.round(bounded(result.shadowStrength, defaults.shadowStrength, 0, 100));

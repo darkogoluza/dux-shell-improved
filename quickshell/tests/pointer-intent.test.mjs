@@ -18,10 +18,10 @@ test("a fast pass along the edge is a flick, a slow stop is not", () => {
 test("only movement toward the dock's edge counts as an approach", () => {
     const down = [[0, 0], [0, 30, 10], [0, 60, 20]].reduce((s, [x, y = 0, t = 0]) => intent.track(s, x, y, t), null);
     assert.equal(intent.approaching(down, "bottom", 50), true);
-    assert.equal(intent.approaching(down, "bottom", 0), false);
-    assert.equal(intent.approaching(down, "bottom", 10), false);
-    assert.equal(intent.approaching(down, "top", 100), false);
-    assert.equal(intent.approaching(down, "left", 100), false);
+    assert.equal(intent.approaching(down, "bottom", 0), true);
+    assert.equal(intent.approaching(down, "bottom", 100), false);
+    assert.equal(intent.approaching(down, "top", 0), false);
+    assert.equal(intent.approaching(down, "left", 0), false);
 });
 
 test("speed damping grows with speed and strength but never removes magnification", () => {

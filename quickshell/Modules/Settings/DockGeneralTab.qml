@@ -121,7 +121,7 @@ Item {
                     resetStore: dock
                     resetKeys: ["emptyRevealDuration"]
                     visible: CompositorService.supportsSmartDock && (dock.config?.smartAutoHide ?? false)
-                    text: I18n.tr("Show on empty workspace", "dock setting: how long the dock stays shown on a workspace with no windows")
+                    text: I18n.tr("Show on empty workspace (ms)", "dock setting: how long the dock stays shown on a workspace with no windows")
                     description: I18n.tr("How long the dock shows on an empty workspace before hiding. 0 keeps it shown", "dock empty workspace slider description")
                     value: String(dock.config?.emptyRevealDuration ?? 2000)
                     placeholderText: "ms"
@@ -142,7 +142,7 @@ Item {
                     resetStore: dock
                     resetKeys: ["hideDelay"]
                     visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
-                    text: I18n.tr("Hide delay", "dock setting: time before an auto-hidden dock hides after the pointer leaves")
+                    text: I18n.tr("Hide delay (ms)", "dock setting: time before an auto-hidden dock hides after the pointer leaves")
                     value: String(dock.config?.hideDelay ?? 250)
                     placeholderText: "ms"
                     validator: IntValidator {
@@ -156,27 +156,6 @@ Item {
                     }
                 }
 
-                SettingsTextFieldRow {
-                    settingKey: "dockRevealDwell"
-                    tags: ["dock", "autohide", "reveal", "hover", "rest", "dwell", "edge"]
-                    resetStore: dock
-                    resetKeys: ["revealDwell"]
-                    visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
-                    text: I18n.tr("Hover to reveal", "dock setting: how long the pointer must rest at the edge before the dock shows")
-                    description: I18n.tr("Rest at the edge this long to open the dock. 0 opens on touch", "dock hover to reveal slider description")
-                    value: String(dock.config?.revealDwell ?? 1000)
-                    placeholderText: "ms"
-                    validator: IntValidator {
-                        bottom: 0
-                        top: 2000
-                    }
-                    onEditingFinished: value => {
-                        const ms = parseInt(value, 10);
-                        if (!isNaN(ms))
-                            dock.setOption("revealDwell", ms);
-                    }
-                }
-
                 SettingsSliderRow {
                     settingKey: "dockRevealApproach"
                     tags: ["dock", "autohide", "reveal", "approach", "speed", "fast", "flick", "edge", "strip"]
@@ -184,8 +163,8 @@ Item {
                     resetKeys: ["revealApproach"]
                     visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
                     text: I18n.tr("Fast approach strength", "dock setting: open the dock at once when the pointer moves quickly toward the edge")
-                    description: I18n.tr("Flick toward the edge to open at once. Higher also catches slower moves. 0 is off", "dock fast approach slider description")
-                    value: dock.config?.revealApproach ?? 0
+                    description: I18n.tr("Swipe toward the edge to open the dock. Higher needs a faster swipe", "dock fast approach slider description")
+                    value: dock.config?.revealApproach ?? 50
                     minimum: 0
                     maximum: 100
                     step: 5
@@ -213,7 +192,7 @@ Item {
                     text: I18n.tr("Hover reach", "dock setting: extra area above each icon that still counts as hovering it")
                     value: dock.config?.hoverReach ?? 0
                     minimum: 0
-                    maximum: 48
+                    maximum: 96
                     step: 2
                     unit: "px"
                     onSliderValueChanged: value => dock.setOption("hoverReach", value)

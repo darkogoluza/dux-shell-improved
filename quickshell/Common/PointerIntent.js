@@ -31,10 +31,9 @@ function approachSpeed(state, edge) {
     return 0;
 }
 
-// Stronger approach settings open on slower movement toward the edge; 0 turns it off.
+// Stronger approach settings need faster movement toward the edge.
 function approaching(state, edge, value) {
-    const level = strength(value);
-    return level > 0 && approachSpeed(state, edge) > 3 - 2.6 * level / 100;
+    return approachSpeed(state, edge) > 0.4 + 2.6 * strength(value) / 100;
 }
 
 // Share of magnification to drop while the pointer moves fast.

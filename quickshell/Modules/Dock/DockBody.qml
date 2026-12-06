@@ -427,20 +427,10 @@ FocusScope {
     readonly property int revealStrip: DockConfig.revealStrip(config)
 
     function engagePointer() {
-        intentTimer.stop();
         intentState = null;
         pointerEngaged = true;
         revealSticky = true;
         revealHold.stop();
-    }
-
-    Timer {
-        id: intentTimer
-        interval: dock.config.revealDwell
-        onTriggered: {
-            if (dockMouseArea.containsMouse)
-                dock.engagePointer();
-        }
     }
 
     Timer {
@@ -729,21 +719,20 @@ FocusScope {
             id: dockMouseArea
             onContainsMouseChanged: {
                 if (containsMouse) {
-                    if (dock.reveal || dock.config.revealDwell <= 0) {
+                    if (dock.reveal) {
                         dock.engagePointer();
                         return;
                     }
                     dock.intentState = Intent.track(null, mouseX, mouseY, Date.now());
-                    intentTimer.restart();
                     return;
                 }
-                intentTimer.stop();
+                dock.intentState = null;
                 dock.pointerEngaged = false;
                 if (dock.autoHide && !dock.contextMenuOpen)
                     revealHold.restart();
             }
             onPositionChanged: mouse => {
-                if (!intentTimer.running)
+                if (dock.pointerEngaged || !dock.intentState)
                     return;
                 dock.intentState = Intent.track(dock.intentState, mouse.x, mouse.y, Date.now());
                 if (Intent.approaching(dock.intentState, dock.edgeName, dock.config.revealApproach)) {
@@ -751,8 +740,7 @@ FocusScope {
                     dock.engagePointer();
                     return;
                 }
-                Intent.trace(dock.intentLog, "dock", dock.intentState, "moving, wait");
-                intentTimer.restart();
+                Intent.trace(dock.intentLog, "dock", dock.intentState, "too slow");
             }
             property var currentScreen: modelData ? modelData : dock.screen
             property real screenWidth: currentScreen ? currentScreen.width : 1920

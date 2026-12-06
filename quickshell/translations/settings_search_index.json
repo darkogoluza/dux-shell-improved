@@ -6926,36 +6926,36 @@
     "keywords": [
       "approach",
       "autohide",
-      "catches",
       "dock",
       "edge",
       "fast",
+      "faster",
       "flick",
       "general",
       "higher",
       "launcher bar",
-      "moves",
-      "once",
+      "needs",
       "open",
       "panel",
       "reveal",
-      "slower",
       "speed",
       "strength",
       "strip",
+      "swipe",
       "taskbar",
       "toward"
     ],
     "parentLabel": "Dock",
-    "description": "Flick toward the edge to open at once. Higher also catches slower moves. 0 is off",
+    "description": "Swipe toward the edge to open the dock. Higher needs a faster swipe",
     "conditionKey": "dockEnabled"
   },
   {
     "section": "dockHideDelay",
-    "label": "Hide delay",
+    "label": "Hide delay (ms)",
     "tabIndex": 5,
     "category": "General",
     "keywords": [
+      "(ms)",
       "autohide",
       "delay",
       "dock",
@@ -6986,32 +6986,6 @@
       "trigger"
     ],
     "parentLabel": "Dock"
-  },
-  {
-    "section": "dockRevealDwell",
-    "label": "Hover to reveal",
-    "tabIndex": 5,
-    "category": "General",
-    "keywords": [
-      "autohide",
-      "dock",
-      "dwell",
-      "edge",
-      "general",
-      "hover",
-      "launcher bar",
-      "long",
-      "open",
-      "opens",
-      "panel",
-      "rest",
-      "reveal",
-      "taskbar",
-      "touch"
-    ],
-    "parentLabel": "Dock",
-    "description": "Rest at the edge this long to open the dock. 0 opens on touch",
-    "conditionKey": "dockEnabled"
   },
   {
     "section": "dockLayout",
@@ -7120,10 +7094,11 @@
   },
   {
     "section": "dockEmptyRevealDuration",
-    "label": "Show on empty workspace",
+    "label": "Show on empty workspace (ms)",
     "tabIndex": 5,
     "category": "General",
     "keywords": [
+      "(ms)",
       "autohide",
       "before",
       "desktop",
