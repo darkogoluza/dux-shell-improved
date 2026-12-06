@@ -33,6 +33,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/thememode"
 	serverThemes "github.com/duxlabs-dev/dux-shell/core/internal/server/themes"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wallpaper"
+	"github.com/duxlabs-dev/dux-shell/core/internal/server/wallrotate"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wayland"
 	serverWeather "github.com/duxlabs-dev/dux-shell/core/internal/server/weather"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wellbeing"
@@ -110,6 +111,14 @@ func newRequestMux(readiness *systemd.Readiness) *ipc.Mux {
 		}
 		wallpaper.HandleRequest(ctx, conn, req, wallpaperManager)
 	})
+
+	mux.HandlePrefix("wallrotate.", requestHandler(func(conn *ipc.ConnWriter, req ipc.Request) {
+		if wallrotateManager == nil {
+			conn.RespondError(req.ID, "wallrotate manager not initialized")
+			return
+		}
+		wallrotate.HandleRequest(conn, req, wallrotateManager)
+	}))
 
 	mux.HandlePrefix("loginctl.", requestHandler(func(conn *ipc.ConnWriter, req ipc.Request) {
 		if loginctlManager == nil {

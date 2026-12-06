@@ -1,0 +1,30 @@
+package wallrotate
+
+import "time"
+
+type ProfileConfig struct {
+	Wallpaper string `json:"wallpaper"`
+	Rotate    bool   `json:"rotate"`
+	Weight    int    `json:"weight"`
+}
+
+type Config struct {
+	Enabled       bool                     `json:"enabled"`
+	IntervalHours int                      `json:"intervalHours"`
+	ActiveProfile string                   `json:"activeProfile"`
+	Profiles      map[string]ProfileConfig `json:"profiles"`
+}
+
+type State struct {
+	Drawing      bool      `json:"drawing"`
+	Wallpaper    string    `json:"wallpaper"`
+	File         string    `json:"file"`
+	Wallpapers   []string  `json:"wallpapers"`
+	Error        string    `json:"error"`
+	Missing      []string  `json:"missing"`
+	PickSeq      uint64    `json:"pickSeq"`
+	PickProfile  string    `json:"pickProfile"`
+	NextRotation time.Time `json:"nextRotation,omitzero"`
+	RoundShown   int       `json:"roundShown"`
+	RoundTotal   int       `json:"roundTotal"`
+}

@@ -36,6 +36,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/thememode"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/trayrecovery"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wallpaper"
+	"github.com/duxlabs-dev/dux-shell/core/internal/server/wallrotate"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wayland"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wellbeing"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/wlcontext"
@@ -82,6 +83,7 @@ var dbusManager *serverDbus.Manager
 var wlContext *wlcontext.SharedContext
 var themeModeManager *thememode.Manager
 var wallpaperManager *wallpaper.Manager
+var wallrotateManager *wallrotate.Manager
 var trayRecoveryManager *trayrecovery.Manager
 var locationManager *location.Manager
 var sysUpdateManager *sysupdate.Manager
@@ -376,6 +378,10 @@ func InitializeWallpaperManager() error {
 	return nil
 }
 
+func InitializeWallrotateManager() {
+	wallrotateManager = wallrotate.NewManager()
+}
+
 func InitializeTrayRecoveryManager() error {
 	manager, err := trayrecovery.NewManager()
 	if err != nil {
@@ -538,6 +544,10 @@ func getCapabilities() Capabilities {
 
 	if wallpaperManager != nil {
 		caps = append(caps, "wallpaper")
+	}
+
+	if wallrotateManager != nil {
+		caps = append(caps, "wallrotate")
 	}
 
 	if locationManager != nil {
@@ -708,6 +718,15 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		id := clientID + "-wallpaper"
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "wallpaper", source, func() {
+			mgr.Unsubscribe(id, source)
+		}, mgr.GetState)
+	}
+
+	if shouldSubscribe("wallrotate") && wallrotateManager != nil {
+		mgr := wallrotateManager
+		id := clientID + "-wallrotate"
+		source := mgr.Subscribe(id)
+		forwardSubscription(&wg, eventChan, stopChan, "wallrotate", source, func() {
 			mgr.Unsubscribe(id, source)
 		}, mgr.GetState)
 	}
@@ -975,6 +994,9 @@ func cleanupManagers() {
 	}
 	if wallpaperManager != nil {
 		wallpaperManager.Close()
+	}
+	if wallrotateManager != nil {
+		wallrotateManager.Close()
 	}
 	if trayRecoveryManager != nil {
 		trayRecoveryManager.Close()
@@ -1370,6 +1392,9 @@ func (s *Server) Serve(printDocs bool) error {
 	if err := InitializeWellbeingManager(); err != nil {
 		log.Warnf("Wellbeing manager unavailable: %v", err)
 	}
+
+	InitializeWallrotateManager()
+	notifyCapabilityChange()
 
 	if err := InitializeWallpaperManager(); err != nil {
 		log.Warnf("Wallpaper scheduler unavailable: %v", err)
