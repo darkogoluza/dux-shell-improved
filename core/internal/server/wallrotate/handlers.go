@@ -18,6 +18,9 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 	case "wallrotate.next":
 		manager.Next()
 		conn.Respond(req.ID, models.SuccessResult{Success: true, Message: "picking the next profile"})
+	case "wallrotate.fadeDone":
+		manager.FadeDone(uint64(params.FloatOpt(req.Params, "seq", 0)), params.BoolOpt(req.Params, "ok", false))
+		conn.Respond(req.ID, models.SuccessResult{Success: true})
 	case "wallrotate.subscribe":
 		models.StreamSubscription(conn, req, manager, fmt.Sprintf("client-%p", conn), false)
 	default:

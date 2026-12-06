@@ -16,13 +16,16 @@ Singleton {
     property var engineState: ({})
     readonly property bool drawing: available && !!engineState.drawing
     readonly property var wallpapers: engineState.wallpapers ?? []
+    readonly property var fade: available ? engineState.fade ?? null : null
+    property real _lastFadeSeq: 0
     property real _lastPickSeq: -1
 
     readonly property var config: ConfigProfileService.ready ? {
         "enabled": SettingsData.wallrotateEnabled,
         "intervalHours": SettingsData.wallrotateIntervalHours,
         "activeProfile": ConfigProfileService.activeProfileId,
-        "profiles": _knownProfiles(SettingsData.wallrotateProfiles, ConfigProfileService.profiles)
+        "profiles": _knownProfiles(SettingsData.wallrotateProfiles, ConfigProfileService.profiles),
+        "gpuFade": true
     } : null
 
     onConfigChanged: {
@@ -68,6 +71,16 @@ Singleton {
             return;
         DMSService.sendRequest("wallrotate.setConfig", {
             "config": config
+        }, null);
+    }
+
+    function fadeFinished(seq, ok) {
+        if (!seq || seq <= _lastFadeSeq)
+            return;
+        _lastFadeSeq = seq;
+        DMSService.sendRequest("wallrotate.fadeDone", {
+            "seq": seq,
+            "ok": ok
         }, null);
     }
 

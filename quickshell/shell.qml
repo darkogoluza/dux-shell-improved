@@ -61,6 +61,7 @@ ShellRoot {
 
         sourceComponent: Scope {
             WallpaperBackground {}
+            WallrotateFade {}
             LockPlacementPreparer {}
 
             Loader {
