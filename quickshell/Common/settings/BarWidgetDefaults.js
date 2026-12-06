@@ -42,6 +42,7 @@ var ISLAND_DEFAULTS = {
     islandCompactThickness: 38,
     islandOuterGap: 4,
     islandNotch: false,
+    islandNotchWidth: 0,
     islandAlongOffset: 0,
     islandInteractionMode: "hybrid",
     islandHoverOpenDelay: 150,

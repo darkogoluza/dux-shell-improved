@@ -429,6 +429,7 @@ Item {
         cornerRadius: root.connectedChrome ? Theme.connectedSurfaceRadius : Theme.windowRadius
         pillRadius: root.setting("islandPillShape") ? root.compactThickness / 2 : BarMetrics.pillRadius(root.compactThickness, root.barConfig?.widgetStyle ?? "pills")
         homeCompactTight: root.setting("islandHomeCompactTight")
+        notchWidth: Math.max(0, Math.min(root.maxActivityWidth, root.setting("islandNotchWidth") || 0))
         homeStatusContent: SettingsData.islandHomeStatusContent(root.barConfig)
         homeClockDisplay: SettingsData.islandClockDisplay(root.barConfig)
         homeVolumeDisplay: SettingsData.islandLevelDisplay(root.barConfig, "islandHomeVolumeDisplay")

@@ -6179,6 +6179,29 @@
     "conditionKey": "islandDocked"
   },
   {
+    "section": "islandNotchWidth",
+    "label": "Notch width (px, 0 = auto)",
+    "tabIndex": 3,
+    "category": "General",
+    "keywords": [
+      "(px,",
+      "auto)",
+      "bar",
+      "general",
+      "island",
+      "length",
+      "notch",
+      "panel",
+      "size",
+      "statusbar",
+      "taskbar",
+      "topbar",
+      "width"
+    ],
+    "parentLabel": "Bar",
+    "conditionKey": "islandDocked"
+  },
+  {
     "section": "frameModeSelector",
     "label": "Surfaces",
     "tabIndex": 3,

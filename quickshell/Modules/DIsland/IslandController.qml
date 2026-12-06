@@ -231,6 +231,7 @@ QtObject {
     readonly property real controlCenterHeight: controlCenterHeightFor(editRoomGranted && editingActivity === "controlcenter")
 
     property bool homeCompactTight: false
+    property real notchWidth: 0
     readonly property bool compactTight: homeCompactTight && !dotMode
     readonly property bool compactDense: compactTight || compactThickness < 40
     readonly property real compactFaceThickness: compactTight ? Math.max(16, Math.min(32, compactThickness - 8)) : BarMetrics.compactFaceThickness(compactThickness)
@@ -608,7 +609,7 @@ QtObject {
     property string homeVolumeDisplay: "both"
     property string homeBrightnessDisplay: "both"
 
-    readonly property real homeCompactLength: Math.ceil(homeSlotMargin * 2 + Math.max(homeContentLength, 1))
+    readonly property real homeCompactLength: Math.ceil(Math.max(notch ? notchWidth : 0, homeSlotMargin * 2 + Math.max(homeContentLength, 1)))
     readonly property real mediaCompactLength: Math.ceil(Math.max(1, mediaContentLength))
 
     // Corners touching the attached screen edge stay tighter than the ones facing the desktop.

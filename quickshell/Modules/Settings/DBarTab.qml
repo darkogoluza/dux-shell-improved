@@ -168,6 +168,26 @@ Item {
                     }
                 }
 
+                SettingsTextFieldRow {
+                    settingKey: "islandNotchWidth"
+                    tags: ["island", "notch", "width", "length", "size"]
+                    visible: dankBarTab.selectedIslandDocked && bar.islandSetting("islandNotch")
+                    resetStore: bar
+                    resetKeys: ["islandNotchWidth"]
+                    text: I18n.tr("Notch width (px, 0 = auto)", "island settings: minimum notch width field")
+                    value: String(bar.islandSetting("islandNotchWidth") ?? 0)
+                    maximumLength: 4
+                    validator: IntValidator {
+                        bottom: 0
+                        top: 9999
+                    }
+                    onEditingFinished: value => {
+                        const width = parseInt(value, 10);
+                        if (!isNaN(width))
+                            bar.apply("islandNotchWidth", width);
+                    }
+                }
+
                 SettingsRow {
                     visible: dankBarTab.selectedIslandFree
                     body: StyledText {
