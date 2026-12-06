@@ -388,6 +388,28 @@ FocusScope {
         return CompositorService.windowsOverlapDock(dock.modelData?.name ?? "", dock.config.position, dockGeometry.motionThickness, dock.screen?.width ?? 0, dock.screen?.height ?? 0);
     }
 
+    readonly property bool workspaceEmpty: {
+        if (!smartAutoHideActive || dock.config.emptyRevealDuration <= 0)
+            return false;
+        CompositorService.windowStateRevision;
+        return CompositorService.filterCurrentWorkspace(CompositorService.sortedToplevels, dock.modelData?.name ?? "").length === 0;
+    }
+    property bool emptyRevealActive: false
+
+    onWorkspaceEmptyChanged: {
+        emptyRevealActive = workspaceEmpty;
+        if (workspaceEmpty)
+            emptyRevealTimer.restart();
+        else
+            emptyRevealTimer.stop();
+    }
+
+    Timer {
+        id: emptyRevealTimer
+        interval: dock.config.emptyRevealDuration
+        onTriggered: dock.emptyRevealActive = false
+    }
+
     property bool pointerEngaged: false
     readonly property bool intentLog: Quickshell.env("DMS_POINTER_INTENT_LOG") === "1"
     readonly property string edgeName: {
@@ -468,6 +490,9 @@ FocusScope {
 
         if (hiddenForFullscreen || !dock.config.enabled)
             return false;
+
+        if (smartAutoHideActive && workspaceEmpty)
+            return emptyRevealActive || hoverOrActive;
 
         if (smartAutoHideActive)
             return !shouldHideForWindows || hoverOrActive;

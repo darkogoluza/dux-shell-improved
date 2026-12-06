@@ -116,6 +116,22 @@ Item {
                 }
 
                 SettingsSliderRow {
+                    settingKey: "dockEmptyRevealDuration"
+                    tags: ["dock", "smart", "autohide", "empty", "workspace", "show", "fade"]
+                    resetStore: dock
+                    resetKeys: ["emptyRevealDuration"]
+                    visible: CompositorService.supportsSmartDock && (dock.config?.smartAutoHide ?? false)
+                    text: I18n.tr("Show on empty workspace", "dock setting: how long the dock stays shown on a workspace with no windows")
+                    description: I18n.tr("How long the dock shows on an empty workspace before hiding. 0 keeps it shown", "dock empty workspace slider description")
+                    value: dock.config?.emptyRevealDuration ?? 2000
+                    minimum: 0
+                    maximum: 10000
+                    step: 250
+                    unit: "ms"
+                    onSliderValueChanged: value => dock.setOption("emptyRevealDuration", value)
+                }
+
+                SettingsSliderRow {
                     settingKey: "dockHideDelay"
                     tags: ["dock", "autohide", "hide", "delay"]
                     resetStore: dock

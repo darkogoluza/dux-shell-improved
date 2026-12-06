@@ -7119,6 +7119,36 @@
     "conditionKey": "dockEnabled"
   },
   {
+    "section": "dockEmptyRevealDuration",
+    "label": "Show on empty workspace",
+    "tabIndex": 5,
+    "category": "General",
+    "keywords": [
+      "autohide",
+      "before",
+      "desktop",
+      "dock",
+      "empty",
+      "fade",
+      "general",
+      "hiding",
+      "keeps",
+      "launcher bar",
+      "long",
+      "panel",
+      "show",
+      "shown",
+      "shows",
+      "smart",
+      "taskbar",
+      "virtual",
+      "workspace"
+    ],
+    "parentLabel": "Dock",
+    "description": "How long the dock shows on an empty workspace before hiding. 0 keeps it shown",
+    "conditionKey": "smartDockCapable"
+  },
+  {
     "section": "dockSmartAutoHide",
     "label": "Smart auto-hide",
     "tabIndex": 5,

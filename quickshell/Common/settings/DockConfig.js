@@ -65,6 +65,7 @@ function create(id, name) {
         revealDwell: 0,
         revealApproach: 0,
         hoverReach: 0,
+        emptyRevealDuration: 2000,
         magnificationSpeedDamping: 0,
         hoverEffect: "",
         shadowStrength: 0,
@@ -127,6 +128,7 @@ function normalize(configs, presets) {
             result[key] = Math.floor(bounded(result[key], 0, 0, 100));
         result.hideDelay = Math.round(bounded(result.hideDelay, defaults.hideDelay, 0, 3000));
         delete result.revealStrip;
+        result.emptyRevealDuration = Math.round(bounded(result.emptyRevealDuration, defaults.emptyRevealDuration, 0, 10000));
         result.hoverReach = Math.round(bounded(result.hoverReach, defaults.hoverReach, 0, 48));
         result.magnificationSpeedDamping = Math.round(bounded(result.magnificationSpeedDamping, defaults.magnificationSpeedDamping, 0, 100));
         result.revealDwell = Math.round(bounded(result.revealDwell, defaults.revealDwell, 0, 2000));
