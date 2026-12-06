@@ -13,8 +13,8 @@ test("new dock numbers fall back or clamp to their ranges", () => {
     ];
     for (const [config, hideDelay, shadowStrength] of cases) {
         const [dock] = docks.normalize([Object.assign({ id: "d" }, config)], {});
-        const [extreme] = docks.normalize([{ id: "d", revealStrip: 0, hoverReach: 99, magnificationSpeedDamping: -1 }], {});
-        assert.deepEqual([extreme.revealStrip, extreme.hoverReach, extreme.magnificationSpeedDamping], [1, 48, 0]);
+        const [extreme] = docks.normalize([{ id: "d", revealStrip: 0, revealApproach: 100, hoverReach: 99, magnificationSpeedDamping: -1 }], {});
+        assert.deepEqual([extreme.revealStrip, docks.revealStrip(extreme), extreme.hoverReach, extreme.magnificationSpeedDamping], [undefined, 31, 48, 0]);
         assert.deepEqual([dock.hideDelay, dock.shadowStrength], [hideDelay, shadowStrength], JSON.stringify(config));
     }
 });

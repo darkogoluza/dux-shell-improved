@@ -64,7 +64,6 @@ function create(id, name) {
         hideDelay: 250,
         revealDwell: 0,
         revealApproach: 0,
-        revealStrip: 1,
         hoverReach: 0,
         magnificationSpeedDamping: 0,
         hoverEffect: "",
@@ -95,6 +94,10 @@ function bounded(value, fallback, minimum, maximum) {
     return Number.isFinite(number) ? Math.max(minimum, Math.min(maximum, number)) : fallback;
 }
 
+function revealStrip(config) {
+    return 1 + Math.round(bounded(config?.revealApproach, 0, 0, 100) * 0.3);
+}
+
 function normalize(configs, presets) {
     if (!Array.isArray(configs))
         return [];
@@ -123,10 +126,10 @@ function normalize(configs, presets) {
         for (const key of ["maxVisibleApps", "maxVisibleRunningApps"])
             result[key] = Math.floor(bounded(result[key], 0, 0, 100));
         result.hideDelay = Math.round(bounded(result.hideDelay, defaults.hideDelay, 0, 3000));
-        result.revealStrip = Math.round(bounded(result.revealStrip, defaults.revealStrip, 1, 48));
+        delete result.revealStrip;
         result.hoverReach = Math.round(bounded(result.hoverReach, defaults.hoverReach, 0, 48));
         result.magnificationSpeedDamping = Math.round(bounded(result.magnificationSpeedDamping, defaults.magnificationSpeedDamping, 0, 100));
-        result.revealDwell = Math.round(bounded(result.revealDwell, defaults.revealDwell, 0, 1000));
+        result.revealDwell = Math.round(bounded(result.revealDwell, defaults.revealDwell, 0, 2000));
         result.revealApproach = Math.round(bounded(result.revealApproach, defaults.revealApproach, 0, 100));
         result.hoverEffect = typeof result.hoverEffect === "string" ? result.hoverEffect : "";
         result.shadowStrength = Math.round(bounded(result.shadowStrength, defaults.shadowStrength, 0, 100));

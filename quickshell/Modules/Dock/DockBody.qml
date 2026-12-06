@@ -402,6 +402,7 @@ FocusScope {
         return "bottom";
     }
     property var intentState: null
+    readonly property int revealStrip: DockConfig.revealStrip(config)
 
     function engagePointer() {
         intentTimer.stop();
@@ -582,7 +583,7 @@ FocusScope {
                 return dockCore.x + dockMouseArea.x - (expanded ? borderThickness : 0);
             if (!atEndEdge)
                 return 0;
-            return expanded ? Math.min(bodyX - innerReach, dock.width - 1) : dock.width - 1;
+            return expanded ? Math.min(bodyX - innerReach, dock.width - dock.revealStrip) : dock.width - dock.revealStrip;
         }
         y: {
             if (chrome) {
@@ -595,7 +596,7 @@ FocusScope {
                 return dockCore.y + dockMouseArea.y - (expanded ? borderThickness : 0);
             if (!atEndEdge)
                 return 0;
-            return expanded ? Math.min(bodyY - innerReach, dock.height - 1) : dock.height - 1;
+            return expanded ? Math.min(bodyY - innerReach, dock.height - dock.revealStrip) : dock.height - dock.revealStrip;
         }
         width: {
             if (dock.hiddenForFullscreen && !expanded)
@@ -605,7 +606,7 @@ FocusScope {
             if (!isVertical)
                 return dockMouseArea.width + (expanded ? borderThickness * 2 : 0);
             if (!expanded)
-                return 1;
+                return dock.revealStrip;
             return atEndEdge ? dock.width - x : Math.max(bodyX + dockBackground.width + innerReach, 1);
         }
         height: {
@@ -616,7 +617,7 @@ FocusScope {
             if (isVertical)
                 return dockMouseArea.height + (expanded ? borderThickness * 2 : 0);
             if (!expanded)
-                return 1;
+                return dock.revealStrip;
             return atEndEdge ? dock.height - y : Math.max(bodyY + dockBackground.height + innerReach, 1);
         }
     }
@@ -741,11 +742,11 @@ FocusScope {
                     const h = dockBackground.height;
                     return Math.min(h + dock.config.spacing * 2, dock.availablePrimary);
                 }
-                return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : dock.config.revealStrip;
+                return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : dock.revealStrip;
             }
             width: {
                 if (dock.isVertical) {
-                    return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : dock.config.revealStrip;
+                    return dock.reveal ? Theme.px(dockGeometry.motionThickness, _dpr) : dock.revealStrip;
                 }
                 const w = dockBackground.width;
                 return Math.min(w + dock.config.spacing * 2, dock.availablePrimary);
