@@ -33,7 +33,7 @@ function approachSpeed(state, edge) {
 
 // Stronger approach settings need faster movement toward the edge.
 function approaching(state, edge, value) {
-    return approachSpeed(state, edge) > 0.4 + 2.6 * strength(value) / 100;
+    return approachSpeed(state, edge) > 0.25 + 0.41 * Math.pow(strength(value) / 50, 2);
 }
 
 // Share of magnification to drop while the pointer moves fast.

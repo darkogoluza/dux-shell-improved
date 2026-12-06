@@ -16,7 +16,7 @@ test("a fast pass along the edge is a flick, a slow stop is not", () => {
 });
 
 test("only movement toward the dock's edge counts as an approach", () => {
-    const down = [[0, 0], [0, 30, 10], [0, 60, 20]].reduce((s, [x, y = 0, t = 0]) => intent.track(s, x, y, t), null);
+    const down = [[0, 0], [0, 10, 10], [0, 20, 20]].reduce((s, [x, y = 0, t = 0]) => intent.track(s, x, y, t), null);
     assert.equal(intent.approaching(down, "bottom", 50), true);
     assert.equal(intent.approaching(down, "bottom", 0), true);
     assert.equal(intent.approaching(down, "bottom", 100), false);
