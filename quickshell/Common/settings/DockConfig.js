@@ -62,7 +62,7 @@ function create(id, name) {
         magnificationProfile: DEFAULT_MAGNIFICATION_PROFILE,
         magnificationExpand: false,
         hideDelay: 250,
-        revealDwell: 0,
+        revealDwell: 1000,
         revealApproach: 0,
         hoverReach: 0,
         emptyRevealDuration: 2000,

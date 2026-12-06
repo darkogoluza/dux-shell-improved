@@ -355,6 +355,7 @@ FocusScope {
         HoverHandler {
             id: stripHoverHandler
             enabled: root.magnificationEnabled
+            margin: root.surfaceContext.config?.hoverReach ?? 0
         }
 
         Repeater {

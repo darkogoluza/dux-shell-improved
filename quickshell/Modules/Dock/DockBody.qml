@@ -751,10 +751,8 @@ FocusScope {
                     dock.engagePointer();
                     return;
                 }
-                const flick = Intent.tooFast(dock.intentState);
-                Intent.trace(dock.intentLog, "dock", dock.intentState, flick ? "flick, wait" : "steady");
-                if (flick)
-                    intentTimer.restart();
+                Intent.trace(dock.intentLog, "dock", dock.intentState, "moving, wait");
+                intentTimer.restart();
             }
             property var currentScreen: modelData ? modelData : dock.screen
             property real screenWidth: currentScreen ? currentScreen.width : 1920

@@ -115,7 +115,7 @@ Item {
                     }
                 }
 
-                SettingsSliderRow {
+                SettingsTextFieldRow {
                     settingKey: "dockEmptyRevealDuration"
                     tags: ["dock", "smart", "autohide", "empty", "workspace", "show", "fade"]
                     resetStore: dock
@@ -123,30 +123,40 @@ Item {
                     visible: CompositorService.supportsSmartDock && (dock.config?.smartAutoHide ?? false)
                     text: I18n.tr("Show on empty workspace", "dock setting: how long the dock stays shown on a workspace with no windows")
                     description: I18n.tr("How long the dock shows on an empty workspace before hiding. 0 keeps it shown", "dock empty workspace slider description")
-                    value: dock.config?.emptyRevealDuration ?? 2000
-                    minimum: 0
-                    maximum: 10000
-                    step: 250
-                    unit: "ms"
-                    onSliderValueChanged: value => dock.setOption("emptyRevealDuration", value)
+                    value: String(dock.config?.emptyRevealDuration ?? 2000)
+                    placeholderText: "ms"
+                    validator: IntValidator {
+                        bottom: 0
+                        top: 10000
+                    }
+                    onEditingFinished: value => {
+                        const ms = parseInt(value, 10);
+                        if (!isNaN(ms))
+                            dock.setOption("emptyRevealDuration", ms);
+                    }
                 }
 
-                SettingsSliderRow {
+                SettingsTextFieldRow {
                     settingKey: "dockHideDelay"
                     tags: ["dock", "autohide", "hide", "delay"]
                     resetStore: dock
                     resetKeys: ["hideDelay"]
                     visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
                     text: I18n.tr("Hide delay", "dock setting: time before an auto-hidden dock hides after the pointer leaves")
-                    value: dock.config?.hideDelay ?? 250
-                    minimum: 0
-                    maximum: 3000
-                    step: 50
-                    unit: "ms"
-                    onSliderValueChanged: value => dock.setOption("hideDelay", value)
+                    value: String(dock.config?.hideDelay ?? 250)
+                    placeholderText: "ms"
+                    validator: IntValidator {
+                        bottom: 0
+                        top: 3000
+                    }
+                    onEditingFinished: value => {
+                        const ms = parseInt(value, 10);
+                        if (!isNaN(ms))
+                            dock.setOption("hideDelay", ms);
+                    }
                 }
 
-                SettingsSliderRow {
+                SettingsTextFieldRow {
                     settingKey: "dockRevealDwell"
                     tags: ["dock", "autohide", "reveal", "hover", "rest", "dwell", "edge"]
                     resetStore: dock
@@ -154,12 +164,17 @@ Item {
                     visible: (dock.config?.autoHide ?? false) || (dock.config?.smartAutoHide ?? false)
                     text: I18n.tr("Hover to reveal", "dock setting: how long the pointer must rest at the edge before the dock shows")
                     description: I18n.tr("Rest at the edge this long to open the dock. 0 opens on touch", "dock hover to reveal slider description")
-                    value: dock.config?.revealDwell ?? 0
-                    minimum: 0
-                    maximum: 2000
-                    step: 50
-                    unit: "ms"
-                    onSliderValueChanged: value => dock.setOption("revealDwell", value)
+                    value: String(dock.config?.revealDwell ?? 1000)
+                    placeholderText: "ms"
+                    validator: IntValidator {
+                        bottom: 0
+                        top: 2000
+                    }
+                    onEditingFinished: value => {
+                        const ms = parseInt(value, 10);
+                        if (!isNaN(ms))
+                            dock.setOption("revealDwell", ms);
+                    }
                 }
 
                 SettingsSliderRow {
