@@ -80,6 +80,84 @@ Item {
             }
         }
 
+        SettingsCard {
+            tab: "profiles"
+            settingKey: "wallrotate"
+            iconName: "autorenew"
+            title: I18n.tr("Profile rotation")
+            visible: WallrotateService.available && ConfigProfileService.ready
+
+            SettingsToggleRow {
+                tab: "profiles"
+                tags: ["rotation", "rotate", "wallrotate", "shuffle", "daily", "wallpaper"]
+                settingKey: "wallrotateEnabled"
+                text: I18n.tr("Rotate profiles")
+                description: I18n.tr("Pick one of the marked profiles each interval, with its wallpaper")
+                checked: SettingsData.wallrotateEnabled
+                onToggled: checked => SettingsData.set("wallrotateEnabled", checked)
+            }
+
+            SettingsSliderRow {
+                tab: "profiles"
+                tags: ["rotation", "interval", "hours", "days"]
+                settingKey: "wallrotateIntervalHours"
+                text: I18n.tr("Each pick lasts")
+                visible: SettingsData.wallrotateEnabled
+                minimum: 1
+                maximum: 168
+                step: 1
+                valueLabel: I18n.duration(currentValue * 3600)
+                value: SettingsData.wallrotateIntervalHours
+                onSliderDragFinished: v => SettingsData.set("wallrotateIntervalHours", v)
+            }
+
+            Repeater {
+                model: ConfigProfileService.profiles
+
+                delegate: Column {
+                    id: profileRows
+
+                    required property var modelData
+                    readonly property var stored: SettingsData.wallrotateProfiles?.[modelData.id] ?? {}
+                    readonly property string noneLabel: I18n.tr("None")
+
+                    width: parent?.width ?? 0
+                    spacing: 0
+
+                    SettingsToggleRow {
+                        text: profileRows.modelData.name
+                        description: I18n.tr("Takes part in the rotation")
+                        checked: !!profileRows.stored.rotate
+                        onToggled: checked => WallrotateService.setProfileSettings(profileRows.modelData.id, {
+                                "rotate": checked
+                            })
+                    }
+
+                    SettingsDropdownRow {
+                        text: I18n.tr("Wallpaper")
+                        options: [profileRows.noneLabel].concat(WallrotateService.wallpapers)
+                        currentValue: profileRows.stored.wallpaper || profileRows.noneLabel
+                        onValueChanged: value => WallrotateService.setProfileSettings(profileRows.modelData.id, {
+                                "wallpaper": value === profileRows.noneLabel ? "" : value
+                            })
+                    }
+
+                    SettingsSliderRow {
+                        text: I18n.tr("How often it comes up")
+                        visible: SettingsData.wallrotateEnabled && !!profileRows.stored.rotate
+                        minimum: 1
+                        maximum: 10
+                        step: 1
+                        unit: "×"
+                        value: profileRows.stored.weight || 1
+                        onSliderDragFinished: v => WallrotateService.setProfileSettings(profileRows.modelData.id, {
+                                "weight": v
+                            })
+                    }
+                }
+            }
+        }
+
         ProfileGrid {
             id: grid
             width: parent?.width ?? 0
