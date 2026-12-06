@@ -520,8 +520,6 @@ FocusScope {
             dockTooltip.hide();
             return;
         }
-        // TODO: remove
-        console.info("dock reveal:", JSON.stringify({swipe: dockMouseArea.containsMouse && pointerEngaged, button: !!hoveredButton, interaction: interactionActive, menu: contextMenuOpen, sticky: revealSticky, preview: windowPreviewOpen, noWindows: smartAutoHideActive && !shouldHideForWindows, emptyWorkspace: emptyRevealActive, overview: overviewReveal, autoHide: autoHide}));
         Qt.callLater(dock.showTooltipForHoveredButton);
     }
     onHoveredButtonChanged: showTooltipForHoveredButton()
