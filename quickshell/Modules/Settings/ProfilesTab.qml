@@ -142,18 +142,6 @@ Item {
                             })
                     }
 
-                    SettingsSliderRow {
-                        text: I18n.tr("How often it comes up")
-                        visible: SettingsData.wallrotateEnabled && !!profileRows.stored.rotate
-                        minimum: 1
-                        maximum: 10
-                        step: 1
-                        unit: "×"
-                        value: profileRows.stored.weight || 1
-                        onSliderDragFinished: v => WallrotateService.setProfileSettings(profileRows.modelData.id, {
-                                "weight": v
-                            })
-                    }
                 }
             }
         }

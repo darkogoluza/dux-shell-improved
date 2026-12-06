@@ -188,7 +188,7 @@ func (m *Manager) step(now time.Time, force bool) bool {
 			m.seq++
 			log.Infof("wallrotate: picked profile %s", next.Profile)
 		}
-		_, st.RoundTotal = remaining(cands, nil)
+		st.RoundTotal = len(cands)
 		st.RoundShown = len(m.bag.Shown)
 		if len(cands) > 0 {
 			st.NextRotation = slotStart(slotOf(now, hours)+1, hours, now.Location())

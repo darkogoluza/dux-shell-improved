@@ -1,16 +1,10 @@
 package wallrotate
 
 import (
-	"cmp"
 	"math/rand/v2"
 	"slices"
 	"time"
 )
-
-type candidate struct {
-	ID     string
-	Weight int
-}
 
 type bag struct {
 	Slot    int64    `json:"slot"`
@@ -34,64 +28,32 @@ func slotStart(slot int64, hours int, loc *time.Location) time.Time {
 	return time.Date(1970, 1, 1+int(h/24), int(h%24), 0, 0, 0, loc)
 }
 
-func candidates(profiles map[string]ProfileConfig) []candidate {
-	var out []candidate
+func candidates(profiles map[string]ProfileConfig) []string {
+	var out []string
 	for id, p := range profiles {
 		if p.Rotate {
-			out = append(out, candidate{ID: id, Weight: max(p.Weight, 1)})
+			out = append(out, id)
 		}
 	}
-	slices.SortFunc(out, func(a, b candidate) int { return cmp.Compare(a.ID, b.ID) })
+	slices.Sort(out)
 	return out
 }
 
-func remaining(cands []candidate, shown []string) (map[string]int, int) {
-	left := map[string]int{}
-	total := 0
-	for _, c := range cands {
-		n := max(c.Weight-countOf(shown, c.ID), 0)
-		left[c.ID] = n
-		total += n
-	}
-	return left, total
-}
-
-func countOf(list []string, id string) int {
-	n := 0
-	for _, s := range list {
-		if s == id {
-			n++
-		}
-	}
-	return n
-}
-
-func pick(cands []candidate, shown []string, avoid string, rnd *rand.Rand) (string, []string) {
-	known := map[string]bool{}
-	for _, c := range cands {
-		known[c.ID] = true
-	}
-	kept := slices.DeleteFunc(slices.Clone(shown), func(id string) bool { return !known[id] })
-	left, total := remaining(cands, kept)
-	if total == 0 {
+func pick(cands []string, shown []string, avoid string, rnd *rand.Rand) (string, []string) {
+	kept := slices.DeleteFunc(slices.Clone(shown), func(id string) bool { return !slices.Contains(cands, id) })
+	left := slices.DeleteFunc(slices.Clone(cands), func(id string) bool { return slices.Contains(kept, id) })
+	if len(left) == 0 {
 		kept = nil
-		left, total = remaining(cands, kept)
+		left = slices.Clone(cands)
 	}
-	if total-left[avoid] > 0 {
-		total -= left[avoid]
-		left[avoid] = 0
+	if len(left) > 1 {
+		left = slices.DeleteFunc(left, func(id string) bool { return id == avoid })
 	}
-	n := rnd.IntN(total)
-	for _, c := range cands {
-		if n < left[c.ID] {
-			return c.ID, append(kept, c.ID)
-		}
-		n -= left[c.ID]
-	}
-	return "", kept
+	id := left[rnd.IntN(len(left))]
+	return id, append(kept, id)
 }
 
-func rotate(b bag, cands []candidate, now time.Time, hours int, active string, force bool, rnd *rand.Rand) (bag, bool) {
+func rotate(b bag, cands []string, now time.Time, hours int, active string, force bool, rnd *rand.Rand) (bag, bool) {
 	slot := slotOf(now, hours)
 	if len(cands) == 0 {
 		return b, false

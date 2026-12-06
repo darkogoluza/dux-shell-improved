@@ -109,7 +109,7 @@ Singleton {
         } else {
             lines.push("rotation: off");
         }
-        lines.push("profiles: " + (rotating().map(p => p.name + " x" + Math.max(1, profileSettings(p.id).weight || 1)).join(", ") || "-"));
+        lines.push("profiles: " + (rotating().map(p => p.name).join(", ") || "-"));
         lines.push("profile: " + (profile ? profile.name : "-"));
         lines.push("wallpaper: " + (s.drawing ? s.wallpaper + " (" + s.file + ")" : "DMS draws its own"));
         if (s.missing?.length)

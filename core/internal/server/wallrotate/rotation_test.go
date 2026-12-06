@@ -12,7 +12,7 @@ func seeded(seed uint64) *rand.Rand {
 }
 
 func TestPickShuffleBag(t *testing.T) {
-	cands := []candidate{{"a", 1}, {"b", 1}, {"c", 1}}
+	cands := []string{"a", "b", "c"}
 	for seed := range uint64(50) {
 		rnd := seeded(seed)
 		var shown []string
@@ -34,38 +34,23 @@ func TestPickShuffleBag(t *testing.T) {
 	}
 }
 
-func TestPickWeight(t *testing.T) {
-	cands := []candidate{{"a", 3}, {"b", 1}}
-	rnd := seeded(1)
-	counts := map[string]int{}
-	var shown []string
-	var id string
-	for range 4 * 25 {
-		id, shown = pick(cands, shown, id, rnd)
-		counts[id]++
-	}
-	if counts["a"] != 75 || counts["b"] != 25 {
-		t.Fatalf("counts = %v, want a 75 and b 25", counts)
-	}
-}
-
 func TestPickAvoidsActiveWhenPossible(t *testing.T) {
-	cands := []candidate{{"a", 2}, {"b", 1}}
+	cands := []string{"a", "b", "c"}
 	for seed := range uint64(20) {
-		if id, _ := pick(cands, nil, "a", seeded(seed)); id != "b" {
+		if id, _ := pick(cands, []string{"c"}, "a", seeded(seed)); id != "b" {
 			t.Fatalf("seed %d: picked %q while b was available", seed, id)
 		}
-		if id, _ := pick(cands, []string{"b"}, "a", seeded(seed)); id != "a" {
-			t.Fatalf("seed %d: picked %q, only a has tickets left", seed, id)
+		if id, _ := pick(cands, []string{"b", "c"}, "a", seeded(seed)); id != "a" {
+			t.Fatalf("seed %d: picked %q, only a is left in the round", seed, id)
 		}
 	}
-	if id, _ := pick([]candidate{{"a", 1}}, []string{"a"}, "a", seeded(1)); id != "a" {
+	if id, _ := pick([]string{"a"}, []string{"a"}, "a", seeded(1)); id != "a" {
 		t.Fatalf("single profile picked %q", id)
 	}
 }
 
 func TestPickForgetsRemovedProfiles(t *testing.T) {
-	cands := []candidate{{"a", 1}, {"b", 1}}
+	cands := []string{"a", "b"}
 	_, shown := pick(cands, []string{"gone", "a"}, "", seeded(1))
 	if !slices.Equal(shown, []string{"a", "b"}) {
 		t.Fatalf("shown = %v, want [a b]", shown)
@@ -75,7 +60,7 @@ func TestPickForgetsRemovedProfiles(t *testing.T) {
 func TestRotateInterval(t *testing.T) {
 	loc := time.FixedZone("test", 2*3600)
 	at := func(day, hour, minute int) time.Time { return time.Date(2026, 12, day, hour, minute, 0, 0, loc) }
-	cands := []candidate{{"a", 1}, {"b", 1}, {"c", 1}}
+	cands := []string{"a", "b", "c"}
 	rnd := seeded(7)
 
 	b, picked := rotate(bag{}, cands, at(6, 15, 0), 24, "", false, rnd)

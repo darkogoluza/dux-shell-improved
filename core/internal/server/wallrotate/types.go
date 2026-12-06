@@ -5,7 +5,6 @@ import "time"
 type ProfileConfig struct {
 	Wallpaper string `json:"wallpaper"`
 	Rotate    bool   `json:"rotate"`
-	Weight    int    `json:"weight"`
 }
 
 type Config struct {
