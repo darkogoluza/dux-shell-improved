@@ -1,5 +1,9 @@
 # Fork TODO
 
+## 3. Dock
+
+- [ ] Dock: show on an empty workspace, then fade out after its own independent timer (separate from the normal auto-hide delay). Partial: Smart auto-hide (`dockSmartAutoHide`) already shows it when no window overlaps, but never hides on a timer
+
 ## 4. Upstream
 
 - [ ] Sync fork with upstream DankMaterialShell (AvengeMedia/DankMaterialShell) and resolve merge conflicts (fork point: upstream `f23d5ada`, 2026-11-28)
