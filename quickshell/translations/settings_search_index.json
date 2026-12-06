@@ -6180,12 +6180,10 @@
   },
   {
     "section": "islandNotchWidth",
-    "label": "Notch width (px, 0 = auto)",
+    "label": "Notch width",
     "tabIndex": 3,
     "category": "General",
     "keywords": [
-      "(px,",
-      "auto)",
       "bar",
       "general",
       "island",
