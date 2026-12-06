@@ -16,6 +16,7 @@ type Config struct {
 }
 
 type State struct {
+	Profile      string    `json:"profile"`
 	Drawing      bool      `json:"drawing"`
 	Wallpaper    string    `json:"wallpaper"`
 	File         string    `json:"file"`

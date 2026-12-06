@@ -194,7 +194,7 @@ func (m *Manager) step(now time.Time, force bool) bool {
 			st.NextRotation = slotStart(slotOf(now, hours)+1, hours, now.Location())
 		}
 	}
-	st.PickSeq, st.PickProfile = m.seq, m.bag.Profile
+	st.Profile, st.PickSeq, st.PickProfile = cfg.ActiveProfile, m.seq, m.bag.Profile
 
 	if st.Error != "" {
 		prev := m.GetState()

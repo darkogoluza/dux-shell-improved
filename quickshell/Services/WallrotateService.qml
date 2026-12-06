@@ -48,8 +48,9 @@ Singleton {
             root._syncWallpaper();
         }
 
-        function onCapabilitiesReceived() {
-            root._lastPickSeq = -1;
+        function onSubscribeConnectedChanged() {
+            if (!DMSService.subscribeConnected)
+                root._lastPickSeq = -1;
         }
     }
 
@@ -79,7 +80,7 @@ Singleton {
 
     function _syncWallpaper() {
         const file = engineState.file || "";
-        if (!drawing || !file || !config || SessionData.wallpaperPath === file)
+        if (!drawing || !file || !config || engineState.profile !== config.activeProfile || SessionData.wallpaperPath === file)
             return;
         SessionData.setWallpaper(file);
     }
