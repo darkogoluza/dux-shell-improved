@@ -70,6 +70,7 @@ Singleton {
     signal gammaStateUpdate(var data)
     signal themeAutoStateUpdate(var data)
     signal wallpaperCycleUpdate(var data)
+    signal wallrotateStateUpdate(var data)
     signal openUrlRequested(string url)
     signal appPickerRequested(var data)
     signal screensaverStateUpdate(var data)
@@ -91,7 +92,7 @@ Singleton {
     property bool screensaverInhibited: false
     property var screensaverInhibitors: []
 
-    property var activeSubscriptions: ["network", "network.credentials", "loginctl", "freedesktop", "freedesktop.screensaver", "gamma", "wallpaper", "bluetooth", "bluetooth.pairing", "brightness", "wlroutput", "evdev", "rfkill", "browser", "dbus", "globalshortcuts"]
+    property var activeSubscriptions: ["network", "network.credentials", "loginctl", "freedesktop", "freedesktop.screensaver", "gamma", "wallpaper", "wallrotate", "bluetooth", "bluetooth.pairing", "brightness", "wlroutput", "evdev", "rfkill", "browser", "dbus", "globalshortcuts"]
     property var connectionCapabilities: null
 
     Component.onCompleted: {
@@ -352,6 +353,8 @@ Singleton {
             themeAutoStateUpdate(data);
         } else if (service === "wallpaper") {
             wallpaperCycleUpdate(data);
+        } else if (service === "wallrotate") {
+            wallrotateStateUpdate(data);
         } else if (service === "browser.open_requested") {
             if (data.target) {
                 if (data.requestType === "url" || !data.requestType) {

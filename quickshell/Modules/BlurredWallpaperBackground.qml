@@ -7,7 +7,7 @@ import qs.Services
 
 Variants {
     readonly property var log: Log.scoped("BlurredWallpaperBackground")
-    model: SettingsData.getFilteredScreens("wallpaper")
+    model: WallrotateService.drawing ? [] : SettingsData.getFilteredScreens("wallpaper")
 
     PanelWindow {
         id: blurWallpaperWindow

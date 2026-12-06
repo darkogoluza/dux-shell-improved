@@ -29,7 +29,7 @@ Variants {
         const dockReservation = SettingsData.dockReservationForEdge(screen, edge);
         return barReservation + dockReservation + desktopEdgeInset;
     }
-    model: SettingsData.getFilteredScreens("wallpaper")
+    model: WallrotateService.drawing ? [] : SettingsData.getFilteredScreens("wallpaper")
 
     PanelWindow {
         id: wallpaperWindow

@@ -520,6 +520,9 @@ Singleton {
     property string configProfilePickerView: Spec.SPEC.configProfilePickerView.def
     property string configProfileSwitchTransition: Spec.SPEC.configProfileSwitchTransition.def
     property int configProfileSwitchDuration: Spec.SPEC.configProfileSwitchDuration.def
+    property bool wallrotateEnabled: Spec.SPEC.wallrotateEnabled.def
+    property int wallrotateIntervalHours: Spec.SPEC.wallrotateIntervalHours.def
+    property var wallrotateProfiles: Spec.SPEC.wallrotateProfiles.def
     property string appPickerViewMode: Spec.SPEC.appPickerViewMode.def
     property bool sortAppsAlphabetically: Spec.SPEC.sortAppsAlphabetically.def
     property int appLauncherGridColumns: Spec.SPEC.appLauncherGridColumns.def

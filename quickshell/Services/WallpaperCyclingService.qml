@@ -24,7 +24,7 @@ Singleton {
         }
         return false;
     }
-    readonly property bool shouldPauseCycling: fullscreenShowing || SessionService.locked
+    readonly property bool shouldPauseCycling: fullscreenShowing || SessionService.locked || WallrotateService.drawing
     readonly property bool serverSchedulingAvailable: DMSService.capabilities.includes("wallpaper")
     property real lastCycleSeq: -1
     property real _lastVideoAdvance: 0

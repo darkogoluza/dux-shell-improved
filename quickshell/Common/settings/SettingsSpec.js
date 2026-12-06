@@ -921,6 +921,15 @@ var LOCAL_SPEC = {
     configProfileSwitchDuration: {
         def: 1000
     },
+    wallrotateEnabled: {
+        def: false
+    },
+    wallrotateIntervalHours: {
+        def: 24
+    },
+    wallrotateProfiles: {
+        def: {}
+    },
     appPickerViewMode: {
         def: "grid"
     },
