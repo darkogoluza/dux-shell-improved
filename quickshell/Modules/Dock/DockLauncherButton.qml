@@ -6,6 +6,7 @@ import qs.Widgets
 Item {
     id: root
     required property var options
+    readonly property real hoverReach: dockApps?.surfaceContext?.host?.reveal === false ? 0 : (options?.hoverReach ?? 0)
 
     clip: false
     property var dockApps: null
@@ -28,10 +29,10 @@ Item {
         id: mouseArea
 
         anchors.fill: parent
-        anchors.topMargin: root.options?.position === SettingsData.Position.Bottom ? -(root.options?.hoverReach ?? 0) : 0
-        anchors.bottomMargin: root.options?.position === SettingsData.Position.Top ? -(root.options?.hoverReach ?? 0) : 0
-        anchors.leftMargin: root.options?.position === SettingsData.Position.Right ? -(root.options?.hoverReach ?? 0) : 0
-        anchors.rightMargin: root.options?.position === SettingsData.Position.Left ? -(root.options?.hoverReach ?? 0) : 0
+        anchors.topMargin: root.options?.position === SettingsData.Position.Bottom ? -root.hoverReach : 0
+        anchors.bottomMargin: root.options?.position === SettingsData.Position.Top ? -root.hoverReach : 0
+        anchors.leftMargin: root.options?.position === SettingsData.Position.Right ? -root.hoverReach : 0
+        anchors.rightMargin: root.options?.position === SettingsData.Position.Left ? -root.hoverReach : 0
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton

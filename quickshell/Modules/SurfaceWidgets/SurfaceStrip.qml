@@ -216,7 +216,7 @@ FocusScope {
     readonly property var flexible: model.map(item => fillAvailable && DockConfig.isFillSpacer(item))
     readonly property var participating: sizes.map((size, index) => size > 0 || flexible[index])
     readonly property real gapSpace: Math.max(0, participating.filter(Boolean).length - 1) * spacing
-    readonly property var allocated: DockConfig.allocation(sizes, flexible, availableSize, spacing, model.map(item => fillAvailable && centerUnits.includes(DockConfig.unitOf(item))))
+    readonly property var allocated: DockConfig.allocation(sizes, flexible, flexible.some(Boolean) ? availableSize : 0, spacing, model.map(item => fillAvailable && centerUnits.includes(DockConfig.unitOf(item))))
     readonly property var allocatedSizes: allocated.sizes
     // Scales depend only on the pointer in the rest frame (strip origin latched before the dock grows)
     // and on unaligned rest positions, so the displaced layout cannot feed back into them.
@@ -355,7 +355,7 @@ FocusScope {
         HoverHandler {
             id: stripHoverHandler
             enabled: root.magnificationEnabled
-            margin: root.surfaceContext.config?.hoverReach ?? 0
+            margin: root.surfaceContext.host?.reveal === false ? 0 : (root.surfaceContext.config?.hoverReach ?? 0)
         }
 
         Repeater {
