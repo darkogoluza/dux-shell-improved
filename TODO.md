@@ -2,7 +2,7 @@
 
 ## 3. Dock
 
-- [ ] Dock: show on an empty workspace, then fade out after its own independent timer (separate from the normal auto-hide delay). Partial: Smart auto-hide (`dockSmartAutoHide`) already shows it when no window overlaps, but never hides on a timer
+- [ ] Smart auto-hide (`dockSmartAutoHide`): on an empty workspace, show the dock, then fade it out after its own independent timer (a new setting, separate from the normal auto-hide delay)
 
 ## 4. Upstream
 
