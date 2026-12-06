@@ -525,6 +525,51 @@
     "description": "Edge around popups and modals"
   },
   {
+    "section": "notificationBurstLimit",
+    "label": "Burst limit per app",
+    "tabIndex": -1,
+    "category": "Notifications",
+    "keywords": [
+      "alert",
+      "alerts",
+      "app",
+      "burst",
+      "flood",
+      "limit",
+      "messages",
+      "notif",
+      "notification",
+      "notifications",
+      "notifs",
+      "per",
+      "rate",
+      "spam",
+      "toast"
+    ],
+    "page": "notifications"
+  },
+  {
+    "section": "notificationBurstWindow",
+    "label": "Burst window",
+    "tabIndex": -1,
+    "category": "Notifications",
+    "keywords": [
+      "alert",
+      "alerts",
+      "burst",
+      "messages",
+      "notif",
+      "notification",
+      "notifications",
+      "notifs",
+      "rate",
+      "time",
+      "toast",
+      "window"
+    ],
+    "page": "notifications"
+  },
+  {
     "section": "buttonColorMode",
     "label": "Button color",
     "tabIndex": -1,
@@ -1229,6 +1274,23 @@
     "page": "personalization"
   },
   {
+    "section": "glassTarget",
+    "label": "Edit for",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "dock",
+      "edit",
+      "glass",
+      "interface",
+      "island",
+      "override",
+      "popups",
+      "style"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
     "section": "controlCenterEditLayout",
     "label": "Edit layout",
     "tabIndex": -1,
@@ -1476,6 +1538,39 @@
       "toast"
     ],
     "page": "notifications"
+  },
+  {
+    "section": "glassEnabled",
+    "label": "Glass look",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "enable",
+      "glass",
+      "interface",
+      "look",
+      "style"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glassLook",
+    "label": "Glass look",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "frosted",
+      "glass",
+      "gradient",
+      "highlight",
+      "interface",
+      "look",
+      "noise",
+      "outline",
+      "sheen",
+      "style"
+    ],
+    "page": "theme_surfaces"
   },
   {
     "section": "cursorHideOnTouch",
@@ -1804,6 +1899,37 @@
       "toast"
     ],
     "page": "notifications"
+  },
+  {
+    "section": "glass_innerGlow",
+    "label": "Inner glow line",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "glow",
+      "inner",
+      "innerglow",
+      "interface",
+      "line",
+      "style"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glass_innerShadow",
+    "label": "Inner shadow",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "inner",
+      "innershadow",
+      "interface",
+      "shadow",
+      "style"
+    ],
+    "page": "theme_surfaces"
   },
   {
     "section": "_hub_input",
@@ -2243,6 +2369,19 @@
     "conditionKey": "networkAvailable"
   },
   {
+    "section": "glass_noise",
+    "label": "Noise",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "interface",
+      "noise",
+      "style"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
     "section": "notificationHistorySaveNormal",
     "label": "Normal",
     "tabIndex": -1,
@@ -2359,6 +2498,69 @@
     ],
     "page": "theme_surfaces",
     "description": "Adds a compositor window rule so DMS windows such as Settings open floating"
+  },
+  {
+    "section": "glass_outlineBottom",
+    "label": "Outline at bottom",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "bottom",
+      "glass",
+      "interface",
+      "outline",
+      "outlinebottom",
+      "style"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glass_outlineTop",
+    "label": "Outline at top",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "interface",
+      "outline",
+      "outlinetop",
+      "style",
+      "top"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glassOutlineColor",
+    "label": "Outline color",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "border",
+      "color",
+      "colour",
+      "glass",
+      "hue",
+      "interface",
+      "outline",
+      "style",
+      "tint"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glass_outlineWidth",
+    "label": "Outline width",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "border",
+      "glass",
+      "interface",
+      "outline",
+      "style",
+      "width"
+    ],
+    "page": "theme_surfaces"
   },
   {
     "section": "notificationOverlayEnabled",
@@ -2525,6 +2727,31 @@
       "wallpaper"
     ],
     "page": "personalization"
+  },
+  {
+    "section": "notificationInterceptorsAfterRules",
+    "label": "Plugin interceptors run after matching rules",
+    "tabIndex": -1,
+    "category": "Notifications",
+    "keywords": [
+      "after",
+      "alert",
+      "alerts",
+      "interceptor",
+      "interceptors",
+      "matching",
+      "messages",
+      "notif",
+      "notification",
+      "notifications",
+      "notifs",
+      "plugin",
+      "rule",
+      "rules",
+      "run",
+      "toast"
+    ],
+    "page": "notifications"
   },
   {
     "section": "pluginManagerUnavailable",
@@ -3115,6 +3342,19 @@
     "page": "theme_surfaces"
   },
   {
+    "section": "glass_sheen",
+    "label": "Sheen",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "interface",
+      "sheen",
+      "style"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
     "section": "cursorSize",
     "label": "Size",
     "tabIndex": -1,
@@ -3620,6 +3860,52 @@
     "page": "notifications"
   },
   {
+    "section": "glass_tintBottom",
+    "label": "Tint at bottom",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "bottom",
+      "glass",
+      "interface",
+      "style",
+      "tint",
+      "tintbottom"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glass_tintTop",
+    "label": "Tint at top",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "interface",
+      "style",
+      "tint",
+      "tinttop",
+      "top"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
+    "section": "glassTint",
+    "label": "Tint color",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "color",
+      "colour",
+      "glass",
+      "hue",
+      "interface",
+      "style",
+      "tint"
+    ],
+    "page": "theme_surfaces"
+  },
+  {
     "section": "floatingWindowTitleBars",
     "label": "Title bars",
     "tabIndex": -1,
@@ -3679,6 +3965,20 @@
       "wallpaper"
     ],
     "page": "personalization"
+  },
+  {
+    "section": "glass_highlight",
+    "label": "Top highlight",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "highlight",
+      "interface",
+      "style",
+      "top"
+    ],
+    "page": "theme_surfaces"
   },
   {
     "section": "wellbeingEnabled",
@@ -3824,6 +4124,20 @@
     ],
     "page": "personalization",
     "description": "DMS stops drawing wallpapers on every display"
+  },
+  {
+    "section": "glassTargetEnabled",
+    "label": "Use glass here",
+    "tabIndex": -1,
+    "category": "Interface style",
+    "keywords": [
+      "glass",
+      "here",
+      "interface",
+      "override",
+      "style"
+    ],
+    "page": "theme_surfaces"
   },
   {
     "section": "wallpaperOptions",
@@ -5485,6 +5799,27 @@
     "conditionKey": "islandEnabled"
   },
   {
+    "section": "islandNotchWidth",
+    "label": "Notch width",
+    "tabIndex": 3,
+    "category": "General",
+    "keywords": [
+      "bar",
+      "general",
+      "island",
+      "length",
+      "notch",
+      "panel",
+      "size",
+      "statusbar",
+      "taskbar",
+      "topbar",
+      "width"
+    ],
+    "parentLabel": "Bar",
+    "conditionKey": "islandDocked"
+  },
+  {
     "section": "islandRouteNotificationCenter",
     "label": "Notification Center",
     "tabIndex": 3,
@@ -5878,6 +6213,34 @@
     "description": "Choose what right-clicking empty bar space does"
   },
   {
+    "section": "islandSatellitesRestartTimer",
+    "label": "Satellites restart timer",
+    "tabIndex": 3,
+    "category": "General",
+    "keywords": [
+      "activities",
+      "bar",
+      "duration",
+      "general",
+      "hovering",
+      "island",
+      "panel",
+      "preview",
+      "restart",
+      "restarts",
+      "satellite",
+      "satellites",
+      "statusbar",
+      "taskbar",
+      "timer",
+      "topbar",
+      "widget"
+    ],
+    "parentLabel": "Bar",
+    "description": "Hovering a satellite widget restarts the preview duration",
+    "conditionKey": "islandEnabled"
+  },
+  {
     "section": "islandMediaScrollLyrics",
     "label": "Scroll lyrics",
     "tabIndex": 3,
@@ -6174,27 +6537,6 @@
       "style",
       "taskbar",
       "topbar"
-    ],
-    "parentLabel": "Bar",
-    "conditionKey": "islandDocked"
-  },
-  {
-    "section": "islandNotchWidth",
-    "label": "Notch width",
-    "tabIndex": 3,
-    "category": "General",
-    "keywords": [
-      "bar",
-      "general",
-      "island",
-      "length",
-      "notch",
-      "panel",
-      "size",
-      "statusbar",
-      "taskbar",
-      "topbar",
-      "width"
     ],
     "parentLabel": "Bar",
     "conditionKey": "islandDocked"
@@ -6577,6 +6919,43 @@
     "conditionKey": "dockEnabled"
   },
   {
+    "section": "dockHideDelay",
+    "label": "Hide delay",
+    "tabIndex": 5,
+    "category": "General",
+    "keywords": [
+      "autohide",
+      "delay",
+      "dock",
+      "general",
+      "hide",
+      "launcher bar",
+      "panel",
+      "taskbar"
+    ],
+    "parentLabel": "Dock",
+    "conditionKey": "dockEnabled"
+  },
+  {
+    "section": "dockHoverReach",
+    "label": "Hover reach",
+    "tabIndex": 5,
+    "category": "General",
+    "keywords": [
+      "area",
+      "dock",
+      "general",
+      "hover",
+      "launcher bar",
+      "mouse",
+      "panel",
+      "reach",
+      "taskbar",
+      "trigger"
+    ],
+    "parentLabel": "Dock"
+  },
+  {
     "section": "dockLayout",
     "label": "Layout",
     "tabIndex": 5,
@@ -6635,6 +7014,96 @@
     ],
     "parentLabel": "Dock",
     "icon": "mouse"
+  },
+  {
+    "section": "dockRevealApproach",
+    "label": "Open on fast approach",
+    "tabIndex": 5,
+    "category": "General",
+    "keywords": [
+      "accept",
+      "approach",
+      "approaches",
+      "autohide",
+      "dock",
+      "edge",
+      "fast",
+      "general",
+      "higher",
+      "launcher bar",
+      "needs",
+      "open",
+      "panel",
+      "reveal",
+      "slower",
+      "speed",
+      "strip",
+      "taller",
+      "taskbar",
+      "values"
+    ],
+    "parentLabel": "Dock",
+    "description": "Higher values also accept slower approaches. Needs a reveal strip taller than 1 px",
+    "conditionKey": "dockEnabled"
+  },
+  {
+    "section": "dockRevealDwell",
+    "label": "Rest to reveal",
+    "tabIndex": 5,
+    "category": "General",
+    "keywords": [
+      "accidental",
+      "along",
+      "autohide",
+      "dock",
+      "dwell",
+      "edge",
+      "general",
+      "launcher bar",
+      "panel",
+      "passes",
+      "quick",
+      "rest",
+      "restart",
+      "reveal",
+      "shows",
+      "taskbar",
+      "touch",
+      "wait"
+    ],
+    "parentLabel": "Dock",
+    "description": "Quick passes along the edge restart the wait. 0 shows the dock on touch",
+    "conditionKey": "dockEnabled"
+  },
+  {
+    "section": "dockRevealStrip",
+    "label": "Reveal strip",
+    "tabIndex": 5,
+    "category": "General",
+    "keywords": [
+      "approaches",
+      "autohide",
+      "block",
+      "clicks",
+      "detect",
+      "dock",
+      "edge",
+      "fast",
+      "general",
+      "launcher bar",
+      "panel",
+      "reveal",
+      "strip",
+      "strips",
+      "taller",
+      "taskbar",
+      "trigger",
+      "underneath",
+      "windows"
+    ],
+    "parentLabel": "Dock",
+    "description": "Taller strips detect fast approaches, but block clicks on windows underneath",
+    "conditionKey": "dockEnabled"
   },
   {
     "section": "dockEditOnRightClick",
@@ -11977,7 +12446,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:45",
+    "section": "barWidgetOption:IslandOptions.qml:46",
     "label": "Activity position",
     "tabIndex": 22,
     "keywords": [],
@@ -11985,7 +12454,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:43",
+    "section": "barWidgetOption:IslandOptions.qml:44",
     "label": "Activity sources",
     "tabIndex": 22,
     "keywords": [],
@@ -12150,7 +12619,7 @@
     "optionFile": "PrivacyOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:52",
+    "section": "barWidgetOption:IslandOptions.qml:53",
     "label": "Charging",
     "tabIndex": 22,
     "keywords": [],
@@ -12158,7 +12627,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:54",
+    "section": "barWidgetOption:IslandOptions.qml:55",
     "label": "Clear badge on open",
     "tabIndex": 22,
     "keywords": [],
@@ -12174,7 +12643,7 @@
     "optionFile": "ClockOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:47",
+    "section": "barWidgetOption:IslandOptions.qml:48",
     "label": "Click action",
     "tabIndex": 22,
     "keywords": [],
@@ -12206,7 +12675,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:46",
+    "section": "barWidgetOption:IslandOptions.qml:47",
     "label": "Collapsed content",
     "tabIndex": 22,
     "keywords": [],
@@ -12422,7 +12891,7 @@
     "optionFile": "SystemMonitorOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:53",
+    "section": "barWidgetOption:IslandOptions.qml:54",
     "label": "Expand by default",
     "tabIndex": 22,
     "keywords": [],
@@ -12502,7 +12971,7 @@
     "optionFile": "WorkspaceSwitcherOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:42",
+    "section": "barWidgetOption:IslandOptions.qml:43",
     "label": "Hidden activity sources",
     "tabIndex": 22,
     "keywords": [],
@@ -12815,7 +13284,7 @@
     "optionFile": "WorkspaceSwitcherOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:55",
+    "section": "barWidgetOption:IslandOptions.qml:56",
     "label": "Motion",
     "tabIndex": 22,
     "keywords": [],
@@ -12863,7 +13332,7 @@
     "optionFile": "ClockOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:48",
+    "section": "barWidgetOption:IslandOptions.qml:49",
     "label": "Notifications",
     "tabIndex": 22,
     "keywords": [],
@@ -12919,7 +13388,7 @@
     "optionFile": "WorkspaceSwitcherOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:44",
+    "section": "barWidgetOption:IslandOptions.qml:45",
     "label": "Overrides",
     "tabIndex": 22,
     "keywords": [],
@@ -12927,7 +13396,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:41",
+    "section": "barWidgetOption:IslandOptions.qml:42",
     "label": "Persistent activity slots",
     "tabIndex": 22,
     "keywords": [],
@@ -12989,6 +13458,14 @@
     "keywords": [],
     "runtimeType": "barWidgetOption",
     "optionFile": "WorkspaceSwitcherOptions.qml"
+  },
+  {
+    "section": "barWidgetOption:IslandOptions.qml:41",
+    "label": "Satellites restart timer",
+    "tabIndex": 22,
+    "keywords": [],
+    "runtimeType": "barWidgetOption",
+    "optionFile": "IslandOptions.qml"
   },
   {
     "section": "barWidgetOption:PrivacyOptions.qml:4",
@@ -13271,7 +13748,7 @@
     "optionFile": "AppsDockOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:56",
+    "section": "barWidgetOption:IslandOptions.qml:57",
     "label": "Spring",
     "tabIndex": 22,
     "keywords": [],
@@ -13279,7 +13756,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:58",
+    "section": "barWidgetOption:IslandOptions.qml:59",
     "label": "Spring damping",
     "tabIndex": 22,
     "keywords": [],
@@ -13287,7 +13764,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:59",
+    "section": "barWidgetOption:IslandOptions.qml:60",
     "label": "Spring mass",
     "tabIndex": 22,
     "keywords": [],
@@ -13295,7 +13772,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:57",
+    "section": "barWidgetOption:IslandOptions.qml:58",
     "label": "Spring stiffness",
     "tabIndex": 22,
     "keywords": [],
@@ -13399,7 +13876,7 @@
     "optionFile": "SystemTrayOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:50",
+    "section": "barWidgetOption:IslandOptions.qml:51",
     "label": "Use standard OSDs",
     "tabIndex": 22,
     "keywords": [],
@@ -13407,7 +13884,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:49",
+    "section": "barWidgetOption:IslandOptions.qml:50",
     "label": "Use standard popups",
     "tabIndex": 22,
     "keywords": [],
@@ -13447,7 +13924,7 @@
     "optionFile": "IslandOptions.qml"
   },
   {
-    "section": "barWidgetOption:IslandOptions.qml:51",
+    "section": "barWidgetOption:IslandOptions.qml:52",
     "label": "Workspace Switch",
     "tabIndex": 22,
     "keywords": [],
@@ -19443,6 +19920,27 @@
     "icon": "border_style"
   },
   {
+    "section": "dockMagnificationSpeedDamping",
+    "label": "Calm when moving fast",
+    "tabIndex": 58,
+    "category": "Appearance",
+    "keywords": [
+      "appearance",
+      "calm",
+      "damping",
+      "dock",
+      "fast",
+      "launcher bar",
+      "magnification",
+      "moving",
+      "panel",
+      "speed",
+      "taskbar",
+      "zoom"
+    ],
+    "parentLabel": "Dock"
+  },
+  {
     "section": "_tab_58",
     "label": "Dock: Appearance",
     "tabIndex": 58,
@@ -19461,6 +19959,43 @@
     "icon": "palette",
     "parentLabel": "Dock",
     "description": "Size, padding, opacity, borders"
+  },
+  {
+    "section": "dockHoverEffect",
+    "label": "Effect",
+    "tabIndex": 58,
+    "category": "Appearance",
+    "keywords": [
+      "appearance",
+      "dock",
+      "effect",
+      "hover",
+      "launcher bar",
+      "panel",
+      "plugin",
+      "taskbar"
+    ],
+    "parentLabel": "Dock"
+  },
+  {
+    "section": "dockHoverEffectCard",
+    "label": "Hover effect",
+    "tabIndex": 58,
+    "category": "Appearance",
+    "keywords": [
+      "animation",
+      "appearance",
+      "bounce",
+      "dock",
+      "effect",
+      "hover",
+      "launcher bar",
+      "panel",
+      "plugin",
+      "taskbar"
+    ],
+    "parentLabel": "Dock",
+    "icon": "animation"
   },
   {
     "section": "dockIconSize",
@@ -19592,6 +20127,24 @@
     "parentLabel": "Dock"
   },
   {
+    "section": "dockShadowCard",
+    "label": "Shadow",
+    "tabIndex": 58,
+    "category": "Appearance",
+    "keywords": [
+      "appearance",
+      "depth",
+      "dock",
+      "elevation",
+      "launcher bar",
+      "panel",
+      "shadow",
+      "taskbar"
+    ],
+    "parentLabel": "Dock",
+    "icon": "shadow"
+  },
+  {
     "section": "dockSizing",
     "label": "Size",
     "tabIndex": 58,
@@ -19631,6 +20184,23 @@
       "spacing",
       "taskbar",
       "widget"
+    ],
+    "parentLabel": "Dock"
+  },
+  {
+    "section": "dockShadowStrength",
+    "label": "Strength",
+    "tabIndex": 58,
+    "category": "Appearance",
+    "keywords": [
+      "appearance",
+      "dock",
+      "elevation",
+      "launcher bar",
+      "panel",
+      "shadow",
+      "strength",
+      "taskbar"
     ],
     "parentLabel": "Dock"
   },
@@ -21254,6 +21824,34 @@
     "conditionKey": "dotEnabled"
   },
   {
+    "section": "dotSatellitesRestartTimer",
+    "label": "Satellites restart timer",
+    "tabIndex": 65,
+    "category": "Dot",
+    "keywords": [
+      "activities",
+      "bar",
+      "dot",
+      "duration",
+      "hovering",
+      "island",
+      "panel",
+      "preview",
+      "restart",
+      "restarts",
+      "satellite",
+      "satellites",
+      "statusbar",
+      "taskbar",
+      "timer",
+      "topbar",
+      "widget"
+    ],
+    "parentLabel": "Bar",
+    "description": "Hovering a satellite widget restarts the preview duration",
+    "conditionKey": "dotEnabled"
+  },
+  {
     "section": "dotSharedRouting",
     "label": "Shared shortcuts",
     "tabIndex": 65,
@@ -22005,6 +22603,26 @@
     "icon": "tune"
   },
   {
+    "section": "wallrotateIntervalHours",
+    "label": "Each pick lasts",
+    "tabIndex": 75,
+    "category": "Profiles",
+    "keywords": [
+      "appearance",
+      "days",
+      "hours",
+      "interval",
+      "lasts",
+      "pick",
+      "preset",
+      "profiles",
+      "rotation",
+      "setup",
+      "snapshot"
+    ],
+    "parentLabel": "Appearance"
+  },
+  {
     "section": "configProfilePickerView",
     "label": "Profile picker",
     "tabIndex": 75,
@@ -22028,6 +22646,31 @@
     "parentLabel": "Appearance"
   },
   {
+    "section": "wallrotate",
+    "label": "Profile rotation",
+    "tabIndex": 75,
+    "category": "Profiles",
+    "keywords": [
+      "appearance",
+      "daily",
+      "part",
+      "preset",
+      "profile",
+      "profiles",
+      "rotate",
+      "rotation",
+      "setup",
+      "shuffle",
+      "snapshot",
+      "takes",
+      "wallpaper",
+      "wallrotate"
+    ],
+    "parentLabel": "Appearance",
+    "icon": "autorenew",
+    "description": "Takes part in the rotation"
+  },
+  {
     "section": "_tab_75",
     "label": "Profiles",
     "tabIndex": 75,
@@ -22041,6 +22684,35 @@
     ],
     "icon": "style",
     "parentLabel": "Appearance"
+  },
+  {
+    "section": "wallrotateEnabled",
+    "label": "Rotate profiles",
+    "tabIndex": 75,
+    "category": "Profiles",
+    "keywords": [
+      "appearance",
+      "background",
+      "bg",
+      "daily",
+      "desktop",
+      "image",
+      "interval",
+      "marked",
+      "pick",
+      "picture",
+      "preset",
+      "profiles",
+      "rotate",
+      "rotation",
+      "setup",
+      "shuffle",
+      "snapshot",
+      "wallpaper",
+      "wallrotate"
+    ],
+    "parentLabel": "Appearance",
+    "description": "Pick one of the marked profiles each interval, with its wallpaper"
   },
   {
     "section": "configProfileSwitchTransition",
