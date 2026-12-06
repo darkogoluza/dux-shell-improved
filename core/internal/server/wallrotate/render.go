@@ -135,7 +135,7 @@ func naturalFade(src, dst, size string, s Settings) {
 	time.Sleep(400 * time.Millisecond)
 }
 
-func show(path string, s Settings) {
+func show(path string, s Settings, gpuFade func(src, dst string, s Settings) bool) {
 	if isVideo(path) {
 		if !videoPlaying(path) {
 			_ = run("pkill", "-x", "mpvpaper")
@@ -153,7 +153,9 @@ func show(path string, s Settings) {
 	if current != path {
 		_, statErr := os.Stat(current)
 		if s.Transition == "fade" && s.NaturalBlend && size != "" && current != "" && statErr == nil {
-			naturalFade(current, path, size, s)
+			if gpuFade == nil || !gpuFade(current, path, s) {
+				naturalFade(current, path, size, s)
+			}
 		} else {
 			awwwImg(path, s, s.Transition, s.Duration)
 			time.Sleep(300 * time.Millisecond)

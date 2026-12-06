@@ -12,6 +12,15 @@ type Config struct {
 	IntervalHours int                      `json:"intervalHours"`
 	ActiveProfile string                   `json:"activeProfile"`
 	Profiles      map[string]ProfileConfig `json:"profiles"`
+	GPUFade       bool                     `json:"gpuFade"`
+}
+
+type Fade struct {
+	Seq        uint64 `json:"seq"`
+	From       string `json:"from"`
+	To         string `json:"to"`
+	DurationMs int    `json:"durationMs"`
+	Fit        bool   `json:"fit"`
 }
 
 type State struct {
@@ -27,4 +36,5 @@ type State struct {
 	NextRotation time.Time `json:"nextRotation,omitzero"`
 	RoundShown   int       `json:"roundShown"`
 	RoundTotal   int       `json:"roundTotal"`
+	Fade         *Fade     `json:"fade,omitempty"`
 }
