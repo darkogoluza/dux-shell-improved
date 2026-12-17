@@ -24,6 +24,8 @@ FocusScope {
     property var pam: demoPam
     property string screenName: ""
     property bool unlocking: false
+    property bool releasing: false
+    property real motion: demoMode ? 1 : 0
     property string pamState: ""
     property bool lockerReadySent: false
     property bool lockerReadyArmed: false
@@ -37,7 +39,24 @@ FocusScope {
     signal passwordEdited(string text)
     signal authFailed
 
+    function animateMotion(to, duration) {
+        motionAnimation.stop();
+        if (Theme.reduceMotion || duration <= 0) {
+            motion = to;
+            return;
+        }
+        motionAnimation.to = to;
+        motionAnimation.duration = duration;
+        motionAnimation.start();
+    }
+
+    onReleasingChanged: animateMotion(releasing ? 0 : 1, releasing ? Theme.lockScreenMotionOutDuration : Theme.lockScreenMotionInDuration)
+
     function resetLockState() {
+        if (!demoMode) {
+            motion = 0;
+            animateMotion(1, Theme.lockScreenMotionInDuration);
+        }
         widgetLayer.refreshPlacement();
         lockerReadySent = false;
         lockerReadyArmed = true;
@@ -142,6 +161,14 @@ FocusScope {
         anchors.fill: parent
         screenName: root.screenName
         live: true
+        motion: root.motion
+    }
+
+    NumberAnimation {
+        id: motionAnimation
+        target: root
+        property: "motion"
+        easing.type: Easing.InOutCubic
     }
 
     Keys.onPressed: event => {
@@ -158,7 +185,11 @@ FocusScope {
     WidgetEditLayer {
         id: widgetLayer
         anchors.fill: parent
+        opacity: root.motion
         focus: true
+        transform: Translate {
+            y: (1 - root.motion) * Theme.spacingXL
+        }
         screenName: root.screenName
         lockScreen: true
         greeter: root.greeterPreview

@@ -16,6 +16,7 @@ Scope {
     property string sharedPasswordBuffer: ""
     property bool inputRevealed: false
     property bool shouldLock: false
+    property bool releasing: false
 
     onSharedPasswordBufferChanged: {
         if (!powerOffFadeTimer.running)
@@ -24,6 +25,8 @@ Scope {
     }
 
     onShouldLockChanged: {
+        if (shouldLock)
+            cancelRelease();
         inputRevealed = false;
         IdleService.isShellLocked = shouldLock;
     }
@@ -160,6 +163,10 @@ Scope {
             spawnCustomLocker();
             return;
         }
+        if (releasing && shouldLock) {
+            cancelRelease();
+            return;
+        }
         if (shouldLock || pendingLock)
             return;
 
@@ -188,6 +195,24 @@ Scope {
     }
 
     function unlock() {
+        if (!shouldLock || releasing)
+            return;
+        const duration = Theme.reduceMotion ? 0 : Theme.lockScreenMotionOutDuration;
+        if (duration <= 0 || !sessionLock.secure) {
+            finishUnlock();
+            return;
+        }
+        releasing = true;
+        releaseTimer.interval = duration;
+        releaseTimer.restart();
+    }
+
+    function cancelRelease() {
+        releaseTimer.stop();
+        releasing = false;
+    }
+
+    function finishUnlock() {
         if (!shouldLock)
             return;
         resetLockRetry();
@@ -197,6 +222,7 @@ Scope {
     }
 
     function forceReset() {
+        cancelRelease();
         lockInitiatedLocally = false;
         pendingLock = false;
         shouldLock = false;
@@ -325,6 +351,7 @@ Scope {
                 onInputRevealRequested: revealed => root.inputRevealed = revealed
                 screenName: lockSurface.currentScreenName
                 isLocked: shouldLock
+                releasing: root.releasing
                 onUnlockRequested: root.unlock()
                 onPasswordChanged: newPassword => {
                     root.sharedPasswordBuffer = newPassword;
@@ -484,6 +511,12 @@ Scope {
         interval: Timing.settleSlow
         repeat: false
         onTriggered: root.lockRetryPending = false
+    }
+
+    Timer {
+        id: releaseTimer
+        repeat: false
+        onTriggered: root.finishUnlock()
     }
 
     Timer {

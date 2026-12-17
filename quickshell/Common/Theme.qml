@@ -1329,6 +1329,10 @@ Singleton {
     readonly property real lockScreenScrimAlpha: SettingsData.lockScreenScrimOpacity / 100
     readonly property real lockScreenBlur: SettingsData.lockScreenBlurStrength / 100
     readonly property int lockScreenBlurMax: 32
+    readonly property real lockScreenMotionZoom: 0.06
+    readonly property real lockScreenMotionBlur: 0.35
+    readonly property int lockScreenMotionInDuration: motionMs(900)
+    readonly property int lockScreenMotionOutDuration: motionMs(600)
     readonly property color screenOffColor: "#000000"
     readonly property real scrimAlpha: 0.55
     readonly property color scrimColor: currentThemeData.scrim || "#000000"

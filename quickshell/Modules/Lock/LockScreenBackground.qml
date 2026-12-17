@@ -14,10 +14,13 @@ Item {
     property string screenName: ""
     property bool asynchronous: false
     property bool live: false
+    property real motion: 1
     property string fadeFrom: ""
     readonly property bool hasCustomWallpaper: SettingsData.lockScreenWallpaperPath !== ""
     readonly property string wallpaperPath: hasCustomWallpaper ? SettingsData.lockScreenWallpaperPath : SessionData.getMonitorWallpaper(screenName)
     readonly property bool videoWallpaper: live && WallpaperFormats.isVideo(wallpaperPath)
+    readonly property real motionBlur: Theme.lockScreenMotionBlur * (videoWallpaper ? Math.sin(Math.PI * motion) : motion)
+    readonly property real effectiveBlur: Math.max(Theme.lockScreenBlur, motionBlur)
 
     function encodeFileUrl(path) {
         if (!path)
@@ -190,11 +193,12 @@ Item {
             }
         }
 
-        layer.enabled: Theme.lockScreenBlur > 0
+        scale: 1 + Theme.lockScreenMotionZoom * root.motion
+        layer.enabled: root.effectiveBlur > 0
         layer.effect: MultiEffect {
             autoPaddingEnabled: false
             blurEnabled: true
-            blur: Theme.lockScreenBlur
+            blur: root.effectiveBlur
             blurMax: Theme.lockScreenBlurMax
             blurMultiplier: 1
         }

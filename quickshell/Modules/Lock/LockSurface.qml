@@ -16,6 +16,7 @@ FocusScope {
     signal inputRevealRequested(bool revealed)
 
     required property bool isLocked
+    property bool releasing: false
 
     signal passwordChanged(string newPassword)
     signal unlockRequested
@@ -56,6 +57,7 @@ FocusScope {
         inputRevealed: root.inputRevealed
         onInputRevealRequested: revealed => root.inputRevealRequested(revealed)
         screenName: root.screenName
+        releasing: root.releasing
         enabled: !videoScreensaver.active
         focus: !videoScreensaver.active
         opacity: videoScreensaver.active ? 0 : 1
