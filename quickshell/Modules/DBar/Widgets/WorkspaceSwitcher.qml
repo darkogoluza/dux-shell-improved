@@ -72,7 +72,7 @@ BasePill {
     readonly property real labelSize: Math.min(Theme.barTextSize(barThickness, barConfig?.fontScale, barConfig?.maximizeWidgetText), Math.floor(widgetThickness * BarMetrics.indicatorLabelRatio))
     readonly property real indicatorDotSize: Math.max(Theme.spacingXS, Math.round(widgetThickness * slimRatio * BarMetrics.indicatorDotRatio))
     // a digit's line box is off-center, so an expressive label centers on the digit box
-    readonly property real labelDigitShift: expressiveStyle ? Math.round(digitMetrics.boundingRect.y + digitMetrics.boundingRect.height / 2 - digitMetrics.tightBoundingRect.y - digitMetrics.tightBoundingRect.height / 2) : 0
+    readonly property real labelDigitShift: Math.round(digitMetrics.boundingRect.y + digitMetrics.boundingRect.height / 2 - digitMetrics.tightBoundingRect.y - digitMetrics.tightBoundingRect.height / 2)
 
     StyledTextMetrics {
         id: digitMetrics
@@ -1092,7 +1092,7 @@ BasePill {
                                     StyledText {
                                         id: wsIndexText
                                         anchors.centerIn: parent
-                                        anchors.horizontalCenterOffset: root.expressiveStyle ? Math.round(wsIndexTextMetrics.advanceWidth / 2 - wsIndexTextMetrics.tightBoundingRect.x - wsIndexTextMetrics.tightBoundingRect.width / 2) : 0
+                                        anchors.horizontalCenterOffset: Math.round(wsIndexTextMetrics.advanceWidth / 2 - wsIndexTextMetrics.tightBoundingRect.x - wsIndexTextMetrics.tightBoundingRect.width / 2)
                                         anchors.verticalCenterOffset: root.labelDigitShift
                                         text: loadedHasIcon ? (record?.name ?? "") : root.getWorkspaceIndex(record, index)
                                         color: contentInk
@@ -1269,7 +1269,7 @@ BasePill {
                                     id: columnIndexText
                                     visible: (root.opt("showWorkspaceIndex") || root.opt("showWorkspaceName")) && !loadedHasIcon
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    anchors.horizontalCenterOffset: root.expressiveStyle ? Math.round(columnIndexMetrics.advanceWidth / 2 - columnIndexMetrics.tightBoundingRect.x - columnIndexMetrics.tightBoundingRect.width / 2) : 0
+                                    anchors.horizontalCenterOffset: Math.round(columnIndexMetrics.advanceWidth / 2 - columnIndexMetrics.tightBoundingRect.x - columnIndexMetrics.tightBoundingRect.width / 2)
                                     transform: Translate {
                                         y: root.labelDigitShift
                                     }

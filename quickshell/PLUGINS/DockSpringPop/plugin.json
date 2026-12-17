@@ -1,0 +1,13 @@
+{
+    "id": "dockSpringPop",
+    "name": "Spring Pop",
+    "description": "Dock icons lift and grow with a springy overshoot on hover",
+    "version": "1.0.0",
+    "author": "Dux Modular Shell",
+    "type": "composite",
+    "capabilities": ["dock-hover"],
+    "components": {
+        "dockHover": "./Hover.qml"
+    },
+    "icon": "animation"
+}

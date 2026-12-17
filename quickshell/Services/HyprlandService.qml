@@ -1032,8 +1032,10 @@ hl.layer_rule({
     }
 
     function focusWorkspace(workspace) {
-        if (!luaConfigActive)
+        if (!luaConfigActive) {
+            Hyprland.dispatch(`workspace ${workspace}`);
             return;
+        }
         Hyprland.dispatch(`hl.dsp.focus({ workspace = ${luaValue(workspace)} })`);
     }
 
