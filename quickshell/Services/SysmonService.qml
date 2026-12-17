@@ -388,7 +388,7 @@ Singleton {
     function valueIcon(type, id) {
         switch (id) {
         case "temp":
-            return "device_thermostat";
+            return type === "gpu" ? "thermostat" : "device_thermostat";
         case "clock":
             return "speed";
         case "power":

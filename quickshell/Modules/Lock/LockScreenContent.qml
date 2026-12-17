@@ -100,7 +100,7 @@ FocusScope {
     }
 
     function maybeSend() {
-        if (!lockerReadyArmed)
+        if (!lockerReadyArmed || lockerReadySent)
             return;
         if (root.unlocking)
             return;
@@ -141,6 +141,7 @@ FocusScope {
         id: background
         anchors.fill: parent
         screenName: root.screenName
+        live: true
     }
 
     Keys.onPressed: event => {

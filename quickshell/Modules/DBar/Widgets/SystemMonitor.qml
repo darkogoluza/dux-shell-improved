@@ -44,7 +44,7 @@ BasePill {
     // Centers of the gaps between groups, along the bar in visualContent coordinates.
     property var bounds: []
 
-    readonly property real iconSize: Theme.barIconSize(barThickness, undefined, barConfig?.maximizeWidgetIcons, barConfig?.iconScale)
+    readonly property real iconSize: Theme.barIconSize(barThickness, -4, barConfig?.maximizeWidgetIcons, barConfig?.iconScale)
     readonly property real textSize: Theme.barTextSize(barThickness, barConfig?.fontScale, barConfig?.maximizeWidgetText)
     // One size for every number in a vertical pill, shrunk until the widest possible one fits across it.
     readonly property real numberSize: {
